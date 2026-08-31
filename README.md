@@ -165,6 +165,57 @@ your-server/public_html/
 
 Or point your domain directly at the `dist/` folder.
 
+### Automatic deploy (GitHub Actions)
+
+Pushes to `main` run `.github/workflows/deploy.yml`: `npm ci` → `npm run build` → upload `dist/` to your server via FTP.
+
+**Repository secrets** (GitHub → Settings → Secrets and variables → Actions):
+
+| Secret | Example | Purpose |
+|---|---|---|
+| `FTP_SERVER` | `ftp.echtraechtra.com` | cPanel FTP host |
+| `FTP_USERNAME` | your cPanel user | FTP login |
+| `FTP_PASSWORD` | •••••••• | FTP password |
+| `FTP_REMOTE_DIR` | `public_html/` | Remote folder that should receive the *contents* of `dist/` (trailing slash) |
+
+Optional build-time secrets (only if you want to override defaults in CI):
+
+| Secret | Purpose |
+|---|---|
+| `PUBLIC_WEB3FORMS_ACCESS_KEY` | Contact form key |
+| `PUBLIC_PANORAMIC_BOOKING_API` | Booking API origin |
+
+You can also trigger a deploy manually: **Actions → Build and deploy → Run workflow**.
+
+---
+
+## Decap CMS (production)
+
+Content editor: **https://echtraechtra.com/admin/** — log in with GitHub.
+
+### One-time OAuth setup
+
+Decap uses GitHub to commit content. Authentication is handled by Netlify’s free OAuth proxy (no Netlify hosting required).
+
+1. **GitHub OAuth app** — [github.com/settings/developers](https://github.com/settings/developers) → New OAuth App:
+   - **Homepage URL:** `https://echtraechtra.com/admin/`
+   - **Authorization callback URL:** `https://api.netlify.com/auth/done`
+2. Copy the app’s **Client ID** and **Client secret**.
+3. **Netlify** — [app.netlify.com/user/applications](https://app.netlify.com/user/applications) → **New OAuth application** → **GitHub** → paste Client ID and secret → Save.
+4. Ensure your GitHub user can push to `Adessoadesso/echtra-astro` (you own it — done).
+
+After deploy, open `/admin/`, click **Login with GitHub**, and authorize. Edits commit directly to `main`; the deploy workflow rebuilds the site.
+
+### Local editing (desktop)
+
+```bash
+npx decap-server    # terminal 1 — proxy on :8081
+npm run dev         # terminal 2
+# http://localhost:4321/admin/
+```
+
+With `decap-server` running, local `/admin/` writes to your working tree without GitHub login.
+
 ---
 
 ## Commercial Model Reference

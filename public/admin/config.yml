@@ -1,20 +1,21 @@
 # Decap CMS configuration for Echtra Echtra
 #
+# Production (https://echtraechtra.com/admin/):
+#   Log in with GitHub. One-time OAuth setup — see README "Decap CMS (production)".
+#
 # Local development:
-#   1. Repo root:        npx decap-server          (must be running — default proxy http://localhost:8081)
+#   1. Repo root:        npx decap-server          (default proxy http://localhost:8081)
 #   2. Another terminal: npm run dev
 #   3. Open:             http://localhost:4321/admin/
 #
-# If you see Email / Password / Login (Netlify Identity), the CMS is NOT talking to decap-server —
-# start decap-server, hard-refresh /admin, or try http://127.0.0.1:4321/admin/
-#
-# Production: remove the whole `local_backend:` block below and configure backend.repo for git-gateway.
+# If you see GitHub login locally, decap-server is not running — start it and hard-refresh /admin.
 
 backend:
-  name: git-gateway
+  name: github
+  repo: Adessoadesso/echtra-astro
   branch: main
 
-# Explicit proxy URL points Decap at decap-server (default port 8081). Change both if you set PORT in .env.
+# Local dev only — ignored on production when decap-server is not reachable; CMS falls back to github backend.
 local_backend:
   url: http://127.0.0.1:8081/api/v1
 
