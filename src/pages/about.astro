@@ -1,0 +1,182 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout title="About Echtra Echtra" fullNav={true}>
+
+<style>
+:root{
+  --gold:#B8922A;--teal:#1A7A6E;--ink:#1A1916;--ink-mid:#4A4844;--ink-lt:#8A8580;
+  --cream:#FAF8F3;--rule:#E4E0D9;--dark:#1A1412;--nav-h:64px;
+  --ff-disp:'Cinzel',serif;--ff-body:'Cormorant Garamond',serif;--ff-ui:'DM Sans',sans-serif;
+}
+
+/* ── HEADER ──────────────────────────────────────────── */
+.about-header{padding:calc(var(--nav-h) + 80px) 5vw 72px;background:#fff;border-bottom:1px solid var(--rule);text-align:center}
+.about-header-eyebrow{font-family:var(--ff-ui);font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin-bottom:20px}
+.about-header h1{font-family:var(--ff-disp);font-size:clamp(2rem,4vw,3.2rem);font-weight:400;color:var(--ink);letter-spacing:.06em;margin-bottom:24px}
+.about-header-sub{font-family:var(--ff-body);font-size:clamp(1.15rem,2vw,1.5rem);font-style:italic;font-weight:300;color:var(--ink-mid);line-height:1.65;max-width:640px;margin:0 auto}
+
+/* ── TWO-COL BODY ────────────────────────────────────── */
+.about-body{max-width:1100px;margin:0 auto;padding:80px 5vw 96px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+
+.about-mission h2{font-family:var(--ff-disp);font-size:1.1rem;font-weight:400;color:var(--ink);letter-spacing:.04em;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.about-mission p{font-family:var(--ff-body);font-size:1.15rem;font-weight:300;line-height:1.9;color:var(--ink-mid);margin-bottom:20px}
+.about-mission p:last-child{margin-bottom:0}
+.about-mission strong{font-weight:600;color:var(--ink)}
+
+.about-platform{background:var(--dark);padding:40px 36px}
+.about-platform h2{font-family:var(--ff-disp);font-size:1rem;font-weight:400;color:#fff;letter-spacing:.06em;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.about-platform p{font-family:var(--ff-ui);font-size:.75rem;color:rgba(255,255,255,.55);line-height:1.8;margin-bottom:18px}
+.about-platform p:last-child{margin-bottom:0}
+.about-platform strong{color:rgba(255,255,255,.9);font-weight:500}
+.platform-badge{display:inline-flex;align-items:center;gap:8px;background:var(--gold);padding:6px 14px;margin-bottom:20px}
+.platform-badge span{font-family:var(--ff-ui);font-size:.55rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--dark)}
+.platform-item{display:flex;gap:16px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.06)}
+.platform-item:last-of-type{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.platform-item-num{font-family:var(--ff-disp);font-size:1.4rem;color:var(--gold);font-weight:400;flex-shrink:0;line-height:1}
+.platform-item-body{}
+.platform-item-title{font-family:var(--ff-ui);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:6px;font-weight:500}
+.platform-item-desc{font-family:var(--ff-ui);font-size:.68rem;color:rgba(255,255,255,.4);line-height:1.7}
+
+/* ── VALUES STRIP ────────────────────────────────────── */
+.about-values{background:var(--cream);padding:64px 5vw}
+.about-values-inner{max-width:1100px;margin:0 auto}
+.about-values h2{font-family:var(--ff-disp);font-size:1.1rem;font-weight:400;color:var(--ink);letter-spacing:.04em;margin-bottom:40px;text-align:center}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.value-item{}
+.value-rule{width:28px;height:2px;background:var(--gold);margin-bottom:16px}
+.value-title{font-family:var(--ff-ui);font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);font-weight:600;margin-bottom:10px}
+.value-desc{font-family:var(--ff-body);font-size:1.05rem;font-weight:300;color:var(--ink-mid);line-height:1.75}
+
+/* ── CONTACT CTA ─────────────────────────────────────── */
+.about-cta{padding:80px 5vw;text-align:center;border-top:1px solid var(--rule)}
+.about-cta h2{font-family:var(--ff-disp);font-size:1.6rem;font-weight:400;color:var(--ink);letter-spacing:.04em;margin-bottom:12px}
+.about-cta p{font-family:var(--ff-body);font-size:1.1rem;font-style:italic;font-weight:300;color:var(--ink-lt);margin-bottom:28px}
+.cta-btn{display:inline-block;padding:14px 32px;background:var(--teal);color:#fff;font-family:var(--ff-ui);font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;transition:background .2s}
+.cta-btn:hover{background:var(--ink)}
+
+/* ── RESPONSIVE ──────────────────────────────────────── */
+@media(max-width:820px){
+  .about-body{grid-template-columns:1fr;gap:40px}
+  .values-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .values-grid{grid-template-columns:1fr}
+  .about-header{padding:calc(var(--nav-h) + 48px) 20px 48px}
+}
+</style>
+
+<!-- HEADER -->
+<header class="about-header">
+  <div class="about-header-eyebrow">Our Story</div>
+  <h1>About Echtra Echtra</h1>
+  <p class="about-header-sub">Honest writing about real places. Curated experiences worth travelling for.</p>
+</header>
+
+<!-- TWO-COLUMN BODY -->
+<div class="about-body">
+
+  <!-- LEFT: Editorial mission -->
+  <div class="about-mission">
+    <h2>The Editorial</h2>
+    <p>
+      Echtra Echtra was founded on a straightforward premise: <strong>write honestly about travel</strong>,
+      without the incentives that distort most travel media. There is no advertising on this site.
+      There are no press trips in exchange for coverage. No sponsored content. No affiliate arrangements
+      that colour our recommendations.
+    </p>
+    <p>
+      What we publish is the result of genuine experience — places visited, meals eaten, journeys taken
+      and honestly assessed. The writing aims to be useful, unhurried and occasionally surprising.
+      We are interested in the texture of places, not just the logistics of getting to them.
+    </p>
+    <p>
+      Our coverage focuses on <strong>Ireland, Scotland and wider Europe</strong>, with a particular
+      interest in Atlantic coastlines, slow travel, wildlife encounters and places that require some
+      effort to reach. We believe the best travel stories are the ones that make you want to go somewhere
+      you hadn't previously considered.
+    </p>
+    <p>
+      The name Echtra Echtra comes from the Old Irish word <em>echtra</em> — an adventure or journey
+      overseas, cognate with the Latin <em>extra</em> (“outside”, “beyond”).
+    </p>
+  </div>
+
+  <!-- RIGHT: Platform panel -->
+  <div class="about-platform">
+    <div class="platform-badge"><span>The Experiences Platform</span></div>
+    <h2>Bookable Experiences</h2>
+    <p>
+      Alongside the editorial, Echtra Echtra curates a selection of <strong>bookable wildlife and
+      nature experiences</strong> across Ireland, Scotland and wider Europe — chosen because we
+      believe they are genuinely worth doing.
+    </p>
+
+    <div class="platform-item">
+      <div class="platform-item-num">01</div>
+      <div class="platform-item-body">
+        <div class="platform-item-title">What we list</div>
+        <div class="platform-item-desc">Guided wildlife encounters, small-boat expeditions, walking and hiking journeys, birdwatching experiences and nature-led activities with independent operators who know their landscapes well.</div>
+      </div>
+    </div>
+
+    <div class="platform-item">
+      <div class="platform-item-num">02</div>
+      <div class="platform-item-body">
+        <div class="platform-item-title">Echtra Pick</div>
+        <div class="platform-item-desc">The Echtra Pick badge means we have personally assessed the experience and are confident recommending it without reservation. It is not a paid designation.</div>
+      </div>
+    </div>
+
+    <div class="platform-item">
+      <div class="platform-item-num">03</div>
+      <div class="platform-item-body">
+        <div class="platform-item-title">How it works for operators</div>
+        <div class="platform-item-desc">Operators can list experiences free of charge under our editorial model. Signed-up partners on our monthly fee or commission arrangement gain additional visibility and booking integration.</div>
+      </div>
+    </div>
+
+    <div class="platform-item">
+      <div class="platform-item-num">04</div>
+      <div class="platform-item-body">
+        <div class="platform-item-title">Enquire about listing</div>
+        <div class="platform-item-desc">If you operate wildlife or nature experiences and would like to discuss a listing, contact us via the operator listing option on our contact form.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- VALUES -->
+<section class="about-values">
+  <div class="about-values-inner">
+    <h2>What We Believe</h2>
+    <div class="values-grid">
+      <div class="value-item">
+        <div class="value-rule"></div>
+        <div class="value-title">Honest Writing</div>
+        <p class="value-desc">No copy approval, no press-trip obligations, no undisclosed relationships. We write what we actually think, which is the only reason the writing is worth reading.</p>
+      </div>
+      <div class="value-item">
+        <div class="value-rule"></div>
+        <div class="value-title">Slow Travel</div>
+        <p class="value-desc">We are more interested in depth than breadth. Staying longer, travelling less frequently, and actually understanding a place rather than checking it off.</p>
+      </div>
+      <div class="value-item">
+        <div class="value-rule"></div>
+        <div class="value-title">Real Places</div>
+        <p class="value-desc">We write about places that exist on their own terms, not places that exist to be photographed. The Instagrammable angle is never the point.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="about-cta">
+  <h2>Get in Touch</h2>
+  <p>Questions, pitches, operator enquiries, or just to say hello.</p>
+  <a href="/contact" class="cta-btn">Contact Us</a>
+</section>
+
+</BaseLayout>

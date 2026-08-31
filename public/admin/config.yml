@@ -1,0 +1,643 @@
+# Decap CMS configuration for Echtra Echtra
+#
+# Local development:
+#   1. Repo root:        npx decap-server          (must be running — default proxy http://localhost:8081)
+#   2. Another terminal: npm run dev
+#   3. Open:             http://localhost:4321/admin/
+#
+# If you see Email / Password / Login (Netlify Identity), the CMS is NOT talking to decap-server —
+# start decap-server, hard-refresh /admin, or try http://127.0.0.1:4321/admin/
+#
+# Production: remove the whole `local_backend:` block below and configure backend.repo for git-gateway.
+
+backend:
+  name: git-gateway
+  branch: main
+
+# Explicit proxy URL points Decap at decap-server (default port 8081). Change both if you set PORT in .env.
+local_backend:
+  url: http://127.0.0.1:8081/api/v1
+
+# Media and Astro: uploads MUST go under public/ (repo root), never under src/.
+# - media_folder  = disk path relative to repo root → e.g. public/images/blog
+# - public_folder = URL path (omit "public") → e.g. file public/images/blog/foo.jpg is served as /images/blog/foo.jpg
+# Wrong media_folder (e.g. leading /public on some OS, or under src/content) breaks uploads or URLs.
+#
+# Global defaults; each collection overrides media_folder/public_folder when needed.
+media_folder: public/images/blog
+public_folder: /images/blog
+
+# ──────────────────────────────────────────────────────────────────────────────
+collections:
+
+  # ── BLOG ──────────────────────────────────────────────────────────────────
+  - name: blog
+    label: Blog Posts
+    label_singular: Blog Post
+    folder: src/content/blog
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: title
+    media_folder: public/images/blog
+    public_folder: /images/blog
+    summary: "{{title}} — {{date}}"
+    sortable_fields: [date, title, author]
+    view_filters:
+      - label: Featured
+        field: featured
+        pattern: true
+    fields:
+
+      # Core
+      - label: Title
+        name: title
+        widget: string
+        hint: "Keep under 80 characters — used in hero, cards, and <title> tag."
+
+      - label: Deck
+        name: deck
+        widget: text
+        required: false
+        hint: "Subtitle / standfirst. Shown beneath the title on article pages."
+
+      - label: Author
+        name: author
+        widget: string
+        default: Betsy
+        hint: "Display name — appears in byline and author bio."
+
+      - label: Publish Date
+        name: date
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: YYYY-MM-DD
+        time_format: false
+        hint: "ISO date (YYYY-MM-DD). Controls archive sort order."
+
+      - label: Category
+        name: category
+        widget: select
+        options:
+          - { label: Europe,         value: europe }
+          - { label: Ireland,        value: ireland }
+          - { label: North America,  value: north-america }
+          - { label: Middle East,    value: middle-east }
+          - { label: Beach,          value: beach }
+          - { label: Getting Around, value: getting-around }
+          - { label: Culture,        value: culture }
+        hint: "Primary category — used for category listing pages and filtering."
+
+      - label: Tags
+        name: tags
+        widget: list
+        required: false
+        hint: "Comma-separated tags. Use lowercase slugs, e.g. photography, ireland, wildlife."
+
+      # Hero image
+      - label: Hero Image
+        name: heroImage
+        widget: image
+        required: false
+        hint: "Stored in public/images/blog/. Shown at top of article and in cards."
+
+      - label: Hero Caption
+        name: heroCaption
+        widget: string
+        required: false
+        hint: "Short photo credit or caption shown beneath the hero image."
+
+      - label: Hero Full Width
+        name: heroFullWidth
+        widget: boolean
+        default: false
+        required: false
+        hint: "Extends the hero image to full page width (no max-width container)."
+
+      # Meta
+      - label: Read Time (minutes)
+        name: readTime
+        widget: number
+        required: false
+        value_type: int
+        hint: "Estimated reading time in minutes. Shown in byline."
+
+      - label: Featured
+        name: featured
+        widget: boolean
+        default: false
+        required: false
+        hint: "Pin to the featured stories section on the homepage."
+
+      # Relations
+      - label: Related Experiences
+        name: relatedExperiences
+        widget: relation
+        collection: experiences
+        search_fields: [title, operatorName]
+        value_field: "{{slug}}"
+        display_fields: ["{{operatorName}} — {{title}}"]
+        multiple: true
+        required: false
+        hint: "Experiences shown in the article sidebar. Leave empty to auto-match by location."
+
+      # Body
+      - label: Body
+        name: body
+        widget: markdown
+        hint: "Main article content."
+
+
+  # ── LOCATIONS (destination / guide hubs) ───────────────────────────────────
+  - name: locations
+    label: Location Guides
+    label_singular: Location Guide
+    folder: src/content/locations
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: name
+    media_folder: public/images/locations
+    public_folder: /images/locations
+    summary: "{{name}} — {{subtitle}}"
+    sortable_fields: [sortOrder, name]
+    view_filters:
+      - label: Has original photography
+        field: hasPersonalPhotography
+        pattern: true
+    fields:
+
+      - label: Location name
+        name: name
+        widget: string
+        hint: "Display name, e.g. Kilkenny, Causeway Coast."
+
+      - label: Experiences grid heading phrase
+        name: experiencesInPhrase
+        widget: string
+        required: false
+        hint: "Text after 'Experiences in' on the hub. Include an article if it reads better, e.g. 'the Causeway Coast'. Leave empty to use the location name only."
+
+      - label: Subtitle
+        name: subtitle
+        widget: string
+        required: false
+        hint: "Short line under the H1 in the hero."
+
+      - label: Parent location (slug)
+        name: parentLocation
+        widget: string
+        required: false
+        hint: "Optional. Must match another location file slug, e.g. ireland — for breadcrumbs."
+
+      - label: Hero image
+        name: heroImage
+        widget: image
+        required: false
+        hint: "Uploads to public/images/locations. Location heroes load this file as-is (full resolution, exact URL for SEO) — use a sharp master (e.g. 3840px long edge). Filenames are not renamed in code."
+
+      - label: Hero image caption
+        name: heroImageCaption
+        widget: string
+        required: false
+        hint: "Small credit line under the hero (e.g. place + photographer)."
+
+      - label: Has personal photography
+        name: hasPersonalPhotography
+        widget: boolean
+        default: false
+        hint: "If true, split guide + Photographer's Notes panel. If false, shows 'original photography in progress' aside."
+
+      - label: Sort order
+        name: sortOrder
+        widget: number
+        default: 99
+        value_type: int
+        hint: "Lower numbers sort first in internal lists."
+
+      - label: Season (summary strip)
+        name: season
+        widget: string
+        required: false
+        hint: "One line for the stats strip, e.g. Year-round."
+
+      - label: Season notes (when to go)
+        name: seasons
+        widget: object
+        required: false
+        collapsed: true
+        hint: "Optional quarterly blurbs for the 'When to Go' section."
+        fields:
+          - { label: Spring, name: spring, widget: text, required: false }
+          - { label: Summer, name: summer, widget: text, required: false }
+          - { label: Autumn, name: autumn, widget: text, required: false }
+          - { label: Winter, name: winter, widget: text, required: false }
+
+      - label: Key facts (stats strip)
+        name: keyFacts
+        widget: list
+        required: false
+        hint: "Optional extra tiles after categories in the dark stats strip."
+        fields:
+          - { label: Label, name: label, widget: string }
+          - { label: Value, name: value, widget: string }
+
+      - label: Guide map (optional)
+        name: guideMap
+        widget: object
+        required: false
+        collapsed: true
+        hint: "Leaflet map on the guide page. Either fill center + markers together, or leave this whole block empty."
+        fields:
+          - label: Center latitude
+            name: centerLat
+            widget: number
+            value_type: float
+            required: false
+          - label: Center longitude
+            name: centerLng
+            widget: number
+            value_type: float
+            required: false
+          - label: Zoom
+            name: zoom
+            widget: number
+            value_type: int
+            required: false
+            hint: "Initial zoom; ignored if several markers (auto fit)."
+          - label: Legend label
+            name: legendLabel
+            widget: string
+            required: false
+          - label: Markers
+            name: markers
+            widget: list
+            required: false
+            hint: "Map pins — lat/lng in decimal degrees."
+            fields:
+              - { label: Latitude, name: lat, widget: number, value_type: float }
+              - { label: Longitude, name: lng, widget: number, value_type: float }
+              - { label: Label, name: label, widget: string }
+              - { label: Description, name: description, widget: text, required: false }
+
+      - label: Places to stay
+        name: stays
+        widget: list
+        required: false
+        hint: "Outbound links only. URL must include https://"
+        fields:
+          - { label: Name, name: name, widget: string }
+          - label: Region (group heading)
+            name: region
+            widget: string
+            required: false
+            hint: "Optional. If ANY stay has a region, the page shows accordions by region (e.g. Dublin & the East). Leave blank on all stays for a flat list."
+          - label: URL
+            name: url
+            widget: string
+            hint: "Full URL including https://"
+          - { label: Area, name: area, widget: string, required: false }
+          - { label: Note, name: note, widget: text, required: false }
+
+      - label: Body
+        name: body
+        widget: markdown
+        hint: "Main guide copy. Add '## Photographer's Notes' before the notes block if hasPersonalPhotography is true (heading is hidden from main column and shown in the side panel)."
+
+
+  # ── EXPERIENCES ────────────────────────────────────────────────────────────
+  - name: experiences
+    label: Experiences
+    label_singular: Experience
+    folder: src/content/experiences
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: title
+    media_folder: public/images/experiences
+    public_folder: /images/experiences
+    summary: "{{operatorName}} — {{title}} ({{operatorStatus}})"
+    sortable_fields: [sortOrder, operatorName, title, operatorStatus]
+    view_filters:
+      - label: Active
+        field: operatorStatus
+        pattern: active
+      - label: Echtra Picks
+        field: echtraPick
+        pattern: true
+      - label: Bookable
+        field: isBookable
+        pattern: true
+    fields:
+
+      # ── Core ──────────────────────────────────────────────
+      - label: Title
+        name: title
+        widget: string
+        hint: "Experience name as shown on the listing. Max 100 characters."
+
+      - label: Operator Name
+        name: operatorName
+        widget: string
+        hint: "Company or person running the experience."
+
+      - label: Operator Website
+        name: operatorWebsite
+        widget: string
+        required: false
+        hint: "Full URL including https://"
+
+      - label: Operator Contact (private)
+        name: operatorContact
+        widget: string
+        required: false
+        hint: "Email address — never rendered publicly. Used for internal comms only."
+
+      - label: Operator Type
+        name: operatorType
+        widget: select
+        default: editorial
+        options:
+          - { label: "Editorial (unpaid listing)", value: editorial }
+          - { label: "Signed-up (paying/commission)", value: signed-up }
+
+      - label: Operator Status
+        name: operatorStatus
+        widget: select
+        default: active
+        options:
+          - { label: Active,   value: active }
+          - { label: Pending,  value: pending }
+          - { label: Inactive, value: inactive }
+
+      - label: Listing visibility
+        name: listingVisibility
+        widget: select
+        default: public
+        options:
+          - { label: Public (normal listing), value: public }
+          - { label: Preview only (hide from main browse/search, add noindex), value: preview }
+        hint: "Use Preview while gathering permissions/content. Preview listings stay off the main /experiences browse/search."
+
+      # ── Experience details ─────────────────────────────────
+      - label: Duration
+        name: duration
+        widget: string
+        required: false
+        hint: "e.g. 5 hours, Half day, 3 days"
+
+      - label: Group Size
+        name: groupSize
+        widget: string
+        required: false
+        hint: "e.g. Private — maximum 4 guests, Up to 12 people"
+
+      - label: Season / Availability
+        name: season
+        widget: string
+        required: false
+        hint: "e.g. Year-round · Any day subject to availability, May – October"
+
+      - label: Meeting Point
+        name: meetingPoint
+        widget: string
+        required: false
+        hint: "e.g. Bushmills Village, County Antrim"
+
+      - label: Languages
+        name: languages
+        widget: string
+        default: English
+        required: false
+        hint: "Leave blank or 'English' for the schema default."
+
+      # ── Pricing ───────────────────────────────────────────
+      - label: Price From
+        name: priceFrom
+        widget: number
+        required: false
+        value_type: float
+        hint: "Numeric value only — no currency symbol."
+
+      - label: Currency
+        name: priceCurrency
+        widget: select
+        default: EUR
+        required: false
+        options: [EUR, GBP, USD, NOK]
+
+      - label: Price Display
+        name: priceDisplay
+        widget: string
+        required: false
+        hint: "Full price string shown on cards. e.g. €500 per private group · Up to 4 guests"
+
+      - label: Price Extra
+        name: priceExtra
+        widget: string
+        required: false
+        hint: "Supplementary pricing note. e.g. + €50 per additional guest"
+
+      # ── Booking ───────────────────────────────────────────
+      - label: Commercial Model
+        name: commercialModel
+        widget: select
+        default: free-editorial
+        options:
+          - { label: "Free editorial listing", value: free-editorial }
+          - { label: "Monthly fee",            value: monthly-fee }
+          - { label: "Commission",             value: commission }
+
+      - label: Bookable via Echtra
+        name: isBookable
+        widget: boolean
+        default: false
+        hint: "True when booking is processed through Echtra (Stripe / Amelia)."
+
+      - label: External Booking URL
+        name: externalBookingUrl
+        widget: string
+        required: false
+        hint: "Operator's own booking page. Used when isBookable is false."
+
+      - label: Cancellation Policy
+        name: cancellationPolicy
+        widget: string
+        required: false
+        hint: "Leave blank to use default: 'Free cancellation up to 48 hours before'."
+
+      # ── GTTD ──────────────────────────────────────────────
+      - label: GTTD ID
+        name: gttdId
+        widget: string
+        required: false
+        hint: "Unique ID for the Google Things To Do feed. e.g. echtra-panoramic-causeway-001"
+
+      - label: GTTD Active
+        name: gttdActive
+        widget: boolean
+        default: false
+        hint: "Include this experience in the GTTD XML feed."
+
+      - label: GTTD Place IDs
+        name: gttdPlaceIds
+        widget: list
+        required: false
+        hint: "Google Place IDs (ChIJ…) associated with this experience."
+        fields:
+          - label: Place ID
+            name: placeId
+            widget: string
+            hint: "Google Place ID in ChIJ… format."
+
+          - label: Relation Type
+            name: relationType
+            widget: select
+            default: RELATION_TYPE_NEAR
+            options:
+              - { label: Near,       value: RELATION_TYPE_NEAR }
+              - { label: Located at, value: RELATION_TYPE_LOCATED_AT }
+
+          - label: Place Name
+            name: placeName
+            widget: string
+            required: false
+            hint: "Human-readable name for reference only."
+
+      # ── Media ─────────────────────────────────────────────
+      - label: Hero Image
+        name: heroImage
+        widget: image
+        required: false
+        hint: "Shown on listing cards and the experience detail page hero."
+
+      - label: Editorial Image
+        name: editorialImage
+        widget: image
+        required: false
+        hint: "Original Echtra photography — editorial use only (not supplied by operator)."
+
+      - label: Image Rights Confirmed
+        name: imageRights
+        widget: boolean
+        default: false
+        required: false
+        hint: "Check when operator has confirmed we may use their images."
+
+      - label: Image Source
+        name: imageSource
+        widget: string
+        required: false
+        hint: "e.g. Supplied by operator, Own photography — Darren McLoughlin"
+
+      # ── Editorial ─────────────────────────────────────────
+      - label: Echtra Pick
+        name: echtraPick
+        widget: boolean
+        default: false
+        hint: "Gold badge — only mark when personally assessed."
+
+      - label: Verified
+        name: verified
+        widget: boolean
+        default: false
+        hint: "We have confirmed the operator is active and legitimate."
+
+      - label: Editorial Note
+        name: editorialNote
+        widget: text
+        required: false
+        hint: "Shown on the detail page under 'Why Echtra Echtra features this'."
+
+      - label: Hero pull line (under title)
+        name: pullQuote
+        widget: text
+        required: false
+        hint: "Italic line in the split hero under the H1. If empty, the first sentence of Editorial Note is used as the deck. Not repeated again in the article body when it matches this."
+
+      - label: Hero chips
+        name: heroChips
+        widget: list
+        required: false
+        hint: "Comma-separated short labels (often caps), e.g. multiple stops, guided. Shown under the hero line joined with ·"
+
+      - label: What's Included
+        name: whatsIncluded
+        widget: list
+        required: false
+        hint: "One item per line. Shown with a ✓ on the detail page."
+
+      - label: Not Included
+        name: notIncluded
+        widget: list
+        required: false
+        hint: "One item per line. Shown with a – on the detail page."
+
+      - label: Highlights
+        name: highlights
+        widget: list
+        required: false
+        hint: "Up to three key selling points shown on the detail page."
+        fields:
+          - label: Title
+            name: title
+            widget: string
+            hint: "Short heading, e.g. New York Times contributor"
+          - label: Description
+            name: description
+            widget: text
+            hint: "One sentence expanding on the highlight."
+
+      # ── Taxonomy ──────────────────────────────────────────
+      - label: Locations
+        name: locations
+        widget: list
+        required: false
+        hint: "Slugs must match src/content/locations/*.md — ireland, causeway-coast, scotland, norway (draft). One per line."
+
+      - label: Categories
+        name: categories
+        widget: list
+        required: false
+        hint: "Slugs matching category .md files, e.g. photography-tours, wildlife. One per line."
+
+      # ── Internal tracking ─────────────────────────────────
+      - label: Date Contacted
+        name: dateContacted
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: YYYY-MM-DD
+        time_format: false
+        required: false
+        hint: "ISO date when we first contacted the operator."
+
+      - label: Contact Response
+        name: contactResponse
+        widget: select
+        default: pending
+        required: false
+        options:
+          - { label: Pending (no reply yet), value: pending }
+          - { label: Yes — responded,        value: yes }
+          - { label: No — declined,          value: no }
+          - { label: No reply,               value: no-reply }
+
+      - label: Internal Notes
+        name: internalNotes
+        widget: text
+        required: false
+        hint: "Never rendered publicly. Commission rates, contract notes, contact history."
+
+      - label: Sort Order
+        name: sortOrder
+        widget: number
+        default: 99
+        value_type: int
+        hint: "Lower numbers appear first within a location grid. Default 99."
+
+      # ── Body ──────────────────────────────────────────────
+      - label: Body
+        name: body
+        widget: markdown
+        required: false
+        hint: "Editorial body text shown on the experience detail page."

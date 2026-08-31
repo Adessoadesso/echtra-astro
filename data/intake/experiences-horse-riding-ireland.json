@@ -1,0 +1,312 @@
+[
+  {
+    "title": "Killarney National Park Scenic Trail Ride",
+    "operatorName": "Killarney Riding Stables",
+    "slug": "killarney-national-park-scenic-trail-ride",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Ireland",
+      "County Kerry",
+      "Killarney"
+    ],
+    "categories": [
+      "Horse Riding",
+      "Nature & Wildlife",
+      "Trail Riding"
+    ],
+    "priceFrom": 75,
+    "priceCurrency": "EUR",
+    "priceDisplay": "From €75 per person",
+    "priceExtra": "2-hour rides (€125) and 3-hour rides (€165) available.",
+    "duration": "1 to 3 hours",
+    "groupSize": "Up to 10",
+    "season": "Year-round",
+    "meetingPoint": "Killarney Riding Stables, Ballydowney, Killarney",
+    "languages": "English",
+    "operatorWebsite": "https://killarneyridingstables.com/",
+    "operatorContact": "info@killarneyridingstables.com",
+    "externalBookingUrl": "https://killarneyridingstables.com/rides-out/",
+    "operatorTourBookingUrl": "https://killarneyridingstables.com/rides-out/",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": true,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": [
+      "National Park Views",
+      "All Experience Levels",
+      "Family Run"
+    ],
+    "whatsIncluded": [
+      "Guided trail ride",
+      "Riding helmet and basic equipment",
+      "Brief assessment and mounting assistance"
+    ],
+    "notIncluded": [
+      "Food and drink",
+      "Riding boots (though basic footwear advice is given)"
+    ],
+    "highlights": [
+      {
+        "title": "Lough Leane & Ross Island",
+        "description": "Take in the stunning, uninterrupted views of the largest of the Killarney lakes and the Kerry mountains."
+      },
+      {
+        "title": "Knockreer Estate",
+        "description": "Ride safely off-road through the beautiful trails of the Knockreer Estate right inside the National Park."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJ_zQoH_aLREgRQ0d7vO5i_T4",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Killarney National Park"
+      }
+    ],
+    "dateContacted": "2024-03-12",
+    "contactResponse": "yes",
+    "internalNotes": "Extremely well established (since 1968). Guides are excellent with beginners.",
+    "sortOrder": 1,
+    "cancellationPolicy": "0-48 hours prior to reserved time results in a 50% non-refundable deposit fee.",
+    "editorialNote": "A magical way to experience the UNESCO-designated Killarney National Park away from the busy roads.",
+    "pullQuote": "An unforgettable experience to go horse riding through the Killarney National Park.",
+    "body": "Established in 1968, Killarney Riding Stables is a highly respected family-run operation right on the edge of the Killarney National Park. They cater to absolute beginners and seasoned equestrians alike. Taking you away from traffic, their 1, 2, and 3-hour trails weave through the Knockreer Estate and along the northern shores of Lough Leane, offering panoramic views of the soaring MacGillycuddy's Reeks mountains."
+  },
+  {
+    "title": "Connemara 7-Day Luxury Equestrian Escape",
+    "operatorName": "Connemara Equestrian Escapes",
+    "slug": "connemara-7-day-luxury-equestrian-escape",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Ireland",
+      "County Galway",
+      "Connemara"
+    ],
+    "categories": [
+      "Horse Riding",
+      "Luxury Multi-Day",
+      "Culture & Heritage",
+      "Multi-Day"
+    ],
+    "priceFrom": 4750,
+    "priceCurrency": "EUR",
+    "priceDisplay": "From €4,750 per person sharing",
+    "priceExtra": "Non-rider companion rates available.",
+    "duration": "7 Days",
+    "groupSize": "Maximum 10",
+    "season": "May through October",
+    "meetingPoint": "Park House Hotel, Galway City (pickup point)",
+    "languages": "English",
+    "operatorWebsite": "https://connemaraequestrianescapes.com/",
+    "operatorContact": "info@connemaraequestrianescapes.com",
+    "externalBookingUrl": "https://connemaraequestrianescapes.com/7-day-standard-tour/",
+    "operatorTourBookingUrl": "https://connemaraequestrianescapes.com/7-day-standard-tour/",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": true,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": [
+      "Luxury Accommodation",
+      "Native Connemara Ponies",
+      "All-Inclusive"
+    ],
+    "whatsIncluded": [
+      "6 nights luxury accommodation (manors and castles)",
+      "All meals (gourmet standard)",
+      "6 days of riding on native ponies",
+      "Cultural tours and sightseeing",
+      "Luggage transfers"
+    ],
+    "notIncluded": [
+      "Flights to/from Ireland",
+      "Alcoholic beverages (unless specified)"
+    ],
+    "highlights": [
+      {
+        "title": "Wild Atlantic Way Riding",
+        "description": "Experience breathtaking beach canters and rugged mountain trails across the hauntingly beautiful Connemara landscape."
+      },
+      {
+        "title": "Cultural Immersion",
+        "description": "Blend equestrian adventure with local heritage, visiting abandoned famine villages, artisan craft makers, and historic castles."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJN-6yB52oW0gRp0v17Qy3uI8",
+        "relationType": "RELATION_TYPE_LOCATED_AT",
+        "placeName": "Connemara"
+      }
+    ],
+    "dateContacted": "2024-03-13",
+    "contactResponse": "yes",
+    "internalNotes": "Geared towards intermediate/advanced riders. Extremely high-end luxury product.",
+    "sortOrder": 2,
+    "cancellationPolicy": "Strict multi-day cancellation policy applies; travel insurance is mandatory.",
+    "editorialNote": "This isn't just a riding trek; it is a full immersion into the culture, history, and food of the West of Ireland from the back of a legendary native pony.",
+    "pullQuote": "Live and breathe the cultures and traditions of the Connemara people.",
+    "body": "For riders looking for a premium, multi-day adventure, Connemara Equestrian Escapes offers an award-winning 7-day journey. Based in Moycullen, the gateway to Connemara, this tour blends exhilarating horseback riding on native Connemara Ponies and Irish Draughts with profound cultural experiences. You'll spend your days traversing forest paths, mountain passes, and sweeping Atlantic beaches, and your nights enjoying gourmet meals and sleeping in opulent castle hotels."
+  },
+  {
+    "title": "Castle Leslie Estate Equestrian Experience",
+    "operatorName": "Castle Leslie Equestrian Centre",
+    "slug": "castle-leslie-estate-equestrian-experience",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Ireland",
+      "County Monaghan",
+      "Ireland's Ancient East"
+    ],
+    "categories": [
+      "Horse Riding",
+      "Cross Country",
+      "Estate Hack"
+    ],
+    "priceFrom": 80,
+    "priceCurrency": "EUR",
+    "priceDisplay": "From €80 per adult (approx)",
+    "priceExtra": "Various packages from 1-hour hacks to 5-day cross-country clinics.",
+    "duration": "1 to 3 hours (Day Trips)",
+    "groupSize": "Up to 8",
+    "season": "Year-round",
+    "meetingPoint": "Equestrian Centre, Castle Leslie Estate, Glaslough",
+    "languages": "English",
+    "operatorWebsite": "https://www.castleleslie.com/equestrian/",
+    "operatorContact": "stables@castleleslie.com",
+    "externalBookingUrl": "https://www.castleleslie.com/equestrian/",
+    "operatorTourBookingUrl": "https://www.castleleslie.com/equestrian/",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": false,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": [
+      "1,000 Acre Estate",
+      "Cross Country Course",
+      "World Class Facilities"
+    ],
+    "whatsIncluded": [
+      "Horse/pony matched to your ability",
+      "Professional BHS-approved instructor/guide",
+      "Use of world-class facilities"
+    ],
+    "notIncluded": [
+      "Accommodation (can be booked separately)",
+      "Meals"
+    ],
+    "highlights": [
+      {
+        "title": "Estate Hacking",
+        "description": "Explore 21 miles of meandering bridleways through ancient woodlands and glittering lakes."
+      },
+      {
+        "title": "Cross Country Jumping",
+        "description": "For experienced riders, tackle the estate's exhilarating rustic fences, logs, ditches, and water complexes."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJu2n-wZ_xXUgRQyO5X25cE_A",
+        "relationType": "RELATION_TYPE_LOCATED_AT",
+        "placeName": "Glaslough"
+      }
+    ],
+    "dateContacted": "2024-03-14",
+    "contactResponse": "yes",
+    "internalNotes": "One of the best equipped equestrian centres in the whole country. Highly regarded by serious riders.",
+    "sortOrder": 3,
+    "cancellationPolicy": "Subject to estate booking terms, usually 48 hours notice required.",
+    "editorialNote": "Whether you want a gentle walk through ancient trees or an adrenaline-fueled gallop over cross-country jumps, Castle Leslie is the gold standard for estate riding in Ireland.",
+    "pullQuote": "Discover the thrill of exploring the beautiful Irish countryside on an authentic 1,000-acre country estate.",
+    "body": "Just 80 minutes from Dublin, Castle Leslie Estate is one of Europe's finest equestrian playgrounds. The centre boasts an impressive array of facilities including an indoor arena with heated seating, an outdoor ménage, and 300 cross-country jumps dotted around a 1,000-acre private estate. With 21 miles of pristine bridleways winding past ancient woods and serene lakes, it offers an idyllic, traffic-free riding environment for absolute beginners and advanced showjumpers alike."
+  },
+  {
+    "title": "Dingle Peninsula Mountain & Beach Ride",
+    "operatorName": "Dingle Horse Riding",
+    "slug": "dingle-peninsula-mountain-beach-ride",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Ireland",
+      "County Kerry",
+      "Dingle Peninsula"
+    ],
+    "categories": [
+      "Horse Riding",
+      "Beach Riding",
+      "Trail Riding"
+    ],
+    "priceFrom": 70,
+    "priceCurrency": "EUR",
+    "priceDisplay": "From €70 per person",
+    "priceExtra": "Half-day, full-day, and week-long holidays also available.",
+    "duration": "1 hour to Full Day",
+    "groupSize": "Up to 8",
+    "season": "Year-round",
+    "meetingPoint": "Ballinaboola, Dingle, County Kerry",
+    "languages": "English",
+    "operatorWebsite": "https://www.dinglehorseriding.com/",
+    "operatorContact": "info@dinglehorseriding.com",
+    "externalBookingUrl": "https://www.dinglehorseriding.com/",
+    "operatorTourBookingUrl": "https://www.dinglehorseriding.com/",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": false,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": [
+      "Mountain Trails",
+      "Beach Canters",
+      "Irish Sport Horses"
+    ],
+    "whatsIncluded": [
+      "Guided trail ride",
+      "Use of riding helmets",
+      "Horse suited to rider's weight and experience"
+    ],
+    "notIncluded": [
+      "Food and drink"
+    ],
+    "highlights": [
+      {
+        "title": "Wild Atlantic Coast",
+        "description": "Experience the dramatic coastal beauty of the Dingle Peninsula from an elevated vantage point."
+      },
+      {
+        "title": "Beach Riding",
+        "description": "Experienced riders can enjoy the unparalleled exhilaration of cantering along Kerry's expansive, sandy beaches."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJb_f8I4FVRUgRIIz8kEMmFA0",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Dingle"
+      }
+    ],
+    "dateContacted": "2024-03-15",
+    "contactResponse": "pending",
+    "internalNotes": "Great selection of horses including Irish Draughts and Cobs. Note maximum weight limits (95kg/210lbs).",
+    "sortOrder": 4,
+    "cancellationPolicy": "48 hours notice required for standard trail ride cancellations.",
+    "editorialNote": "A fantastic way to see the remote, rugged mountains overlooking Dingle Bay, with specific routes designed for both complete novices and highly experienced riders.",
+    "pullQuote": "Taking in all the beauty and exhilaration of the mountains and beaches the Dingle Peninsula has to offer.",
+    "body": "Set on the dramatic west coast of Ireland, Dingle Horse Riding specializes in taking visitors through the rugged, cinematic landscapes of the Dingle Peninsula. Catering to riders over 12 years old, they offer a stable of fit, responsive Irish Sport Horses, Draughts, and Cobs. Beginners can enjoy a scenic 1-hour mountain hack, while experienced equestrians can book half-day or full-day excursions that combine steep mountain trails with the ultimate bucket-list activity: a thrilling canter along a remote Kerry beach."
+  }
+]

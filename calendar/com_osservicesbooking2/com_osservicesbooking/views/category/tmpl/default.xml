@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<metadata>
+	<layout title="List All Categories">
+		<message>
+			<![CDATA[List All Categories.]]>
+		</message>
+	</layout>
+	<state>
+		<name>List All Categories</name>
+		<description>List All Categories of Services Booking component</description>
+		<fields name="params">
+			<fieldset name="basic" label="Basic Setting">
+				<field name="introtext" type="editor" default="" label="Intro Text" description="Please enter Intro Text, it will be shown at top of Services listing" />
+			</fieldset>
+		</fields>
+	</state>
+</metadata>

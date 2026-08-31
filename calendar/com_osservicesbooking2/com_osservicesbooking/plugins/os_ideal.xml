@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<install version="1.0" type="osbplugin" group="payment">
+	<name>os_ideal</name>
+	<title>Mollie</title>
+	<author>Dang Thuc Dam</author>
+	<creationDate>2021-11-18 00:00:00</creationDate>
+	<copyright>Copyright 2010 - 2021 Ossolution Team</copyright>
+	<license>http://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU/GPL version 2</license>
+	<authorEmail>services@joomdonation.com</authorEmail>
+	<authorUrl>www.joomdonation.com</authorUrl>
+	<version>2.0</version>
+	<description>Mollie Payment Plugin For OS Services Booking Extension</description>
+	<config>
+		<fields name="params">
+			<fieldset name="basic">
+				<field name="api_key" type="text" size="60" label="API Key"
+					   description="Enter Your ideal Mollie API Key" default=""></field>
+				<field name="ipn_log" type="list" label="Log IPN messages" description="This is only used for debug purpose when requested. Please set it to No unless requested by our support team" default="0">
+					<option value="0">No</option>
+					<option value="1">Yes</option>
+				</field>
+			</fieldset>
+		</fields>
+	</config>
+	<files>
+		<filename>os_ideal.php</filename>
+		<folder>mollie</folder>
+	</files>
+	<languages>
+	</languages>
+	<installsql/>
+	<installfile/>
+</install>

@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "betsy",
+    "name": "Betsy",
+    "bio": "Travel writer with a particular love for the Atlantic coast, slow travel, and places that require a ferry to reach.",
+    "avatarInitials": "B",
+    "location": "Ireland & France",
+    "specialisms": ["Atlantic coast", "slow travel", "island life", "food and drink", "photography travel"]
+  },
+  {
+    "slug": "darren",
+    "name": "Darren",
+    "bio": "Photographer and writer covering Irish travel, expedition cruising, and life around the Atlantic.",
+    "avatarInitials": "D",
+    "location": "Ireland",
+    "specialisms": ["photography", "Ireland", "cruises", "expedition travel"]
+  }
+]

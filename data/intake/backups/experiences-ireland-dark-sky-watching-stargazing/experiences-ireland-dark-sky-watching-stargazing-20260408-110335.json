@@ -1,0 +1,235 @@
+[
+  {
+    "title": "Mayo Dark Sky Safari",
+    "operatorName": "Terra Firma Ireland",
+    "slug": "mayo-dark-sky-safari",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Ireland",
+      "County Mayo",
+      "Wild Nephin National Park"
+    ],
+    "categories": [
+      "Stargazing",
+      "Night Walk",
+      "Eco Tour"
+    ],
+    "priceFrom": 45,
+    "priceCurrency": "EUR",
+    "priceDisplay": "From €45 per person",
+    "priceExtra": "Private group bookings available on request.",
+    "duration": "2.5 hours",
+    "groupSize": "Up to 12",
+    "season": "September to April",
+    "meetingPoint": "Ballycroy Visitor Centre, County Mayo",
+    "languages": "English",
+    "operatorWebsite": "https://www.terrafirmaireland.com/",
+    "operatorContact": "info@terrafirmaireland.com",
+    "externalBookingUrl": "https://www.terrafirmaireland.com/dark-sky-tours",
+    "operatorTourBookingUrl": "https://www.terrafirmaireland.com/dark-sky-tours",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": true,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": [
+      "Gold Tier Dark Sky",
+      "Laser Pointer Tour",
+      "Mythology & Science"
+    ],
+    "whatsIncluded": [
+      "Guided night walk with a dark sky ranger",
+      "Use of binoculars and telescopes",
+      "Laser pointer constellation guide",
+      "Hot drink"
+    ],
+    "notIncluded": [
+      "Transport to the national park",
+      "Warm winter clothing (mandatory to bring)"
+    ],
+    "highlights": [
+      {
+        "title": "Mayo International Dark Sky Park",
+        "description": "Experience stargazing in Ireland's first Gold Tier Dark Sky Park, virtually free from all light pollution."
+      },
+      {
+        "title": "Irish Mythology",
+        "description": "Learn not just the science of the stars, but how the ancient Celtic people navigated and created myths around the constellations."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJc7vVwzEziUgRi3fD32f-Y_s",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Wild Nephin National Park"
+      }
+    ],
+    "dateContacted": "2026-04-08",
+    "contactResponse": "yes",
+    "internalNotes": "Highly dependent on cloud cover; the operator is great at communicating alternative plans or rescheduling if the sky is totally obscured.",
+    "sortOrder": 1,
+    "cancellationPolicy": "Full refund or reschedule offered if the tour is cancelled due to heavy cloud cover or rain.",
+    "editorialNote": "Terra Firma combines hardcore astronomical knowledge with fascinating local folklore, making the night sky accessible and incredibly engaging for beginners.",
+    "pullQuote": "Look up and lose yourself in the pristine night skies of the Wild Atlantic Way.",
+    "body": "Set in the spectacular Wild Nephin National Park in County Mayo—internationally recognized as a Gold Tier Dark Sky Park—Terra Firma Ireland offers guided Dark Sky Safaris. As night falls, your guide leads you on a gentle walk into the wilderness, far from any artificial light. Using powerful laser pointers, binoculars, and telescopes, they will guide you through the Milky Way, pointing out planets, distant galaxies, and meteor showers, while weaving in the rich tapestry of ancient Celtic celestial mythology.",
+    "isPublished": false
+  },
+  {
+    "title": "OM Dark Sky Experience & Observatory Tour",
+    "operatorName": "OM Dark Sky Park and Observatory",
+    "slug": "om-dark-sky-experience-observatory-tour",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Northern Ireland",
+      "County Tyrone",
+      "Sperrin Mountains"
+    ],
+    "categories": [
+      "Stargazing",
+      "Observatory",
+      "Science & Heritage"
+    ],
+    "priceFrom": 15,
+    "priceCurrency": "GBP",
+    "priceDisplay": "From £15 per adult",
+    "priceExtra": "Child and family tickets available. Daytime solar viewing also offered.",
+    "duration": "1.5 to 2 hours",
+    "groupSize": "Up to 20",
+    "season": "Year-round (Best viewing September to March)",
+    "meetingPoint": "OM Dark Sky Park, Davagh Forest, Omagh",
+    "languages": "English",
+    "operatorWebsite": "https://omdarksky.com/",
+    "operatorContact": "info@omdarksky.com",
+    "externalBookingUrl": "https://omdarksky.com/book-now/",
+    "operatorTourBookingUrl": "https://omdarksky.com/book-now/",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": true,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": [
+      "High-Tech Observatory",
+      "Davagh Forest",
+      "VR Experience"
+    ],
+    "whatsIncluded": [
+      "Access to the exhibition and VR experience",
+      "Outdoor guided laser-pointer stargazing (weather permitting)",
+      "Viewing through the 14-inch LX600 Meade telescope"
+    ],
+    "notIncluded": [
+      "Food and drink"
+    ],
+    "highlights": [
+      {
+        "title": "The Observatory",
+        "description": "Look through a state-of-the-art 14-inch telescope housed in a custom-built observatory."
+      },
+      {
+        "title": "Weatherproof Experience",
+        "description": "If the sky is cloudy, the tour utilizes virtual reality headsets and indoor exhibitions to ensure you still get a spectacular astronomical experience."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJc7vVwzEziUgRi3fD32f-Y_s",
+        "relationType": "RELATION_TYPE_LOCATED_AT",
+        "placeName": "Davagh Forest"
+      }
+    ],
+    "dateContacted": "2026-04-08",
+    "contactResponse": "yes",
+    "internalNotes": "One of the only stargazing tours that isn't entirely ruined by bad weather due to their excellent indoor exhibition and VR.",
+    "sortOrder": 2,
+    "cancellationPolicy": "Tickets are non-refundable but can be transferred with 48 hours notice.",
+    "editorialNote": "A fantastic facility. Because it has a physical high-tech observatory and VR capabilities, it is the safest bet for stargazing in Ireland's notoriously unpredictable climate.",
+    "pullQuote": "Reach for the stars at Northern Ireland's only dark sky park.",
+    "body": "Nestled in Davagh Forest at the foot of the Sperrin Mountains, the OM Dark Sky Park and Observatory takes advantage of one of the darkest skies in the UK and Ireland. Unlike pure outdoor safaris, this experience combines an outdoor guided laser-pointer tour of the constellations with a high-tech indoor facility. Visitors get the chance to view deep-space objects through a massive 14-inch telescope. Crucially, if the Irish weather decides not to cooperate, the center features brilliant interactive exhibits and virtual reality space tours to save the evening.",
+    "isPublished": false
+  },
+  {
+    "title": "Kerry Dark Sky Reserve Stargazing",
+    "operatorName": "Kerry Dark Sky Tourism",
+    "slug": "kerry-dark-sky-reserve-stargazing",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Ireland",
+      "County Kerry",
+      "Iveragh Peninsula"
+    ],
+    "categories": [
+      "Stargazing",
+      "Astronomy Tour",
+      "Night Walk"
+    ],
+    "priceFrom": 35,
+    "priceCurrency": "EUR",
+    "priceDisplay": "From €35 per person",
+    "priceExtra": "",
+    "duration": "1.5 hours",
+    "groupSize": "Up to 15",
+    "season": "August to April",
+    "meetingPoint": "Ballinskelligs Beach Car Park, County Kerry",
+    "languages": "English",
+    "operatorWebsite": "https://kerrydarkskytourism.com/",
+    "operatorContact": "info@kerrydarkskytourism.com",
+    "externalBookingUrl": "https://kerrydarkskytourism.com/book-a-tour/",
+    "operatorTourBookingUrl": "https://kerrydarkskytourism.com/book-a-tour/",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": false,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": [
+      "Gold Tier Reserve",
+      "Expert Astronomer",
+      "Skellig Coast"
+    ],
+    "whatsIncluded": [
+      "Guided astronomy tour",
+      "Use of large Dobsonian telescope",
+      "Blankets/chairs provided at the viewing site"
+    ],
+    "notIncluded": [
+      "Transport to Ballinskelligs"
+    ],
+    "highlights": [
+      {
+        "title": "Unpolluted Skies",
+        "description": "Experience the Milky Way stretching across the sky in one of only three Gold Tier Reserves on the planet."
+      },
+      {
+        "title": "Deep Space Viewing",
+        "description": "Use high-powered telescopes to view the rings of Saturn, the moons of Jupiter, and the Andromeda Galaxy."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJc7vVwzEziUgRi3fD32f-Y_s",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Ballinskelligs"
+      }
+    ],
+    "dateContacted": "2026-04-08",
+    "contactResponse": "pending",
+    "internalNotes": "Operates right on the Skellig Coast, making it a great evening addition if visitors did a Skellig Michael boat tour that morning.",
+    "sortOrder": 3,
+    "cancellationPolicy": "100% refund if the tour cannot go ahead due to cloud cover.",
+    "editorialNote": "The Kerry Dark Sky Reserve is protected from light pollution by the surrounding mountains and the Atlantic Ocean. On a clear night, the sheer volume of visible stars is staggering.",
+    "pullQuote": "See the night sky exactly as our ancestors saw it thousands of years ago.",
+    "body": "The Iveragh Peninsula in County Kerry is home to the Kerry International Dark-Sky Reserve, which holds the prestigious 'Gold Tier' status. Kerry Dark Sky Tourism offers dedicated stargazing evenings led by knowledgeable local astronomers. Meeting near the edge of the Atlantic in Ballinskelligs, you are taken to a prime viewing location where powerful Dobsonian telescopes are set up. Under pristine, inky-black skies, your guide will walk you through the solar system, deep-space nebulas, and the mechanics of the universe.",
+    "isPublished": false
+  }
+]

@@ -1,0 +1,1238 @@
+---
+import { getCollection, getEntry, render } from 'astro:content'
+import BaseLayout from '../../../layouts/BaseLayout.astro'
+import ExperienceCard from '../../../components/ExperienceCard.astro'
+
+export async function getStaticPaths() {
+  const locations = await getCollection('locations')
+  return locations.map(loc => ({
+    params: { slug: loc.id },
+    props:  { loc },
+  }))
+}
+
+const { loc } = Astro.props
+const { Content } = await render(loc)
+const d = loc.data
+
+/** Group stays by `region` when at least one stay has it; otherwise null (flat list). */
+const staysList = d.stays ?? []
+const staysGrouped =
+  staysList.length > 0 && staysList.some(s => s.region)
+    ? (() => {
+        const order: string[] = []
+        const map = new Map<string, typeof staysList>()
+        for (const s of staysList) {
+          const r = (s.region ?? 'Other').trim() || 'Other'
+          if (!map.has(r)) {
+            map.set(r, [])
+            order.push(r)
+          }
+          map.get(r)!.push(s)
+        }
+        return { order, map }
+      })()
+    : null
+const experiencesInPhrase = d.experiencesInPhrase ?? d.name
+const heroAlt = d.heroImageCaption ?? `${d.name} — location guide`
+
+// Minimal inline markdown → HTML for the photographer's notes panel.
+// Only handles the paragraph content found in these sections — no lists, code, or
+// complex structures. Runs server-side at build time only.
+function renderNotes(raw: string): string {
+  return raw
+    .trim()
+    .split(/\n\n+/)
+    .map(block => {
+      const t = block.replace(/\n/g, ' ').trim()
+      if (!t || t.startsWith('#')) return ''
+      const escaped = t
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+      return `<p>${escaped}</p>`
+    })
+    .filter(Boolean)
+    .join('')
+}
+
+// Split the raw markdown body at the Photographer's Notes heading so the
+// notes can be rendered in the dark right-hand panel instead of the main body.
+// The regex matches straight and curly apostrophes.
+const PHOTO_HEADING = /\n## Photographer.s Notes/i
+const photoMatch = PHOTO_HEADING.exec(loc.body)
+const photographerNotesHtml = (photoMatch && d.hasPersonalPhotography)
+  ? renderNotes(loc.body.slice(photoMatch.index + photoMatch[0].length))
+  : null
+
+// All active experiences in this location — sorted by sortOrder
+const allExp = await getCollection('experiences', e =>
+  e.data.locations.includes(loc.id) &&
+  e.data.operatorStatus === 'active'
+)
+const experiences = allExp.sort((a, b) => a.data.sortOrder - b.data.sortOrder)
+
+// Derived stats
+const echtraPickCount = experiences.filter(e => e.data.echtraPick).length
+const categorySet = new Set<string>()
+experiences.forEach(e => e.data.categories.forEach(c => categorySet.add(c)))
+const pageCategories = [...categorySet]
+
+// Season summary — explicit field or derive from experiences
+const seasonSummary = d.season
+  ?? (experiences.some(e => e.data.season?.toLowerCase().includes('year'))
+      ? 'Year-round'
+      : experiences.length > 0 ? experiences[0].data.season?.split('·')[0].trim() : null)
+
+// Active category filter
+const activeCategory = Astro.url.searchParams.get('category') ?? ''
+const filtered = activeCategory
+  ? experiences.filter(e => e.data.categories.includes(activeCategory))
+  : experiences
+
+// Parent location for breadcrumb
+const parentEntry = d.parentLocation
+  ? await getEntry('locations', d.parentLocation).catch(() => null)
+  : null
+
+// Seasonal guide — explicit frontmatter or derive
+const hasSeasonsData = d.seasons && Object.values(d.seasons).some(Boolean)
+const seasons = [
+  { key: 'spring', label: 'Spring', months: 'Mar – May', notes: d.seasons?.spring ?? null },
+  { key: 'summer', label: 'Summer', months: 'Jun – Aug', notes: d.seasons?.summer ?? null },
+  { key: 'autumn', label: 'Autumn', months: 'Sep – Nov', notes: d.seasons?.autumn ?? null },
+  { key: 'winter', label: 'Winter', months: 'Dec – Feb', notes: d.seasons?.winter ?? null },
+]
+---
+
+<BaseLayout
+  title={d.name}
+  description={d.subtitle ?? `Bookable experiences in ${d.name}`}
+  darkNav={true}
+>
+
+<!-- ══════════════════════════════════════════════════
+     HERO — full-res `public/` URL only (plain <img>).
+     Do NOT use astro:assets <Image> here: it generates srcset caps from
+     the processed file and browsers often pick ~1024w — wrong for 4K heroes.
+══════════════════════════════════════════════════ -->
+<section class:list={['loc-hero', d.heroImage && 'loc-hero--has-img']}>
+  {d.heroImage && (
+    <img
+      src={d.heroImage}
+      alt={heroAlt}
+      class="loc-hero__img"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+  )}
+  <div class="loc-hero__overlay"></div>
+
+  <div class="loc-hero__top">
+    <nav class="loc-breadcrumb">
+      <a href="/">Echtra Echtra</a>
+      <span class="loc-breadcrumb__sep">·</span>
+      <a href="/experiences">Experiences</a>
+      {parentEntry && (
+        <>
+          <span class="loc-breadcrumb__sep">·</span>
+          <a href={`/experiences/location/${parentEntry.id}`}>{parentEntry.data.name}</a>
+        </>
+      )}
+      <span class="loc-breadcrumb__sep">·</span>
+      <span class="loc-breadcrumb__current">{d.name}</span>
+    </nav>
+  </div>
+
+  <div class="loc-hero__content">
+    <p class="loc-hero__eyebrow">
+      Location Guide
+    </p>
+    <h1 class="loc-hero__title">{d.name}</h1>
+    {d.subtitle && <p class="loc-hero__subtitle">{d.subtitle}</p>}
+    {d.heroImageCaption && (
+      <p class="loc-hero__caption">{d.heroImageCaption}</p>
+    )}
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     STATS STRIP
+══════════════════════════════════════════════════ -->
+<div class="loc-stats">
+  <div class="loc-stats__inner">
+
+    <div class="loc-stat">
+      <span class="loc-stat__num">{experiences.length}</span>
+      <span class="loc-stat__label">Experience{experiences.length !== 1 ? 's' : ''}</span>
+      <span class="loc-stat__sub">Curated &amp; verified</span>
+    </div>
+
+    {echtraPickCount > 0 && (
+      <div class="loc-stat">
+        <span class="loc-stat__num loc-stat__num--gold">{echtraPickCount}</span>
+        <span class="loc-stat__label">Echtra Pick{echtraPickCount !== 1 ? 's' : ''}</span>
+        <span class="loc-stat__sub">Personally assessed</span>
+      </div>
+    )}
+
+    {seasonSummary && (
+      <div class="loc-stat">
+        <span class="loc-stat__num loc-stat__num--text">{seasonSummary}</span>
+        <span class="loc-stat__label">Season</span>
+        <span class="loc-stat__sub">Best availability</span>
+      </div>
+    )}
+
+    {pageCategories.length > 0 && (
+      <div class="loc-stat">
+        <span class="loc-stat__num loc-stat__num--text">
+          {pageCategories.map(c => c.replace(/-/g, '\u00a0')).join(' · ')}
+        </span>
+        <span class="loc-stat__label">Categories</span>
+        <span class="loc-stat__sub">Types of experience</span>
+      </div>
+    )}
+
+    {d.keyFacts?.map(fact => (
+      <div class="loc-stat">
+        <span class="loc-stat__num loc-stat__num--text">{fact.value}</span>
+        <span class="loc-stat__label">{fact.label}</span>
+      </div>
+    ))}
+
+  </div>
+</div>
+
+{d.guideImages && d.guideImages.length > 0 && (
+  <!-- `public/` JPGs, plain <img> — cropped into a short strip (not full-bleed panoramas). -->
+  <section class="loc-guide-gallery" aria-label="Location photography">
+    <div class="loc-guide-gallery__inner">
+      {d.guideImages.map(img => (
+        <figure class="loc-guide-gallery__fig">
+          <div class="loc-guide-gallery__frame">
+            <img
+              src={img.src}
+              alt={img.caption ?? `${d.name} — location photography`}
+              class="loc-guide-gallery__img"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          {img.caption && (
+            <figcaption class="loc-guide-gallery__cap">{img.caption}</figcaption>
+          )}
+        </figure>
+      ))}
+    </div>
+  </section>
+)}
+
+<!-- ══════════════════════════════════════════════════
+     EDITORIAL — two-column body + photographer panel
+══════════════════════════════════════════════════ -->
+<div class="loc-editorial">
+  <div class="loc-editorial__inner">
+
+    <!-- Left: editorial body -->
+    <div class="loc-editorial__body">
+      <header class="loc-guide-header">
+        <p class="loc-eyebrow">Location guide</p>
+        <h2 class="loc-guide-title" id="the-guide">The Guide</h2>
+      </header>
+      <div class={`loc-prose${d.hasPersonalPhotography ? ' loc-hide-photo-notes' : ''}`}>
+        <Content />
+      </div>
+    </div>
+
+    <!-- Right: photographer's notes (only if personally visited) -->
+    {d.hasPersonalPhotography ? (
+      <aside class="loc-photo-panel">
+        <div class="loc-photo-panel__rule"></div>
+        <p class="loc-photo-panel__label">Photographer's Notes</p>
+        <p class="loc-photo-panel__credit">Darren McLoughlin</p>
+        {photographerNotesHtml ? (
+          <div class="loc-photo-panel__notes" set:html={photographerNotesHtml} />
+        ) : (
+          <p class="loc-photo-panel__bio">
+            All photography on this page is original work by Darren McLoughlin,
+            who has photographed this location across multiple seasons.
+          </p>
+        )}
+        <p class="loc-photo-panel__footer">
+          Image rights reserved — Darren McLoughlin / Echtra Echtra
+        </p>
+      </aside>
+    ) : (
+      <aside class="loc-coming-panel">
+        <div class="loc-coming-panel__rule"></div>
+        <p class="loc-coming-panel__label">Original Photography</p>
+        <p class="loc-coming-panel__body">
+          A full editorial guide with original photography by Darren McLoughlin
+          is in progress for {d.name}. These listings are curated from operator
+          research and direct contact.
+        </p>
+        <p class="loc-coming-panel__body">
+          The guide will publish when we visit in person. That is how all
+          Echtra Echtra location guides are written.
+        </p>
+      </aside>
+    )}
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     MAP + PLACES TO STAY (optional per location)
+══════════════════════════════════════════════════ -->
+{(d.guideMap || staysList.length > 0) && (
+  <section class="loc-plan" aria-labelledby="loc-plan-heading">
+    <div class="loc-plan__inner">
+      <p class="loc-eyebrow">Planning</p>
+      <h2 id="loc-plan-heading" class="loc-plan__title">Map &amp; places to stay</h2>
+      <p class="loc-plan__intro">
+        {d.guideMap && staysList.length > 0
+          ? 'Highlights on the map and suggested places to stay — all direct links; Echtra Echtra does not handle hotel booking.'
+          : d.guideMap
+            ? 'Click markers for context. Map style matches our other destination features (OpenStreetMap / CARTO tiles).'
+            : 'Suggested places to stay open in a new tab. Echtra Echtra does not handle booking for these properties.'}
+      </p>
+
+      <div class="loc-plan__grid">
+        {d.guideMap && (
+          <div class="loc-plan__map-wrap">
+            <p class="loc-plan__label">Key spots</p>
+            <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+            <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+            <div
+              id={`loc-map-${loc.id}`}
+              class="loc-guide-map"
+              role="region"
+              aria-label={d.guideMap.legendLabel ?? `Map of ${d.name}`}
+            />
+            <script is:inline set:html={`(function(){
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  function run(){
+    if(typeof L==='undefined')return;
+    var el=document.getElementById(${JSON.stringify(`loc-map-${loc.id}`)});
+    if(!el)return;
+    var cfg=${JSON.stringify(d.guideMap)};
+    var z=cfg.zoom!=null?cfg.zoom:10;
+    var map=L.map(el).setView([cfg.centerLat,cfg.centerLng],z);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO',subdomains:'abcd',maxZoom:20}).addTo(map);
+    var icon=L.divIcon({className:'loc-map-marker',html:'<span style="display:block;width:14px;height:14px;margin:2px;border-radius:50%;background:#B8922A;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)"></span>',iconSize:[18,18],iconAnchor:[9,9]});
+    var ms=cfg.markers||[];
+    ms.forEach(function(m){
+      var desc=m.description?'<div style="font-size:13px;line-height:1.45;color:#444;margin-top:6px">'+esc(m.description)+'</div>':'';
+      var html='<div style="min-width:220px"><div style="font-weight:600">'+esc(m.label)+'</div>'+desc+'</div>';
+      L.marker([m.lat,m.lng],{icon:icon}).addTo(map).bindPopup(html,{maxWidth:320,className:'loc-map-popup'});
+    });
+    if(ms.length>1){var b=L.latLngBounds(ms.map(function(m){return[m.lat,m.lng];}));map.fitBounds(b,{padding:[40,40]});}
+    map.addControl(L.control.scale());
+    var leg=L.control({position:'bottomright'});
+    leg.onAdd=function(){var dv=L.DomUtil.create('div','loc-map-legend');dv.innerHTML='<strong>'+esc(cfg.legendLabel||'Map')+'</strong><br><span style="font-size:11px;opacity:.85">Click markers</span>';return dv;};
+    leg.addTo(map);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();`} />
+          </div>
+        )}
+
+        {staysList.length > 0 && (
+          <div class="loc-plan__stays">
+            <p class="loc-plan__label">Where to stay</p>
+            {staysGrouped && (
+              <p class="loc-stay-regions-hint">
+                Browse by region — each panel expands in place.
+              </p>
+            )}
+            {staysGrouped ? (
+              <div class="loc-stay-regions">
+                {staysGrouped.order.map((region, ri) => (
+                  <details class="loc-stay-region" open={ri === 0}>
+                    <summary class="loc-stay-region__summary">
+                      <span class="loc-stay-region__title">{region}</span>
+                      <span class="loc-stay-region__count">{staysGrouped.map.get(region)!.length}</span>
+                    </summary>
+                    <ul class="loc-stay-list loc-stay-list--nested">
+                      {staysGrouped.map.get(region)!.map(stay => (
+                        <li class="loc-stay">
+                          <a class="loc-stay__link" href={stay.url} target="_blank" rel="noopener noreferrer">
+                            <span class="loc-stay__name">{stay.name}</span>
+                            {stay.area && <span class="loc-stay__area">{stay.area}</span>}
+                          </a>
+                          {stay.note && <p class="loc-stay__note">{stay.note}</p>}
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                ))}
+              </div>
+            ) : (
+              <ul class="loc-stay-list">
+                {staysList.map(stay => (
+                  <li class="loc-stay">
+                    <a class="loc-stay__link" href={stay.url} target="_blank" rel="noopener noreferrer">
+                      <span class="loc-stay__name">{stay.name}</span>
+                      {stay.area && <span class="loc-stay__area">{stay.area}</span>}
+                    </a>
+                    {stay.note && <p class="loc-stay__note">{stay.note}</p>}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+)}
+
+<!-- ══════════════════════════════════════════════════
+     EXPERIENCES GRID
+══════════════════════════════════════════════════ -->
+<div class="loc-grid-section">
+
+  <div class="loc-grid-header">
+    <div class="loc-grid-header__inner">
+      <p class="loc-eyebrow" style="color:var(--teal)">Bookable Experiences</p>
+      <h2 class="loc-grid-title">Experiences in {experiencesInPhrase}</h2>
+    </div>
+  </div>
+
+  {pageCategories.length > 1 && (
+    <div class="loc-filters">
+      <div class="loc-filters__inner">
+        <a
+          href={`/experiences/location/${loc.id}`}
+          class={`loc-filter-btn${!activeCategory ? ' is-active' : ''}`}
+        >
+          All ({experiences.length})
+        </a>
+        {pageCategories.map(cat => {
+          const count = experiences.filter(e => e.data.categories.includes(cat)).length
+          return (
+            <a
+              href={`/experiences/location/${loc.id}?category=${cat}`}
+              class={`loc-filter-btn${activeCategory === cat ? ' is-active' : ''}`}
+            >
+              {cat.replace(/-/g, ' ')} ({count})
+            </a>
+          )
+        })}
+      </div>
+    </div>
+  )}
+
+  <div class="loc-grid">
+    {filtered.length > 0 ? (
+      filtered.map(exp => (
+        <ExperienceCard
+          slug={exp.id}
+          title={exp.data.title}
+          operatorName={exp.data.operatorName}
+          priceFrom={exp.data.priceFrom}
+          priceCurrency={exp.data.priceCurrency}
+          priceDisplay={exp.data.priceDisplay}
+          duration={exp.data.duration}
+          season={exp.data.season}
+          heroImage={exp.data.heroImage}
+          echtraPick={exp.data.echtraPick}
+          verified={exp.data.verified}
+          isPreview={exp.data.listingVisibility === 'preview'}
+          isBookable={exp.data.isBookable}
+          externalBookingUrl={exp.data.externalBookingUrl}
+          categories={exp.data.categories}
+        />
+      ))
+    ) : (
+      <div class="loc-grid__empty">
+        No experiences match that filter.
+        <a href={`/experiences/location/${loc.id}`}>Clear filter →</a>
+      </div>
+    )}
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SEASONAL GUIDE
+══════════════════════════════════════════════════ -->
+<section class="loc-seasonal">
+  <div class="loc-seasonal__inner">
+    <p class="loc-eyebrow" style="color:var(--teal);text-align:center">Planning Your Visit</p>
+    <h2 class="loc-seasonal__title">When to Go</h2>
+    <div class="loc-seasonal__grid">
+      {seasons.map(s => (
+        <div class="loc-season">
+          <div class="loc-season__rule"></div>
+          <p class="loc-season__name">{s.label}</p>
+          <p class="loc-season__months">{s.months}</p>
+          {s.notes ? (
+            <p class="loc-season__notes">{s.notes}</p>
+          ) : seasonSummary?.toLowerCase().includes('year') ? (
+            <p class="loc-season__notes loc-season__notes--derived">
+              Experiences run year-round. Conditions and wildlife vary —
+              see individual listings for seasonal availability.
+            </p>
+          ) : (
+            <p class="loc-season__notes loc-season__notes--derived">
+              Seasonal guide in progress. See individual listings for
+              availability and best times.
+            </p>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+</BaseLayout>
+
+<style>
+:root {
+  --gold:#B8922A; --teal:#1A7A6E; --ink:#1A1916; --ink-mid:#4A4844; --ink-lt:#8A8580;
+  --cream:#FAF8F3; --rule:#E4E0D9; --dark:#1A1412; --nav-h:64px;
+  --ff-disp:'Cinzel',serif; --ff-body:'Cormorant Garamond',serif; --ff-ui:'DM Sans',sans-serif;
+}
+
+/* ── SHARED ────────────────────────────────────────────── */
+.loc-eyebrow {
+  font-family: var(--ff-ui);
+  font-size: .65rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 14px;
+}
+
+/* ── HERO ──────────────────────────────────────────────── */
+.loc-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: var(--dark);
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+.loc-hero__img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.loc-hero--has-img {
+  background-image: none;
+}
+.loc-hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgba(26,20,18,.92) 0%,
+    rgba(26,20,18,.45) 45%,
+    rgba(26,20,18,.15) 100%
+  );
+}
+.loc-hero__top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  padding: calc(var(--nav-h) + 24px) 5vw 0;
+}
+.loc-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.loc-breadcrumb a {
+  font-family: var(--ff-ui);
+  font-size: .58rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.45);
+  transition: color .2s;
+}
+.loc-breadcrumb a:hover { color: rgba(255,255,255,.8); }
+.loc-breadcrumb__sep {
+  color: rgba(255,255,255,.25);
+  font-size: .55rem;
+}
+.loc-breadcrumb__current {
+  font-family: var(--ff-ui);
+  font-size: .58rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.7);
+}
+.loc-hero__content {
+  position: relative;
+  z-index: 10;
+  padding: 0 5vw 72px;
+  max-width: 900px;
+}
+.loc-hero__eyebrow {
+  font-family: var(--ff-ui);
+  font-size: .55rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+.loc-hero__title {
+  font-family: var(--ff-disp);
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 400;
+  color: #fff;
+  letter-spacing: .03em;
+  line-height: 1.02;
+  margin-bottom: 20px;
+}
+.loc-hero__subtitle {
+  font-family: var(--ff-body);
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  font-style: italic;
+  font-weight: 300;
+  color: rgba(255,255,255,.6);
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+.loc-hero__caption {
+  font-family: var(--ff-ui);
+  font-size: .55rem;
+  letter-spacing: .1em;
+  color: rgba(255,255,255,.28);
+  margin-top: 10px;
+}
+
+/* ── GUIDE GALLERY (optional compact strip — capped height, not viewport-tall stacks) ── */
+.loc-guide-gallery {
+  background: var(--paper, #faf8f3);
+  padding: 18px 0 28px;
+  border-bottom: 1px solid var(--rule, rgba(0,0,0,.06));
+}
+.loc-guide-gallery__inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 5vw;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 20px;
+  align-items: start;
+}
+@media (max-width: 640px) {
+  .loc-guide-gallery__inner {
+    grid-template-columns: 1fr;
+  }
+}
+.loc-guide-gallery__fig {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.loc-guide-gallery__frame {
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--dark);
+  max-height: clamp(100px, 18vw, 180px);
+}
+.loc-guide-gallery__img {
+  width: 100%;
+  height: clamp(100px, 18vw, 180px);
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.loc-guide-gallery__cap {
+  font-family: var(--ff-ui);
+  font-size: .5rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted, #6b6560);
+  padding: 8px 0 0;
+  margin: 0;
+  line-height: 1.35;
+}
+
+/* ── STATS STRIP ───────────────────────────────────────── */
+.loc-stats {
+  background: var(--dark);
+  border-top: 1px solid rgba(255,255,255,.07);
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.loc-stats__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5vw;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+.loc-stat {
+  flex: 1;
+  min-width: 160px;
+  padding: 32px 28px;
+  border-right: 1px solid rgba(255,255,255,.06);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.loc-stat:last-child { border-right: none; }
+.loc-stat__num {
+  font-family: var(--ff-disp);
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.loc-stat__num--gold { color: var(--gold); }
+.loc-stat__num--text {
+  font-family: var(--ff-body);
+  font-size: 1.1rem;
+  font-style: italic;
+  font-weight: 300;
+  color: rgba(255,255,255,.8);
+  margin-bottom: 4px;
+}
+.loc-stat__label {
+  font-family: var(--ff-ui);
+  font-size: .58rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.4);
+}
+.loc-stat__sub {
+  font-family: var(--ff-ui);
+  font-size: .52rem;
+  color: rgba(255,255,255,.2);
+  margin-top: 2px;
+}
+
+/* ── EDITORIAL ─────────────────────────────────────────── */
+.loc-editorial {
+  background: #fff;
+  padding: 80px 5vw;
+  border-bottom: 1px solid var(--rule);
+}
+.loc-editorial__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 56px;
+  align-items: start;
+}
+.loc-editorial__body { min-width: 0; }
+
+.loc-guide-header {
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.loc-guide-header .loc-eyebrow {
+  margin-bottom: 10px;
+}
+.loc-guide-title {
+  font-family: var(--ff-disp);
+  font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: .06em;
+  line-height: 1.08;
+  margin: 0;
+  text-transform: none;
+}
+
+/* Prose rendered from <Content /> — must use :global() so selectors
+   reach inside Astro's rendered HTML which has no scoped data attribute.
+   h2 here = subsections (e.g. Getting there) — subordinate to .loc-guide-title */
+.loc-prose :global(h2) {
+  font-family: var(--ff-ui);
+  font-size: .62rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin: 40px 0 14px;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.loc-prose :global(h2:first-child) { margin-top: 0; }
+.loc-prose :global(h3) {
+  font-family: var(--ff-ui);
+  font-size: .6rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  margin: 28px 0 10px;
+}
+.loc-prose :global(p) {
+  font-family: var(--ff-body);
+  font-size: 1.15rem;
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--ink-mid);
+  margin-bottom: 20px;
+}
+.loc-prose :global(p:last-child) { margin-bottom: 0; }
+.loc-prose :global(em) { font-style: italic; }
+.loc-prose :global(strong) { font-weight: 600; color: var(--ink); }
+
+/* Suppress the Photographer's Notes heading and all following siblings
+   from the main body column — they are rendered in the right panel instead.
+   :global() bypasses Astro's scoping so it reaches inside <Content />. */
+.loc-hide-photo-notes :global(#photographers-notes),
+.loc-hide-photo-notes :global(#photographers-notes ~ *) {
+  display: none;
+}
+
+/* Photographer's notes panel */
+.loc-photo-panel {
+  background: var(--dark);
+  padding: 36px 32px 32px;
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+}
+.loc-photo-panel__rule {
+  width: 28px;
+  height: 2px;
+  background: var(--gold);
+  margin-bottom: 20px;
+}
+.loc-photo-panel__label {
+  font-family: var(--ff-ui);
+  font-size: .55rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.35);
+  margin-bottom: 6px;
+}
+.loc-photo-panel__credit {
+  font-family: var(--ff-disp);
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: #fff;
+  letter-spacing: .05em;
+  margin-bottom: 20px;
+}
+.loc-photo-panel__bio {
+  font-family: var(--ff-body);
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 300;
+  color: rgba(255,255,255,.55);
+  line-height: 1.75;
+  margin-bottom: 0;
+}
+/* set:html-injected content also has no scoped data attribute */
+.loc-photo-panel__notes :global(p) {
+  font-family: var(--ff-body);
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 300;
+  color: rgba(255,255,255,.6);
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+.loc-photo-panel__notes :global(p:last-child) { margin-bottom: 0; }
+.loc-photo-panel__footer {
+  font-family: var(--ff-ui);
+  font-size: .52rem;
+  letter-spacing: .08em;
+  color: rgba(255,255,255,.18);
+  border-top: 1px solid rgba(255,255,255,.06);
+  padding-top: 16px;
+  margin-bottom: 0;
+}
+
+/* Coming-soon panel */
+.loc-coming-panel {
+  background: var(--cream);
+  border: 1px solid var(--rule);
+  padding: 32px 28px;
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+}
+.loc-coming-panel__rule {
+  width: 28px;
+  height: 2px;
+  background: var(--gold);
+  margin-bottom: 20px;
+}
+.loc-coming-panel__label {
+  font-family: var(--ff-ui);
+  font-size: .55rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--ink-lt);
+  margin-bottom: 16px;
+}
+.loc-coming-panel__body {
+  font-family: var(--ff-body);
+  font-size: 1rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--ink-mid);
+  line-height: 1.75;
+  margin-bottom: 14px;
+}
+.loc-coming-panel__body:last-child { margin-bottom: 0; }
+
+/* ── MAP + STAYS ───────────────────────────────────────── */
+.loc-plan {
+  background: #fff;
+  padding: 72px 5vw 80px;
+  border-bottom: 1px solid var(--rule);
+}
+.loc-plan__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.loc-plan__title {
+  font-family: var(--ff-disp);
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: .04em;
+  margin-bottom: 16px;
+}
+.loc-plan__intro {
+  font-family: var(--ff-body);
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--ink-mid);
+  max-width: 52ch;
+  margin-bottom: 40px;
+}
+.loc-plan__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 40px 48px;
+  align-items: start;
+}
+.loc-plan__label {
+  font-family: var(--ff-ui);
+  font-size: .58rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 12px;
+}
+.loc-guide-map {
+  width: 100%;
+  height: min(420px, 55vh);
+  min-height: 280px;
+  border-radius: 2px;
+  border: 1px solid var(--rule);
+  background: var(--cream);
+  z-index: 0;
+}
+/* Leaflet injects above tiles */
+.loc-plan__map-wrap :global(.leaflet-container) {
+  font-family: var(--ff-ui);
+}
+.loc-stay-regions-hint {
+  font-family: var(--ff-ui);
+  font-size: .65rem;
+  color: var(--ink-lt);
+  line-height: 1.5;
+  margin: 0 0 16px;
+  max-width: 48ch;
+}
+.loc-stay-regions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.loc-stay-region {
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: #fff;
+  overflow: hidden;
+}
+.loc-stay-region__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  cursor: pointer;
+  font-family: var(--ff-ui);
+  font-size: .62rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  list-style: none;
+  transition: background .2s;
+}
+.loc-stay-region__summary::-webkit-details-marker { display: none; }
+.loc-stay-region__summary::after {
+  content: '+';
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--teal);
+  line-height: 1;
+}
+.loc-stay-region[open] .loc-stay-region__summary::after {
+  content: '−';
+}
+.loc-stay-region__summary:hover {
+  background: var(--cream);
+}
+.loc-stay-region__title { flex: 1; }
+.loc-stay-region__count {
+  font-size: .55rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  color: var(--ink-lt);
+}
+.loc-stay-list--nested {
+  padding: 0 16px 16px;
+  gap: 20px;
+  border-top: 1px solid var(--rule);
+  margin: 0;
+}
+.loc-stay-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.loc-stay__link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 14px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 8px;
+  transition: border-color .2s, color .2s;
+}
+.loc-stay__link:hover {
+  border-bottom-color: var(--teal);
+}
+.loc-stay__name {
+  font-family: var(--ff-disp);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: .03em;
+}
+.loc-stay__area {
+  font-family: var(--ff-ui);
+  font-size: .58rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-lt);
+}
+.loc-stay__note {
+  font-family: var(--ff-body);
+  font-size: .98rem;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--ink-mid);
+  margin: 10px 0 0;
+  padding: 0;
+}
+:global(.loc-map-legend) {
+  background: #fff;
+  padding: 10px 12px;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.12);
+  font-size: 12px;
+  line-height: 1.35;
+  font-family: var(--ff-ui);
+  color: var(--ink);
+}
+
+/* ── EXPERIENCES GRID ──────────────────────────────────── */
+.loc-grid-section {
+  background: var(--cream);
+  padding-bottom: 80px;
+}
+.loc-grid-header {
+  padding: 72px 5vw 40px;
+  border-bottom: 1px solid var(--rule);
+}
+.loc-grid-header__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.loc-grid-title {
+  font-family: var(--ff-disp);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: .04em;
+}
+.loc-filters {
+  border-bottom: 1px solid var(--rule);
+  background: var(--cream);
+}
+.loc-filters__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5vw;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 0;
+}
+.loc-filters__inner::-webkit-scrollbar { display: none; }
+.loc-filter-btn {
+  flex-shrink: 0;
+  padding: 14px 20px;
+  font-family: var(--ff-ui);
+  font-size: .58rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-lt);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color .2s, border-color .2s;
+}
+.loc-filter-btn:hover { color: var(--ink); }
+.loc-filter-btn.is-active {
+  color: var(--teal);
+  border-bottom-color: var(--teal);
+}
+.loc-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 5vw 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 28px;
+}
+.loc-grid__empty {
+  grid-column: 1 / -1;
+  padding: 60px;
+  text-align: center;
+  font-family: var(--ff-body);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--ink-mid);
+}
+.loc-grid__empty a {
+  color: var(--teal);
+  margin-left: 8px;
+  font-style: normal;
+  font-family: var(--ff-ui);
+  font-size: .62rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* ── SEASONAL GUIDE ────────────────────────────────────── */
+.loc-seasonal {
+  background: #fff;
+  padding: 80px 5vw;
+  border-top: 1px solid var(--rule);
+}
+.loc-seasonal__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.loc-seasonal__title {
+  font-family: var(--ff-disp);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: .04em;
+  margin-bottom: 48px;
+  text-align: center;
+}
+.loc-seasonal__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--rule);
+}
+.loc-season {
+  padding: 32px 28px 36px;
+  border-right: 1px solid var(--rule);
+}
+.loc-season:last-child { border-right: none; }
+.loc-season__rule {
+  width: 24px;
+  height: 2px;
+  background: var(--gold);
+  margin-bottom: 18px;
+}
+.loc-season__name {
+  font-family: var(--ff-ui);
+  font-size: .6rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.loc-season__months {
+  font-family: var(--ff-ui);
+  font-size: .55rem;
+  color: var(--ink-lt);
+  letter-spacing: .06em;
+  margin-bottom: 16px;
+}
+.loc-season__notes {
+  font-family: var(--ff-body);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--ink-mid);
+}
+.loc-season__notes--derived {
+  font-style: italic;
+  color: var(--ink-lt);
+}
+
+/* ── RESPONSIVE ────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .loc-editorial__inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .loc-photo-panel,
+  .loc-coming-panel { position: static; }
+  .loc-plan__grid { grid-template-columns: 1fr; }
+  .loc-grid { grid-template-columns: repeat(2, 1fr); }
+  .loc-seasonal__grid { grid-template-columns: repeat(2, 1fr); }
+  .loc-season:nth-child(2) { border-right: none; }
+  .loc-season:nth-child(3),
+  .loc-season:nth-child(4) { border-top: 1px solid var(--rule); }
+}
+@media (max-width: 640px) {
+  .loc-hero__title { font-size: clamp(2.2rem, 10vw, 3.5rem); }
+  .loc-stats__inner { flex-direction: column; }
+  .loc-stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,.06); padding: 24px 20px; }
+  .loc-stat:last-child { border-bottom: none; }
+  .loc-editorial { padding: 48px 5vw; }
+  .loc-grid { grid-template-columns: 1fr; padding: 32px 5vw 0; }
+  .loc-seasonal__grid { grid-template-columns: 1fr; }
+  .loc-season { border-right: none; border-bottom: 1px solid var(--rule); }
+  .loc-season:last-child { border-bottom: none; }
+  .loc-season:nth-child(3),
+  .loc-season:nth-child(4) { border-top: none; }
+}
+</style>

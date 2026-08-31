@@ -1,0 +1,103 @@
+---
+// src/components/ExperienceCard.astro
+// Reusable card — used in grids across all pages
+
+interface Props {
+  slug:          string
+  title:         string
+  operatorName:  string
+  priceFrom?:    number
+  priceCurrency?: string
+  priceDisplay?: string
+  duration?:     string
+  season?:       string
+  heroImage?:    string
+  echtraPick?:   boolean
+  verified?:     boolean
+  isPreview?:    boolean
+  isBookable?:   boolean
+  externalBookingUrl?: string
+  categories?:   string[]
+}
+
+const {
+  slug, title, operatorName,
+  priceFrom, priceCurrency = 'EUR', priceDisplay,
+  duration, season, heroImage,
+  echtraPick, verified,
+  isPreview,
+  isBookable, externalBookingUrl,
+  categories = [],
+} = Astro.props
+
+const symbols: Record<string, string> = { EUR: '€', GBP: '£', USD: '$', NOK: 'kr' }
+const symbol = symbols[priceCurrency] ?? '€'
+
+const seasonShort = season?.split('·')[0].trim()
+---
+
+<article class="ee-card">
+  <a href={`/experiences/${slug}`} class="ee-card__link">
+
+    <!-- Image -->
+    <div class="ee-card__image">
+      {heroImage && (
+        <img
+          src={heroImage}
+          alt={title}
+          loading="lazy"
+          onerror="this.parentElement.classList.add('ee-card__image--fallback')"
+        >
+      )}
+      <div class="ee-card__placeholder">
+        <span>{operatorName}</span>
+      </div>
+
+      {seasonShort && <span class="ee-card__season">{seasonShort}</span>}
+
+      {isPreview && (
+        <span class="ee-badge ee-badge--subtle ee-badge--tl">Preview</span>
+      )}
+      {echtraPick && (
+        <span class="ee-badge ee-badge--gold ee-badge--tr">Echtra Pick</span>
+      )}
+      {!echtraPick && verified && (
+        <span class="ee-badge ee-badge--subtle ee-badge--tr">Verified</span>
+      )}
+
+      {isBookable && (
+        <span class="ee-card__booking ee-card__booking--direct">Book Online</span>
+      )}
+      {!isBookable && externalBookingUrl && (
+        <span class="ee-card__booking ee-card__booking--external">Direct Booking ↗</span>
+      )}
+    </div>
+
+    <!-- Body -->
+    <div class="ee-card__body">
+      <p class="ee-card__operator">{operatorName}</p>
+      <h3 class="ee-card__title">{title}</h3>
+
+      {categories.length > 0 && (
+        <div class="ee-tags">
+          {categories.slice(0, 3).map(cat => (
+            <span class="ee-tag">{cat}</span>
+          ))}
+        </div>
+      )}
+
+      <div class="ee-card__meta">
+        <div class="ee-card__price">
+          {priceFrom ? (
+            <>
+              <span class="ee-card__price-from">From</span>
+              {symbol}{priceFrom.toLocaleString()}
+            </>
+          ) : priceDisplay ? priceDisplay : 'Contact for price'}
+        </div>
+        {duration && <div class="ee-card__duration">{duration}</div>}
+      </div>
+    </div>
+
+  </a>
+</article>

@@ -1,0 +1,312 @@
+[
+  {
+    "title": "Howth Foraging — Wild Food Walks above Dublin Bay",
+    "operatorName": "Howth Foraging",
+    "slug": "howth-foraging-dublin-wild-food-walks",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Ireland",
+      "Dublin"
+    ],
+    "categories": [
+      "Foraging"
+    ],
+    "priceFrom": 0,
+    "priceCurrency": "EUR",
+    "priceDisplay": "See website for current pricing",
+    "priceExtra": "",
+    "duration": "2–3 hours",
+    "groupSize": "Small groups",
+    "season": "Year-round",
+    "meetingPoint": "Howth, Co. Dublin",
+    "languages": "English",
+    "operatorWebsite": "https://www.howthforaging.ie",
+    "operatorContact": "",
+    "externalBookingUrl": "https://www.howthforaging.ie/book-online",
+    "operatorTourBookingUrl": "https://www.howthforaging.ie/book-online",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": false,
+    "verified": false,
+    "imageRights": false,
+    "heroChips": [
+      "Year-round",
+      "Dublin",
+      "Bookable Online"
+    ],
+    "whatsIncluded": [
+      "Expert guide Nicole",
+      "Foraging packs",
+      "Light foraged snack",
+      "Herbal tea or cordials",
+      "Follow-up photo files"
+    ],
+    "notIncluded": [
+      "Dogs not permitted"
+    ],
+    "highlights": [
+      {
+        "title": "Expert local knowledge",
+        "description": "Guide Nicole is an expert in local wild plants, hedgerows, wild mushrooms and wildlife — with deep knowledge of the ecological and medicinal properties of what you find."
+      },
+      {
+        "title": "Folklore and traditional uses",
+        "description": "Tours delve into how ancestors used the plants and fungi of the Irish landscape, weaving natural history with storytelling."
+      },
+      {
+        "title": "Online booking available",
+        "description": "Dates run throughout the year with live availability shown on the website — public tours, private tours and corporate events all available."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "[]",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Howth Summit, Dublin"
+      }
+    ],
+    "dateContacted": "",
+    "contactResponse": "pending",
+    "internalNotes": "Strong Dublin-area operator with live online booking. Has collaborated with Donal Skehan. Good editorial angle around food culture and Irish plant lore.",
+    "sortOrder": 2,
+    "cancellationPolicy": "",
+    "editorialNote": "",
+    "pullQuote": "If you have never foraged before, it's like taking a blindfold off and seeing for the very first time.",
+    "body": "",
+    "isPublished": false
+  },
+  {
+    "title": "Foraging in the Foothills — Wicklow Wild Food Walks",
+    "operatorName": "Mountain Ways Ireland",
+    "slug": "mountain-ways-ireland-foraging-wicklow",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Ireland",
+      "Wicklow"
+    ],
+    "categories": [
+      "Foraging"
+    ],
+    "priceFrom": 0,
+    "priceCurrency": "EUR",
+    "priceDisplay": "Contact for pricing",
+    "priceExtra": "",
+    "duration": "3–3.5 hours",
+    "groupSize": "Small groups",
+    "season": "Year-round",
+    "meetingPoint": "Foothills of the Wicklow Mountains",
+    "languages": "English",
+    "operatorWebsite": "https://www.mountainwaysireland.com/guided-hikes/foraging-in-the-foothills/",
+    "operatorContact": "",
+    "externalBookingUrl": "",
+    "operatorTourBookingUrl": "",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": false,
+    "verified": false,
+    "imageRights": false,
+    "heroChips": [
+      "Year-round",
+      "Wicklow",
+      "Family Friendly"
+    ],
+    "whatsIncluded": [
+      "Guided walk approx. 2km",
+      "Wild foraged nibbles on the walk",
+      "Introduction to preservation and processing techniques",
+      "Stone cottage visit"
+    ],
+    "notIncluded": [
+      "Suitable footwear (required)",
+      "Weatherproof clothing (required)"
+    ],
+    "highlights": [
+      {
+        "title": "Centuries-old knowledge passed down through family",
+        "description": "Guide Brian draws on a lifetime of fieldwork and family tradition — tacit knowledge from generations of Irish country living, not a textbook."
+      },
+      {
+        "title": "Hedgerow, field and fungi",
+        "description": "The route winds through rough pasture and country lanes, stopping to identify seasonal plants, fungi, berries and hedgerow herbs as you go."
+      },
+      {
+        "title": "Wild treats and tasting",
+        "description": "Foragers share prepared nibbles along the way — gorse honey, dandelion jelly, infused water — and demonstrate basic preservation back at a stone cottage."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [],
+    "dateContacted": "",
+    "contactResponse": "pending",
+    "internalNotes": "Good alternative to the Howth listing — more rural, foothills setting, stronger folklore angle. Very accessible walk at a gentle pace. | Operator contact (non-email): +353 (0) 872243176",
+    "sortOrder": 3,
+    "cancellationPolicy": "",
+    "editorialNote": "",
+    "pullQuote": "Tapping into centuries of tacit knowledge, Brian guides you to see the plants you walk past every day in an entirely new light.",
+    "body": "",
+    "isPublished": false
+  },
+  {
+    "title": "Seaweed Foraging Walk — Renvyle, Connemara",
+    "operatorName": "Connemara Wild Escapes",
+    "slug": "connemara-wild-escapes-seaweed-foraging-renvyle",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Ireland",
+      "Galway",
+      "Connemara"
+    ],
+    "categories": [
+      "Foraging"
+    ],
+    "priceFrom": 0,
+    "priceCurrency": "EUR",
+    "priceDisplay": "Contact for pricing",
+    "priceExtra": "",
+    "duration": "2 hours",
+    "groupSize": "2–10 persons",
+    "season": "Year-round on request",
+    "meetingPoint": "Car park, Silver Strand Beach, Renvyle, Co. Galway — 53.6009895, -9.9530075",
+    "languages": "English",
+    "operatorWebsite": "https://www.connemarawildescapes.ie/seaweed-foraging-ecology-walk-renvyle-connemara-guided-2-hours",
+    "operatorContact": "",
+    "externalBookingUrl": "https://www.connemarawildescapes.ie/seaweed-foraging-ecology-walk-renvyle-connemara-guided-2-hours",
+    "operatorTourBookingUrl": "https://www.connemarawildescapes.ie/seaweed-foraging-ecology-walk-renvyle-connemara-guided-2-hours",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": false,
+    "verified": false,
+    "imageRights": false,
+    "heroChips": [
+      "Year-round",
+      "Connemara",
+      "Seaweed"
+    ],
+    "whatsIncluded": [
+      "Guided walk by local ecologist",
+      "Seaweed tastings",
+      "Ecology and history interpretation"
+    ],
+    "notIncluded": [
+      "Waterproof gear (required)",
+      "Water and refreshments"
+    ],
+    "highlights": [
+      {
+        "title": "Guided by a local ecologist",
+        "description": "A qualified ecologist leads the walk, covering the international conservation importance of this stretch of Connemara coastline alongside edible seaweed identification."
+      },
+      {
+        "title": "Taste as you go",
+        "description": "The walk includes seaweed tastings directly from the rocks — a rare, hands-on way to connect with one of Ireland's oldest coastal food traditions."
+      },
+      {
+        "title": "On one of Connemara's most magnificent beaches",
+        "description": "Silver Strand at Renvyle is a sweeping Atlantic beach backed by mountains — a genuinely spectacular setting for a coastal nature walk."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "[]",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Renvyle Beach, Connemara"
+      }
+    ],
+    "dateContacted": "",
+    "contactResponse": "pending",
+    "internalNotes": "Bookable via operator website. Min 2, max 10. Year-round on request — ideal for quiet season content. Strong ecology and cultural angle differentiates from standard foraging tours.",
+    "sortOrder": 4,
+    "cancellationPolicy": "",
+    "editorialNote": "",
+    "pullQuote": "A world of wonder lies between the sea and the beach.",
+    "body": "",
+    "isPublished": false
+  },
+  {
+    "title": "Wild Swimming — Wicklow Wild Foods Seasonal Swims",
+    "operatorName": "Wicklow Wild Foods",
+    "slug": "wicklow-wild-foods-wicklow-foraging-walks",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Ireland",
+      "Wicklow"
+    ],
+    "categories": [
+      "Foraging"
+    ],
+    "priceFrom": 0,
+    "priceCurrency": "EUR",
+    "priceDisplay": "See website for current event pricing",
+    "priceExtra": "Gift vouchers available year-round",
+    "duration": "Half day to full day (seasonal events)",
+    "groupSize": "Small groups",
+    "season": "Seasonal (Spring–Autumn)",
+    "meetingPoint": "County Wicklow — location varies by event",
+    "languages": "English",
+    "operatorWebsite": "https://wicklowwildfoods.com",
+    "operatorContact": "",
+    "externalBookingUrl": "https://wicklowwildfoods.com",
+    "operatorTourBookingUrl": "https://wicklowwildfoods.com",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": false,
+    "verified": false,
+    "imageRights": false,
+    "heroChips": [
+      "Wicklow",
+      "Seasonal Events",
+      "Gift Vouchers"
+    ],
+    "whatsIncluded": [
+      "Guided foraging walk",
+      "Seasonal wild food tastings",
+      "Identification guides"
+    ],
+    "notIncluded": [],
+    "highlights": [
+      {
+        "title": "Each season has its own harvest",
+        "description": "Spring brings wild greens and hedgerow herbs; summer is for edible flowers and fruit; autumn is mushroom, berry and nut season — Wicklow Wild Foods runs walks tuned to each."
+      },
+      {
+        "title": "Medicinal and culinary knowledge",
+        "description": "Every foraged plant covered has both culinary and medicinal context — not just what you can eat, but how to use it for health and wellbeing."
+      },
+      {
+        "title": "Gift vouchers available year-round",
+        "description": "Vouchers require no date at time of purchase and are a strong gifting option — well suited to visitors looking for an unusual, hands-on Irish experience."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "[]",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Wicklow Mountains, County Wicklow"
+      }
+    ],
+    "dateContacted": "",
+    "contactResponse": "pending",
+    "internalNotes": "Established Wicklow operator. Seasonal events and voucher model. Good editorial coverage of the four Irish seasons framing. Also collaborates with nutritionists and herbalists for special events.",
+    "sortOrder": 12,
+    "cancellationPolicy": "",
+    "editorialNote": "",
+    "pullQuote": "Foraging is a doorway back to nature, a taste of the life our ancestors lived.",
+    "body": "",
+    "isPublished": false
+  }
+]

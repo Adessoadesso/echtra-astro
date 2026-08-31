@@ -1,0 +1,230 @@
+[
+  {
+    "title": "Surf Lessons at Fanore — Aloha Surf School, the Burren",
+    "operatorName": "Aloha Surf School",
+    "slug": "aloha-surf-school-fanore-burren-clare",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Ireland",
+      "Clare"
+    ],
+    "categories": [
+      "Surfing"
+    ],
+    "priceFrom": 0,
+    "priceCurrency": "EUR",
+    "priceDisplay": "Contact for pricing",
+    "priceExtra": "",
+    "duration": "2 hours",
+    "groupSize": "Small groups and private lessons",
+    "season": "Seasonal (Spring–Autumn); winter sessions by arrangement",
+    "meetingPoint": "Fanore Beach, Co. Clare — within the Burren and Cliffs of Moher UNESCO Geopark",
+    "languages": "English",
+    "operatorWebsite": "https://surfschool.ie",
+    "operatorContact": "",
+    "externalBookingUrl": "https://surfschool.ie",
+    "operatorTourBookingUrl": "https://surfschool.ie",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": false,
+    "verified": false,
+    "imageRights": false,
+    "heroChips": [
+      "Wild Atlantic Way",
+      "Clare",
+      "Burren UNESCO Geopark"
+    ],
+    "whatsIncluded": [
+      "Instruction from ISA-qualified instructors",
+      "Board and wetsuit hire available"
+    ],
+    "notIncluded": [],
+    "highlights": [
+      {
+        "title": "One of Ireland's most beautiful surf beaches",
+        "description": "Fanore sits inside the Burren and Cliffs of Moher UNESCO Geopark — a surf lesson here combines Atlantic waves with one of the most striking coastal backdrops in the country."
+      },
+      {
+        "title": "Family-run with over 20 years of experience",
+        "description": "Founded in 2004, Aloha is run by Pete with 30 years of surfing and lifeguarding experience, backed by his wife Ali, a doctor — an unusually safety-conscious setup."
+      },
+      {
+        "title": "Smaller groups, better coaching",
+        "description": "Aloha deliberately keeps group sizes small to give every surfer proper attention — a noticeably different experience to busier surf schools on the Wild Atlantic Way."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "[]",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Fanore Beach, County Clare"
+      }
+    ],
+    "dateContacted": "",
+    "contactResponse": "pending",
+    "internalNotes": "Established 2004, family-run, well reviewed. Located within Burren UNESCO Geopark — strong editorial angle. Also offers board and wetsuit hire for experienced surfers.",
+    "sortOrder": 5,
+    "cancellationPolicy": "",
+    "editorialNote": "",
+    "pullQuote": "The ocean is our classroom, where waves narrate stories of triumph, progression, and the joy of surfing.",
+    "body": "",
+    "isPublished": false
+  },
+  {
+    "title": "Surf Lessons at Strandhill — Rebelle Surf School, Sligo",
+    "operatorName": "Rebelle Surf",
+    "slug": "rebelle-surf-strandhill-sligo",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Ireland",
+      "Sligo"
+    ],
+    "categories": [
+      "Surfing"
+    ],
+    "priceFrom": 0,
+    "priceCurrency": "EUR",
+    "priceDisplay": "See website for current pricing",
+    "priceExtra": "",
+    "duration": "2 hours",
+    "groupSize": "Small groups",
+    "season": "Year-round",
+    "meetingPoint": "National Surf Centre, Strandhill, Co. Sligo",
+    "languages": "English",
+    "operatorWebsite": "https://rebellesurf.com",
+    "operatorContact": "",
+    "externalBookingUrl": "https://rebellesurf.com",
+    "operatorTourBookingUrl": "https://rebellesurf.com",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": false,
+    "verified": false,
+    "imageRights": false,
+    "heroChips": [
+      "Year-round",
+      "Sligo",
+      "Women's Camps"
+    ],
+    "whatsIncluded": [
+      "ISA-qualified instructors",
+      "Weekly surf series for adults and kids"
+    ],
+    "notIncluded": [],
+    "highlights": [
+      {
+        "title": "Based at Ireland's National Surf Centre",
+        "description": "Strandhill is one of Ireland's most consistent surf breaks, and Rebelle operates from the National Surf Centre — as legitimate a base as it gets."
+      },
+      {
+        "title": "Community at the core",
+        "description": "Rebelle runs a weekly surf series for both adults and kids, building a genuine local surf community rather than just offering one-off lessons."
+      },
+      {
+        "title": "Women's surf camps",
+        "description": "Rebelle runs dedicated women's surf camps and wellness retreats combining surfing with energy work and embodiment — a genuinely distinctive offering on the Irish surf scene."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "[]",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Strandhill Beach, County Sligo"
+      }
+    ],
+    "dateContacted": "",
+    "contactResponse": "pending",
+    "internalNotes": "Year-round operation at the National Surf Centre. Strong women's and wellness angle. Weekly community surf series is a good editorial hook.",
+    "sortOrder": 6,
+    "cancellationPolicy": "",
+    "editorialNote": "",
+    "pullQuote": "Community is the essence of connection — and the ocean is the best place to find it.",
+    "body": "",
+    "isPublished": false
+  },
+  {
+    "title": "Surf Lessons on the Maharees — Jamie Knox Watersports, Kerry",
+    "operatorName": "Jamie Knox Watersports",
+    "slug": "jamie-knox-watersports-maharees-kerry-surf",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Ireland",
+      "Kerry"
+    ],
+    "categories": [
+      "Surfing"
+    ],
+    "priceFrom": 60,
+    "priceCurrency": "EUR",
+    "priceDisplay": "From €60 for a 1-hour lesson",
+    "priceExtra": "Video analysis add-on available",
+    "duration": "1–1.5 hours",
+    "groupSize": "Private and small group",
+    "season": "Seasonal (Spring–Autumn)",
+    "meetingPoint": "Brandon Bay, Maharees Peninsula, Co. Kerry",
+    "languages": "English",
+    "operatorWebsite": "https://www.jamieknox.com/surfing.html",
+    "operatorContact": "",
+    "externalBookingUrl": "https://www.jamieknox.com/surfing.html",
+    "operatorTourBookingUrl": "https://www.jamieknox.com/surfing.html",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": false,
+    "verified": false,
+    "imageRights": false,
+    "heroChips": [
+      "Kerry",
+      "Video Analysis",
+      "Advanced Options"
+    ],
+    "whatsIncluded": [
+      "ISA-qualified instruction",
+      "O'Neill wetsuit",
+      "Board hire"
+    ],
+    "notIncluded": [
+      "Video analysis (available at extra cost)"
+    ],
+    "highlights": [
+      {
+        "title": "Video analysis for faster progression",
+        "description": "JKW offers optional video analysis of your session so you can review your technique — uncommon at Irish surf schools and a genuine edge for surfers looking to progress."
+      },
+      {
+        "title": "Brandon Bay — a surf spot with serious credentials",
+        "description": "The Maharees Peninsula juts into Brandon Bay on the Dingle Peninsula, offering consistent Atlantic swells in a wild and remote Kerry setting."
+      },
+      {
+        "title": "All abilities catered for",
+        "description": "From absolute beginners on their first wave to advanced surfers wanting focused coaching, JKW tailors every session to the individual — not a one-size lesson format."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "[]",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Brandon Bay, Dingle Peninsula, Kerry"
+      }
+    ],
+    "dateContacted": "",
+    "contactResponse": "pending",
+    "internalNotes": "Transparent published pricing (€60/1hr, €80/1.5hr, +€40 for video analysis). ISA qualified. Good advanced and private lesson product. Also does windsurfing and foiling.",
+    "sortOrder": 7,
+    "cancellationPolicy": "",
+    "editorialNote": "",
+    "pullQuote": "Brandon Bay, where the waves are wild and the coaching is anything but generic.",
+    "body": "",
+    "isPublished": false
+  }
+]

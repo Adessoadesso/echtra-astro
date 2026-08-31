@@ -1,0 +1,49 @@
+---
+# Copy this file to src/content/experiences/<slug>.md and fill in.
+# Or use scripts/import-experiences.mjs with scripts/operators-template.csv (includes pullQuote + heroChips columns).
+
+title: Example Experience Title
+operatorName: Operator Ltd
+operatorWebsite: https://example.com
+operatorType: editorial
+operatorStatus: active
+
+duration: Half day
+groupSize: Up to 8
+season: April – October
+meetingPoint: TBD
+languages: English
+priceFrom: 99
+priceCurrency: EUR
+priceDisplay: €99 per person
+commercialModel: free-editorial
+isBookable: false
+
+# Hero (split layout on /experiences/[slug])
+heroImage: /images/experiences/example-hero.jpg
+imageRights: false
+imageSource: Optional photo credit
+
+# Optional: italic line under the H1 (overrides first sentence of editorialNote for the hero deck)
+# pullQuote: One compelling sentence about the experience.
+
+# Optional: caps line under the deck, middots added automatically (schema + [slug].astro)
+# heroChips:
+#   - FIRST LABEL
+#   - SECOND LABEL
+#   - THIRD LABEL
+
+# Longer editorial body for meta + article; used as hero deck only if pullQuote is empty
+# editorialNote: >
+#   First paragraph...
+
+echtraPick: false
+verified: false
+locations:
+  - ireland
+categories:
+  - photography-tours
+sortOrder: 99
+---
+
+Body markdown starts here.

@@ -1,0 +1,178 @@
+---
+import { getCollection } from 'astro:content'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+
+const allPosts = await getCollection('blog')
+const posts = allPosts.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
+
+let featuredPosts = posts.filter(p => p.data.featured)
+if (featuredPosts.length === 0) featuredPosts = posts.slice(0, 2)
+const featuredSlugs = new Set(featuredPosts.map(p => p.id))
+const remainingPosts = posts.filter(p => !featuredSlugs.has(p.id))
+
+const catNav = [
+  { label: 'All Stories',    href: '/blog',                        active: true  },
+  { label: 'Europe',         href: '/blog/category/europe',        active: false },
+  { label: 'Ireland',        href: '/blog/category/ireland',       active: false },
+  { label: 'North America',  href: '/blog/category/north-america', active: false },
+  { label: 'South America',  href: '/blog/category/south-america', active: false },
+  { label: 'Middle East',    href: '/blog/category/middle-east',   active: false },
+  { label: 'Beach',          href: '/blog/category/beach',         active: false },
+  { label: 'Getting Around', href: '/blog/category/getting-around',active: false },
+  { label: 'Culture',        href: '/blog/category/culture',       active: false },
+]
+---
+
+<BaseLayout title="All Stories" fullNav={true}>
+
+<style>
+:root{
+  --gold:#B8922A;--teal:#1A7A6E;--ink:#1A1916;--ink-mid:#4A4844;--ink-lt:#8A8580;
+  --cream:#FAF8F3;--rule:#E4E0D9;--dark:#1A1412;--nav-h:64px;
+  --ff-disp:'Cinzel',serif;--ff-body:'Cormorant Garamond',serif;--ff-ui:'DM Sans',sans-serif;
+}
+
+/* ── CATEGORY NAV ──────────────────────────────────────── */
+.cat-nav{position:sticky;top:var(--nav-h);z-index:90;background:#fff;border-bottom:1px solid var(--rule)}
+.cat-nav-inner{max-width:1200px;margin:0 auto;padding:0 5vw;display:flex;overflow-x:auto;scrollbar-width:none}
+.cat-nav-inner::-webkit-scrollbar{display:none}
+.cat-nav-inner a{flex-shrink:0;padding:14px 18px;font-family:var(--ff-ui);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-lt);border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s}
+.cat-nav-inner a:hover{color:var(--ink)}
+.cat-nav-inner a.active{color:var(--teal);border-bottom-color:var(--teal)}
+
+/* ── PAGE HEADER ───────────────────────────────────────── */
+.page-header{max-width:1200px;margin:0 auto;padding:72px 5vw 48px;border-bottom:1px solid var(--rule)}
+.page-header-eyebrow{font-family:var(--ff-ui);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+.page-header h1{font-family:var(--ff-disp);font-size:clamp(2rem,4vw,3rem);font-weight:400;color:var(--ink);letter-spacing:.04em;margin-bottom:12px}
+.page-header-count{font-family:var(--ff-ui);font-size:.65rem;color:var(--ink-lt);letter-spacing:.08em}
+
+/* ── FEATURED BAND ─────────────────────────────────────── */
+.featured-band{max-width:1200px;margin:0 auto;padding:56px 5vw 0}
+.featured-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+
+.feat-card{display:block;text-decoration:none}
+.feat-card__img{height:340px;overflow:hidden;background:var(--rule);margin-bottom:22px;position:relative}
+.feat-card__img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.feat-card:hover .feat-card__img img{transform:scale(1.04)}
+.feat-card__img-placeholder{width:100%;height:100%;background:var(--rule)}
+.feat-card__badge{position:absolute;top:16px;left:16px;font-family:var(--ff-ui);font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);background:var(--dark);padding:5px 10px;border:1px solid rgba(184,146,42,.3)}
+.feat-card__cat{font-family:var(--ff-ui);font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.feat-card__title{font-family:var(--ff-body);font-size:1.65rem;font-weight:300;color:var(--ink);line-height:1.25;margin-bottom:10px;transition:color .2s}
+.feat-card:hover .feat-card__title{color:var(--teal)}
+.feat-card__deck{font-family:var(--ff-body);font-size:1.05rem;font-style:italic;font-weight:300;color:var(--ink-mid);line-height:1.6;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.feat-card__meta{font-family:var(--ff-ui);font-size:.55rem;color:var(--ink-lt);display:flex;align-items:center;gap:8px}
+.feat-card__meta-sep{width:3px;height:3px;border-radius:50%;background:var(--rule)}
+
+/* ── ALL STORIES SECTION ───────────────────────────────── */
+.grid-wrap{max-width:1200px;margin:0 auto;padding:56px 5vw 96px}
+.section-heading{font-family:var(--ff-ui);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-lt);margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.post-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px}
+
+.post-card{display:block;text-decoration:none}
+.post-card__img{height:220px;overflow:hidden;background:var(--rule);margin-bottom:18px}
+.post-card__img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
+.post-card:hover .post-card__img img{transform:scale(1.05)}
+.post-card__img-placeholder{width:100%;height:100%;background:var(--rule)}
+.post-card__cat{font-family:var(--ff-ui);font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.post-card__title{font-family:var(--ff-body);font-size:1.25rem;font-weight:300;color:var(--ink);line-height:1.3;margin-bottom:8px;transition:color .2s}
+.post-card:hover .post-card__title{color:var(--teal)}
+.post-card__deck{font-family:var(--ff-body);font-size:.95rem;font-style:italic;font-weight:300;color:var(--ink-mid);line-height:1.6;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.post-card__meta{font-family:var(--ff-ui);font-size:.55rem;color:var(--ink-lt);display:flex;align-items:center;gap:8px}
+.post-card__meta-sep{width:3px;height:3px;border-radius:50%;background:var(--rule)}
+
+@media(max-width:900px){
+  .featured-grid{grid-template-columns:1fr}
+  .feat-card__img{height:280px}
+  .post-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .feat-card__img{height:240px}
+  .feat-card__title{font-size:1.4rem}
+  .post-grid{grid-template-columns:1fr}
+  .post-card__img{height:200px}
+}
+</style>
+
+<!-- CATEGORY NAV -->
+<nav class="cat-nav" aria-label="Story categories">
+  <div class="cat-nav-inner">
+    {catNav.map(c => (
+      <a href={c.href} class={c.active ? 'active' : ''}>{c.label}</a>
+    ))}
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-eyebrow">Echtra Echtra</div>
+  <h1>All Stories</h1>
+  <div class="page-header-count">
+    {posts.length} {posts.length === 1 ? 'story' : 'stories'}
+  </div>
+</div>
+
+<!-- FEATURED BAND -->
+<div class="featured-band">
+  <div class="featured-grid">
+    {featuredPosts.map(post => (
+      <a class="feat-card" href={`/blog/${post.id}`}>
+        <div class="feat-card__img">
+          {post.data.heroImage
+            ? <img src={post.data.heroImage} alt={post.data.title} loading="eager">
+            : <div class="feat-card__img-placeholder"></div>
+          }
+          <div class="feat-card__badge">Featured</div>
+        </div>
+        <div class="feat-card__cat">{post.data.category.replace(/-/g, ' ')}</div>
+        <div class="feat-card__title">{post.data.title}</div>
+        {post.data.deck && <p class="feat-card__deck">{post.data.deck}</p>}
+        <div class="feat-card__meta">
+          <span>{post.data.author}</span>
+          {post.data.readTime && (
+            <>
+              <div class="feat-card__meta-sep"></div>
+              <span>{post.data.readTime} min read</span>
+            </>
+          )}
+          <div class="feat-card__meta-sep"></div>
+          <span>{new Date(post.data.date).toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+        </div>
+      </a>
+    ))}
+  </div>
+</div>
+
+<!-- ALL STORIES GRID -->
+{remainingPosts.length > 0 && (
+  <div class="grid-wrap">
+    <div class="section-heading">All Stories</div>
+    <div class="post-grid">
+      {remainingPosts.map(post => (
+        <a class="post-card" href={`/blog/${post.id}`}>
+          <div class="post-card__img">
+            {post.data.heroImage
+              ? <img src={post.data.heroImage} alt={post.data.title} loading="lazy">
+              : <div class="post-card__img-placeholder"></div>
+            }
+          </div>
+          <div class="post-card__cat">{post.data.category.replace(/-/g, ' ')}</div>
+          <div class="post-card__title">{post.data.title}</div>
+          {post.data.deck && <p class="post-card__deck">{post.data.deck}</p>}
+          <div class="post-card__meta">
+            <span>{post.data.author}</span>
+            {post.data.readTime && (
+              <>
+                <div class="post-card__meta-sep"></div>
+                <span>{post.data.readTime} min read</span>
+              </>
+            )}
+            <div class="post-card__meta-sep"></div>
+            <span>{new Date(post.data.date).toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+)}
+
+</BaseLayout>

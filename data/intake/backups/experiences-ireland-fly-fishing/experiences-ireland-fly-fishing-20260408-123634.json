@@ -1,0 +1,160 @@
+[
+  {
+    "title": "Guided Fly Fishing \u2014 Lough Arrow & Lough Melvin with Jackie Mahon",
+    "operatorName": "Jackie Mahon Guiding",
+    "slug": "jackie-mahon-guiding-fly-fishing-lough-arrow-sligo",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Ireland",
+      "Sligo",
+      "Leitrim"
+    ],
+    "categories": [
+      "Fly Fishing"
+    ],
+    "priceFrom": 0,
+    "priceCurrency": "EUR",
+    "priceDisplay": "Contact for pricing",
+    "priceExtra": "",
+    "duration": "Full day",
+    "groupSize": "1\u20132 anglers",
+    "season": "Seasonal (March\u2013September)",
+    "meetingPoint": "West coast of Ireland \u2014 multiple loughs; contact to confirm",
+    "languages": "English",
+    "operatorWebsite": "https://www.jackiemahonguiding.com",
+    "operatorContact": "",
+    "externalBookingUrl": "",
+    "operatorTourBookingUrl": "",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": false,
+    "verified": false,
+    "imageRights": false,
+    "heroChips": [
+      "Sligo",
+      "Wild Brown Trout",
+      "Atlantic Salmon"
+    ],
+    "whatsIncluded": [
+      "Full-time guide",
+      "Boat on lough",
+      "Local tackle knowledge"
+    ],
+    "notIncluded": [
+      "Fishing licence (required for salmon)",
+      "Personal tackle"
+    ],
+    "highlights": [
+      {
+        "title": "Multi-generation fly fishing knowledge",
+        "description": "Jackie learned fly fishing from his father and grandfather on the Garavogue River in Sligo, tying his own flies from a young age \u2014 the kind of lineage that no course can replicate."
+      },
+      {
+        "title": "World-class wild brown trout and salmon loughs",
+        "description": "Lough Arrow is among Ireland's finest wild brown trout fisheries; Lough Melvin holds unique species found nowhere else in the world \u2014 the sonaghan, gillaroo and ferox."
+      },
+      {
+        "title": "Drifting boat guiding on prime loughs",
+        "description": "Jackie guides from a drifting boat across some of the most scenic loughs on the Wild Atlantic Way, with a selection of fisheries depending on the season and conditions."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "[]",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Lough Arrow, County Sligo"
+      }
+    ],
+    "dateContacted": "",
+    "contactResponse": "pending",
+    "internalNotes": "Highly personal, single-guide operation. Lough Melvin is genuinely exceptional for rare endemic trout species \u2014 strong editorial differentiation. Season: March\u2013September.",
+    "sortOrder": 8,
+    "cancellationPolicy": "",
+    "editorialNote": "",
+    "pullQuote": "The excitement and the smile of a client hooking and landing that trout brings the kid back out in me every time.",
+    "body": ""
+  },
+  {
+    "title": "Guided Fly Fishing on the River Suir \u2014 Clonanav Fly Fishing",
+    "operatorName": "Clonanav Fly Fishing",
+    "slug": "clonanav-fly-fishing-river-suir-waterford",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Ireland",
+      "Waterford",
+      "Tipperary"
+    ],
+    "categories": [
+      "Fly Fishing"
+    ],
+    "priceFrom": 0,
+    "priceCurrency": "EUR",
+    "priceDisplay": "Multi-day packages available; contact for day rates",
+    "priceExtra": "",
+    "duration": "Full day or multi-day",
+    "groupSize": "2 anglers per guide",
+    "season": "Seasonal (March\u2013September)",
+    "meetingPoint": "Clonanav Fly Shop, Co. Waterford \u2014 near Clonmel",
+    "languages": "English",
+    "operatorWebsite": "https://clonanav.com",
+    "operatorContact": "",
+    "externalBookingUrl": "",
+    "operatorTourBookingUrl": "",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": false,
+    "verified": false,
+    "imageRights": false,
+    "heroChips": [
+      "Waterford",
+      "Private Water",
+      "River Suir"
+    ],
+    "whatsIncluded": [
+      "Guided fishing on 25+ miles of private water",
+      "Rod and wader hire available",
+      "Lunch"
+    ],
+    "notIncluded": [
+      "Accommodation (can be arranged)",
+      "Fishing licence"
+    ],
+    "highlights": [
+      {
+        "title": "25 miles of private water on three prime rivers",
+        "description": "Clonanav holds access to the River Suir, the limestone River Tar (similar to English chalk streams) and the Nire \u2014 a clear freestone river from the Comeragh Mountains."
+      },
+      {
+        "title": "Internationally recognised operation",
+        "description": "Owner Andrew Ryan has been guiding in Ireland and internationally for over 20 years, cited by specialist travel agents as among Europe's finest fly fishing operators."
+      },
+      {
+        "title": "Dry fly fishing on limestone rivers",
+        "description": "The River Tar's limestone character produces exceptional dry fly fishing for wild brown trout \u2014 the kind of technical, rewarding fishing that serious anglers travel across Europe to find."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "[]",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "River Suir, Waterford"
+      }
+    ],
+    "dateContacted": "",
+    "contactResponse": "pending",
+    "internalNotes": "Premium international-facing operator. 25+ miles of private water is exceptional for Ireland. Good fit for Echtra's higher-end editorial positioning.",
+    "sortOrder": 9,
+    "cancellationPolicy": "",
+    "editorialNote": "",
+    "pullQuote": "Three rivers, 25 miles of private water, and wild brown trout rising to dry fly \u2014 it doesn't get much better than this in Ireland.",
+    "body": ""
+  }
+]

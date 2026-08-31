@@ -1,0 +1,308 @@
+[
+  {
+    "title": "Cairngorms Remote Wilderness Day Ride",
+    "operatorName": "Highlands Unbridled",
+    "slug": "cairngorms-remote-wilderness-day-ride",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Scotland",
+      "Highlands",
+      "Royal Deeside"
+    ],
+    "categories": [
+      "Horse Riding",
+      "Trail Riding",
+      "Adventure"
+    ],
+    "priceFrom": 150,
+    "priceCurrency": "GBP",
+    "priceDisplay": "From £150 per person",
+    "priceExtra": "Multi-day, point-to-point hotel riding holidays also available.",
+    "duration": "5.5 to 6 hours",
+    "groupSize": "Up to 8",
+    "season": "April to October",
+    "meetingPoint": "Highlands Unbridled, Royal Deeside, Aberdeenshire",
+    "languages": "English",
+    "operatorWebsite": "https://www.highlandsunbridled.com/",
+    "operatorContact": "info@highlandsunbridled.com",
+    "externalBookingUrl": "https://www.highlandsunbridled.com/day-rides",
+    "operatorTourBookingUrl": "https://www.highlandsunbridled.com/day-rides",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": true,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": [
+      "Remote Wilderness",
+      "Experienced Riders Only",
+      "Epic Climbs"
+    ],
+    "whatsIncluded": [
+      "5.5 to 6 hours of guided riding",
+      "Saddle bags",
+      "Riding hat (to British safety standards)"
+    ],
+    "notIncluded": [
+      "Lunch, snacks, and water",
+      "Waterproof clothing (mandatory to bring)"
+    ],
+    "highlights": [
+      {
+        "title": "Carnferg Summit",
+        "description": "Climb through the heather to the 525m summit of Carnferg for panoramic views of Morven and Mount Keen."
+      },
+      {
+        "title": "Historic Castles & Forests",
+        "description": "Canter through the Forest of Birse and ride past the stunning 17th-century Birse Castle ruins."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJc7vVwzEziUgRi3fD32f-Y_s",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Cairngorms National Park"
+      }
+    ],
+    "dateContacted": "2024-04-08",
+    "contactResponse": "yes",
+    "internalNotes": "Strictly for experienced riders capable of all paces and steep, slippery ascents. Extremely high-quality horses.",
+    "sortOrder": 1,
+    "cancellationPolicy": "Full refund if operator cancels due to extreme weather or trail closures.",
+    "editorialNote": "For competent equestrians, this is one of the most rugged, authentic, and breathtaking riding experiences available in the UK.",
+    "pullQuote": "From epic canters through the forest to challenging hill climbs and panoramic views.",
+    "body": "Set in the heart of Royal Deeside, Highlands Unbridled offers rugged, challenging rides through the remote Scottish wilderness. Their full-day rides are designed specifically for experienced riders (competent in walk, trot, and canter) who want to experience the true wild nature of the Cairngorms. You will tackle steep ascents, navigate river crossings, and enjoy long, sweeping canters on grassy forest tracks, all while mounted on incredibly sure-footed, barefoot horses perfectly conditioned for the Highland terrain."
+  },
+  {
+    "title": "Seacliff Beach & Tantallon Castle Ride",
+    "operatorName": "Seacliff Stables",
+    "slug": "seacliff-beach-tantallon-castle-ride",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Scotland",
+      "East Lothian",
+      "North Berwick"
+    ],
+    "categories": [
+      "Horse Riding",
+      "Beach Riding",
+      "Scenic Tour"
+    ],
+    "priceFrom": 50,
+    "priceCurrency": "GBP",
+    "priceDisplay": "From £50 per person",
+    "priceExtra": "Half-hour rides available for young children (4+ years).",
+    "duration": "1 hour",
+    "groupSize": "Up to 6",
+    "season": "Year-round",
+    "meetingPoint": "Seacliff Stables, North Berwick, EH39 5PP",
+    "languages": "English",
+    "operatorWebsite": "http://www.seacliffstables.co.uk/",
+    "operatorContact": "info@seacliffstables.co.uk",
+    "externalBookingUrl": "http://www.seacliffstables.co.uk/",
+    "operatorTourBookingUrl": "http://www.seacliffstables.co.uk/",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": true,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": [
+      "Beach Riding",
+      "Tantallon Castle Views",
+      "All Levels Welcome"
+    ],
+    "whatsIncluded": [
+      "1-hour guided scenic ride",
+      "Riding helmet",
+      "Basic instruction and horse pairing"
+    ],
+    "notIncluded": [
+      "Transport to the stables",
+      "Food and drink"
+    ],
+    "highlights": [
+      {
+        "title": "Seacliff Beach",
+        "description": "Intermediate and advanced riders have the opportunity to ride directly on the spectacular, private Seacliff Beach."
+      },
+      {
+        "title": "Bass Rock & Tantallon",
+        "description": "Enjoy unmatched views of the world-famous Bass Rock and the dramatic cliffside ruins of Tantallon Castle from horseback."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJc7vVwzEziUgRi3fD32f-Y_s",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Tantallon Castle"
+      }
+    ],
+    "dateContacted": "2024-04-08",
+    "contactResponse": "yes",
+    "internalNotes": "Highly popular, book well in advance. 48-hour cancellation policy. Safe, private land riding.",
+    "sortOrder": 2,
+    "cancellationPolicy": "48-hour cancellation policy applies.",
+    "editorialNote": "A picture-perfect coastal ride ideal for mixed-ability groups, offering some of the most iconic views in East Lothian.",
+    "pullQuote": "A unique Horse Riding experience surrounded by Scotland's best countryside and coastal scenery.",
+    "body": "Located just 2 miles from North Berwick on a private estate, Seacliff Stables is a highly regarded family-run riding centre. They offer scenic 1-hour treks that cater to complete beginners and experienced riders alike. Because they operate on private land, rides are free from heavy road traffic. Trek routes offer stunning vantage points over Tantallon Castle and the Firth of Forth. For those with intermediate skills or above, the absolute highlight is taking the horses down onto the golden sands of Seacliff Beach."
+  },
+  {
+    "title": "Cairngorms Native Pony Trek",
+    "operatorName": "Highland Horse Fun",
+    "slug": "cairngorms-native-pony-trek",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Scotland",
+      "Highlands",
+      "Cairngorms National Park"
+    ],
+    "categories": [
+      "Horse Riding",
+      "Trail Riding",
+      "Culture & Heritage"
+    ],
+    "priceFrom": 65,
+    "priceCurrency": "GBP",
+    "priceDisplay": "From £65 per person",
+    "priceExtra": "Carriage rides available for non-riders.",
+    "duration": "1 to 3 hours",
+    "groupSize": "Up to 10",
+    "season": "Year-round",
+    "meetingPoint": "Railway Station, Kingussie, PH21 1ER",
+    "languages": "English",
+    "operatorWebsite": "https://highlandhorsefun.com/",
+    "operatorContact": "info@highlandhorsefun.com",
+    "externalBookingUrl": "https://highlandhorsefun.com/",
+    "operatorTourBookingUrl": "https://highlandhorsefun.com/",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": false,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": [
+      "Native Highland Ponies",
+      "National Park Scenery",
+      "Family Friendly"
+    ],
+    "whatsIncluded": [
+      "Guided trek into the Cairngorms",
+      "Riding helmet",
+      "Access to the Highland Pony Heritage Display"
+    ],
+    "notIncluded": [
+      "Food and drink"
+    ],
+    "highlights": [
+      {
+        "title": "Highland Ponies",
+        "description": "Ride genuine, sure-footed Highland Ponies bred by the Ormiston family, the oldest breeders in Scotland."
+      },
+      {
+        "title": "Wild Country Access",
+        "description": "Within 100 meters of the stables, riders enter wild mountain terrain populated by red deer and wild goats."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJc7vVwzEziUgRi3fD32f-Y_s",
+        "relationType": "RELATION_TYPE_LOCATED_AT",
+        "placeName": "Kingussie"
+      }
+    ],
+    "dateContacted": "2024-04-08",
+    "contactResponse": "yes",
+    "internalNotes": "Formerly known as Newtonmore Riding Centre. Pioneers of the pony trekking holiday concept since 1952.",
+    "sortOrder": 3,
+    "cancellationPolicy": "Standard 24-hour cancellation notice required.",
+    "editorialNote": "Riding a native Highland pony through its natural rugged habitat is an unmissable Scottish heritage experience.",
+    "pullQuote": "We have rides that are suitable from absolute beginners to those wishing to do Trail Rides in true Rough Highland Country.",
+    "body": "Highland Horse Fun (formerly Newtonmore Riding Centre) is located right in the magnificent Cairngorms National Park. Run by the Ormiston family—who originated the concept of pony trekking holidays back in 1952—this centre is deeply intertwined with Scottish equestrian history. They specialize in native Highland Ponies, which are sturdy, gentle, and perfectly adapted to the local environment. Whether you are a beginner looking for a gentle meander or an expert seeking a rough terrain hack, their trails open up to incredible mountain vistas and abundant local wildlife."
+  },
+  {
+    "title": "Loch Lomond Panoramic Hack",
+    "operatorName": "Loch Lomond Pony Trekking",
+    "slug": "loch-lomond-panoramic-hack",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Scotland",
+      "Loch Lomond",
+      "Trossachs National Park"
+    ],
+    "categories": [
+      "Horse Riding",
+      "Trail Riding",
+      "Nature & Wildlife"
+    ],
+    "priceFrom": 45,
+    "priceCurrency": "GBP",
+    "priceDisplay": "From £45 per person",
+    "priceExtra": "Private treks can be arranged.",
+    "duration": "1 to 2 hours",
+    "groupSize": "Up to 6",
+    "season": "Monday to Saturday (Closed Sundays)",
+    "meetingPoint": "Upper Stoneymollan Rd, Alexandria, G83 8QY",
+    "languages": "English",
+    "operatorWebsite": "http://www.lomond-ponytreks.co.uk/",
+    "operatorContact": "info@lomond-ponytreks.co.uk",
+    "externalBookingUrl": "http://www.lomond-ponytreks.co.uk/",
+    "operatorTourBookingUrl": "http://www.lomond-ponytreks.co.uk/",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": false,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": [
+      "Loch Views",
+      "Intimate Groups",
+      "Beginner Friendly"
+    ],
+    "whatsIncluded": [
+      "Guided hack",
+      "Riding hat",
+      "Patient instruction for beginners"
+    ],
+    "notIncluded": [
+      "Food and drink"
+    ],
+    "highlights": [
+      {
+        "title": "Loch Lomond Views",
+        "description": "Ascend the hillside tracks to be rewarded with breathtaking, elevated views over the waters of Loch Lomond."
+      },
+      {
+        "title": "Pony Matching",
+        "description": "Known for incredibly well-cared-for, gentle ponies that are perfectly matched to the rider's temperament and ability."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJc7vVwzEziUgRi3fD32f-Y_s",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Loch Lomond"
+      }
+    ],
+    "dateContacted": "2024-04-08",
+    "contactResponse": "pending",
+    "internalNotes": "Extremely highly rated for customer service and animal welfare. Great for nervous beginners.",
+    "sortOrder": 4,
+    "cancellationPolicy": "Contact operator for specific cancellation terms.",
+    "editorialNote": "A very welcoming, low-pressure environment with some of the best views in the National Park. Highly recommended for first-time riders.",
+    "pullQuote": "Enjoy a unique and tranquil experience for riders of all levels, allowing you to enjoy stunning views of Loch Lomond from horseback.",
+    "body": "Situated just off the southern shores of Scotland's most famous loch, Loch Lomond Pony Trekking offers a highly personalized and tranquil riding experience. The family-run yard focuses on small, intimate groups, ensuring safety and comfort for everyone from complete beginners to seasoned riders. After a brief introduction, the knowledgeable guides will lead you up through scenic woodland trails that quickly open up to sweeping, panoramic views across Loch Lomond and the surrounding Trossachs National Park."
+  }
+]

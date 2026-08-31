@@ -1,0 +1,245 @@
+{
+  "feed_metadata": {
+    "shard_id": 0,
+    "total_shards": 1,
+    "record_version": 1774605351703,
+    "processing_instruction": {
+      "action": "PROCESS_AS_SNAPSHOT",
+      "max_removal_share": 0.3
+    }
+  },
+  "products": [
+    {
+      "id": "echtra-caseys-skellig-001",
+      "title": "Skellig Michael Landing Tour",
+      "description": "One of fifteen licensed operators permitted to land on Skellig Michael. Maximum 180 people on the island per day — the most restricted access of any bookable experience in Ireland. Book months in advance. The 618 uneven steps to the 6th-century monastery are steep but the view from the top is extraordinary.",
+      "brand_name": "Casey's Skellig Michael Tours",
+      "inventory_types": [
+        "INVENTORY_TYPE_OPERATOR_DIRECT"
+      ],
+      "options": [
+        {
+          "id": "echtra-caseys-skellig-001-option-1",
+          "title": "Skellig Michael Landing Tour",
+          "landing_page": {
+            "url": "https://skelligislands.com/skellig-michael-landing-tour/"
+          },
+          "price_options": [
+            {
+              "type": "PRICE_TYPE_STARTING_FROM",
+              "value": {
+                "currency_code": "EUR",
+                "units": "139",
+                "nanos": 0
+              }
+            }
+          ],
+          "related_locations": [
+            {
+              "location": {
+                "place_info": {
+                  "place_id": "ChIJSkeligMichaelExample01"
+                }
+              },
+              "relation_type": "RELATION_TYPE_NEAR"
+            },
+            {
+              "location": {
+                "place_info": {
+                  "place_id": "ChIJLittleSkeligExample001"
+                }
+              },
+              "relation_type": "RELATION_TYPE_NEAR"
+            },
+            {
+              "location": {
+                "place_info": {
+                  "place_id": "ChIJPortmageeExample000001"
+                }
+              },
+              "relation_type": "RELATION_TYPE_LOCATED_AT"
+            }
+          ]
+        }
+      ],
+      "media": [
+        {
+          "url": "https://echtraechtra.com/images/experiences/skellig-michael-hero.jpg",
+          "type": "MEDIA_TYPE_PHOTO"
+        }
+      ]
+    },
+    {
+      "id": "echtra-hawkwalksni-001",
+      "title": "Private Hawk Walk — Harris Hawks over Antrim",
+      "description": "One of the most enjoyable falconry experiences in Northern Ireland. Harris Hawks flying free over the Antrim landscape. UNESCO-recognised intangible cultural heritage — falconry has been practised here for over a thousand years.",
+      "brand_name": "Hawk Walks NI",
+      "inventory_types": [
+        "INVENTORY_TYPE_OPERATOR_DIRECT"
+      ],
+      "options": [
+        {
+          "id": "echtra-hawkwalksni-001-option-1",
+          "title": "Private Hawk Walk — Harris Hawks over Antrim",
+          "landing_page": {
+            "url": "https://falconryni.co.uk/book"
+          },
+          "price_options": [
+            {
+              "type": "PRICE_TYPE_STARTING_FROM",
+              "value": {
+                "currency_code": "GBP",
+                "units": "85",
+                "nanos": 0
+              }
+            }
+          ],
+          "related_locations": [
+            {
+              "location": {
+                "place_info": {
+                  "place_id": "ChIJhawkwalksni001example"
+                }
+              },
+              "relation_type": "RELATION_TYPE_LOCATED_AT"
+            }
+          ]
+        }
+      ],
+      "media": [
+        {
+          "url": "https://echtraechtra.com/images/experiences/hawk-walks-ni-hero.jpg",
+          "type": "MEDIA_TYPE_PHOTO"
+        }
+      ]
+    },
+    {
+      "id": "echtra-panoramic-causeway-001",
+      "title": "Private Causeway Coast Photography Tour",
+      "description": "Darren has photographed the Causeway Coast for twenty years. He knows where the light falls on Ballintoy Harbour at 6am in October and why the basalt columns look completely different from the cliff path than from the tourist walkway. This is not a guided walk with a camera — it is a photography masterclass in one of the most photogenic landscapes in Europe.",
+      "brand_name": "Panoramic Ireland",
+      "inventory_types": [
+        "INVENTORY_TYPE_OPERATOR_DIRECT"
+      ],
+      "options": [
+        {
+          "id": "echtra-panoramic-causeway-001-option-1",
+          "title": "Private Causeway Coast Photography Tour",
+          "landing_page": {
+            "url": "https://echtraechtra.com/experiences/panoramic-ireland-causeway-coast"
+          },
+          "price_options": [
+            {
+              "type": "PRICE_TYPE_STARTING_FROM",
+              "value": {
+                "currency_code": "EUR",
+                "units": "500",
+                "nanos": 0
+              }
+            }
+          ],
+          "related_locations": [
+            {
+              "location": {
+                "place_info": {
+                  "place_id": "ChIJ6WBpPFNHYUgR1DRvqv4Y6EM"
+                }
+              },
+              "relation_type": "RELATION_TYPE_NEAR"
+            },
+            {
+              "location": {
+                "place_info": {
+                  "place_id": "ChIJG3BpPFNHYUgRexample002"
+                }
+              },
+              "relation_type": "RELATION_TYPE_NEAR"
+            },
+            {
+              "location": {
+                "place_info": {
+                  "place_id": "ChIJG3BpPFNHYUgRexample003"
+                }
+              },
+              "relation_type": "RELATION_TYPE_NEAR"
+            }
+          ]
+        }
+      ],
+      "media": [
+        {
+          "url": "https://echtraechtra.com/images/experiences/panoramic-causeway-hero.jpg",
+          "type": "MEDIA_TYPE_PHOTO"
+        }
+      ]
+    },
+    {
+      "id": "echtra-turusmara-treshnish-001",
+      "title": "Treshnish Isles & Staffa Wildlife Tour",
+      "description": "Turus Mara have been visiting Staffa and the Treshnish Isles for over fifty years — a family business that knows these waters as well as anyone. Lunga in May and June is one of the most extraordinary wildlife experiences in Britain. The puffins nest in burrows in the clifftop grass and come within a metre of you without flying away.",
+      "brand_name": "Turus Mara",
+      "inventory_types": [
+        "INVENTORY_TYPE_OPERATOR_DIRECT"
+      ],
+      "options": [
+        {
+          "id": "echtra-turusmara-treshnish-001-option-1",
+          "title": "Treshnish Isles & Staffa Wildlife Tour",
+          "landing_page": {
+            "url": "https://turusmara.com/trips/treshnish-isles-and-staffa-wildlife-trip/"
+          },
+          "price_options": [
+            {
+              "type": "PRICE_TYPE_STARTING_FROM",
+              "value": {
+                "currency_code": "GBP",
+                "units": "65",
+                "nanos": 0
+              }
+            }
+          ],
+          "related_locations": [
+            {
+              "location": {
+                "place_info": {
+                  "place_id": "ChIJUlvaFerryMullExample01"
+                }
+              },
+              "relation_type": "RELATION_TYPE_LOCATED_AT"
+            },
+            {
+              "location": {
+                "place_info": {
+                  "place_id": "ChIJLungaTreshnishExample1"
+                }
+              },
+              "relation_type": "RELATION_TYPE_NEAR"
+            },
+            {
+              "location": {
+                "place_info": {
+                  "place_id": "ChIJStaffaIslandExample001"
+                }
+              },
+              "relation_type": "RELATION_TYPE_NEAR"
+            },
+            {
+              "location": {
+                "place_info": {
+                  "place_id": "ChIJFingalsCaveExample0001"
+                }
+              },
+              "relation_type": "RELATION_TYPE_NEAR"
+            }
+          ]
+        }
+      ],
+      "media": [
+        {
+          "url": "https://echtraechtra.com/images/experiences/turus-mara-lunga-puffins.jpg",
+          "type": "MEDIA_TYPE_PHOTO"
+        }
+      ]
+    }
+  ]
+}

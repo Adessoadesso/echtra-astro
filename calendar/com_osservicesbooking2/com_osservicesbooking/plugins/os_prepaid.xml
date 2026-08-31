@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<install version="2.15.0" type="osbplugin" group="payment">
+	<name>os_prepaid</name>
+	<title>Prepaid Payment</title>	
+	<author>Dang Thuc Dam</author>
+	<creationDate>2015-12-01</creationDate>
+	<copyright>Copyright 2007-2021 Ossolution Team</copyright>
+	<license>http://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU/GPL version 2</license>
+	<authorEmail>contact@joomdonation.com</authorEmail>
+	<authorUrl>www.joomdonation.com</authorUrl>
+	<version>2.15.0</version>
+	<description>Prepaid Payment Plugin For OS Services Booking Extension</description>
+	<config>	
+		<fields name="params">
+			<fieldset name="basic" label="Basic" addfieldpath="/administrator/components/com_osservicesbooking/elements">
+				<field name="enable_non_logged" type="radio" class="btn-group" label="Enable with non-logged user"
+					   description="Show payment plugin with non-logged user and show Login/Register option"
+					   default="0">
+					<option value="0">No</option>
+					<option value="1">Yes</option>
+				</field>
+			</fieldset>	
+		</fields>
+	</config>
+	<files>
+		<filename>os_prepaid.php</filename>				
+	</files>	
+	<installsql />
+	<installfile />	
+</install>

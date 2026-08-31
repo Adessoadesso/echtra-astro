@@ -1,0 +1,338 @@
+[
+  {
+    "title": "Cork Whale Watch — Marine Wildlife Tour",
+    "operatorName": "Cork Whale Watch",
+    "slug": "cork-whale-watch-marine-wildlife-tour",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": ["Ireland", "County Cork", "West Cork"],
+    "categories": ["Whale Watching", "Eco Tour", "Boat Tour", "Nature & Wildlife"],
+    "priceFrom": 60,
+    "priceCurrency": "EUR",
+    "priceDisplay": "From €60 per adult",
+    "priceExtra": "Student (€50) and Child (€45) rates available.",
+    "duration": "4 to 5 hours",
+    "groupSize": "Up to 12",
+    "season": "March to November (sometimes into Winter)",
+    "meetingPoint": "Reen Pier, Union Hall, County Cork",
+    "languages": "English",
+    "operatorWebsite": "https://corkwhalewatch.com/",
+    "operatorContact": "info@corkwhalewatch.com",
+    "externalBookingUrl": "https://corkwhalewatch.com/whale-watching-trips-and-bookings/",
+    "operatorTourBookingUrl": "https://corkwhalewatch.com/whale-watching-trips-and-bookings/",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": true,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": ["Expert Skipper", "Fin & Humpback Whales", "Extended Time at Sea"],
+    "whatsIncluded": ["4-5 hour pelagic boat tour", "Expert commentary from Colin Barnes", "Lifejackets"],
+    "notIncluded": ["Food and drink", "Transport to Reen Pier"],
+    "highlights": [
+      {
+        "title": "Whale Tracking",
+        "description": "Unmatched expertise in finding Minke, Fin, and Humpback whales in the deep offshore waters of West Cork."
+      },
+      {
+        "title": "Extended Duration",
+        "description": "Unlike standard 2-hour trips, these tours last 4 to 5 hours, offering maximum time observing the wildlife without rushing back to port."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJI0N1mGscREgRbEaQoE2kK_o",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Union Hall"
+      }
+    ],
+    "dateContacted": "2024-03-01",
+    "contactResponse": "yes",
+    "internalNotes": "Skipper Colin Barnes is a legend in Irish whale watching. Highly recommended for serious nature enthusiasts.",
+    "sortOrder": 1,
+    "cancellationPolicy": "Full refund if cancelled by operator due to weather.",
+    "editorialNote": "One of the most authentic and dedicated whale watching experiences in Europe, spearheaded by a skipper with decades of local pelagic knowledge.",
+    "pullQuote": "No gimmicks—just a minimum of 4 hours spent entirely on searching for and observing marine wildlife.",
+    "body": "Departing from Reen Pier near Union Hall, Cork Whale Watch operates the 'Holly Jo', a vessel dedicated entirely to finding the spectacular marine wildlife off the West Cork coast. Skipper Colin Barnes has been navigating these waters since the 1970s and is an integral contributor to Irish whale research. Depending on the season, passengers can expect to see Minke Whales, Fin Whales, Humpback Whales, Common Dolphins, and even Basking Sharks."
+  },
+  {
+    "title": "Shannon Estuary Dolphin Discovery",
+    "operatorName": "Dolphinwatch Carrigaholt",
+    "slug": "shannon-estuary-dolphin-discovery",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": ["Ireland", "County Clare", "Wild Atlantic Way"],
+    "categories": ["Dolphin Watching", "Eco Tour", "Boat Tour", "Nature & Wildlife"],
+    "priceFrom": 35,
+    "priceCurrency": "EUR",
+    "priceDisplay": "From €35 per adult",
+    "priceExtra": "Child (€20) rates available.",
+    "duration": "2 hours",
+    "groupSize": "Up to 12",
+    "season": "May to September",
+    "meetingPoint": "Carrigaholt Pier, Loop Head Peninsula, County Clare",
+    "languages": "English",
+    "operatorWebsite": "https://www.dolphinwatch.ie/",
+    "operatorContact": "info@dolphinwatch.ie",
+    "externalBookingUrl": "https://www.dolphinwatch.ie/book",
+    "operatorTourBookingUrl": "https://www.dolphinwatch.ie/book",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": true,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": ["Resident Dolphins", "Shannon Estuary", "Family Friendly"],
+    "whatsIncluded": ["2 hour boat tour", "Expert marine biologist commentary", "Lifejackets"],
+    "notIncluded": ["Food and drink"],
+    "highlights": [
+      {
+        "title": "Resident Bottlenose Dolphins",
+        "description": "Watch members of the resident pod of 140+ Bottlenose Dolphins that permanently live and breed in the Shannon Estuary."
+      },
+      {
+        "title": "Loop Head Scenery",
+        "description": "Take in the breathtaking cliffs and sea caves of the Loop Head Peninsula."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJc86Yy8U8W0gRVN-Kz9zLh5g",
+        "relationType": "RELATION_TYPE_LOCATED_AT",
+        "placeName": "Carrigaholt"
+      }
+    ],
+    "dateContacted": "2024-03-02",
+    "contactResponse": "yes",
+    "internalNotes": "Extremely high success rate for sightings since the pod is resident.",
+    "sortOrder": 2,
+    "cancellationPolicy": "Full refund if sailing is cancelled by skipper due to weather.",
+    "editorialNote": "Because this pod is resident year-round, Dolphinwatch Carrigaholt has one of the highest successful sighting rates of any tour in Ireland.",
+    "pullQuote": "Meet the locals of the Shannon Estuary – a resident pod of over 140 bottlenose dolphins.",
+    "body": "Located on the Loop Head Peninsula in County Clare, Dolphinwatch Carrigaholt takes passengers into the mouth of the River Shannon, home to Ireland's only known resident pod of bottlenose dolphins. The tours are led by passionate experts who emphasize non-intrusive observation, allowing these playful mammals to interact with the boat on their own terms."
+  },
+  {
+    "title": "Dingle Sea Safari RIB Ride",
+    "operatorName": "Dingle Sea Safari",
+    "slug": "dingle-sea-safari-rib-ride",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": ["Ireland", "County Kerry", "Dingle Peninsula"],
+    "categories": ["Whale Watching", "Eco Tour", "Boat Tour", "Adventure"],
+    "priceFrom": 95,
+    "priceCurrency": "EUR",
+    "priceDisplay": "From €95 per adult",
+    "priceExtra": "",
+    "duration": "2.5 to 3 hours",
+    "groupSize": "Up to 12",
+    "season": "April to October",
+    "meetingPoint": "The Pier, Dingle, County Kerry",
+    "languages": "English",
+    "operatorWebsite": "https://dingleseasafari.com/",
+    "operatorContact": "info@dingleseasafari.com",
+    "externalBookingUrl": "https://dingleseasafari.com/booking/",
+    "operatorTourBookingUrl": "https://dingleseasafari.com/booking/",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": false,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": ["Fast RIB", "Blasket Islands", "Adrenaline & Wildlife"],
+    "whatsIncluded": ["2.5-3 hour fast RIB tour", "Weatherproof pants and jacket", "Lifejackets"],
+    "notIncluded": ["Food and drink"],
+    "highlights": [
+      {
+        "title": "Basking Sharks & Whales",
+        "description": "Speed out to the Blasket Islands to seek out summer basking sharks, passing minke whales, and massive dolphin super-pods."
+      },
+      {
+        "title": "Caves & Coastline",
+        "description": "Explore the dramatic cliff formations and hidden sea caves of the Dingle Peninsula, including locations used in Star Wars."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJb_f8I4FVRUgRIIz8kEMmFA0",
+        "relationType": "RELATION_TYPE_LOCATED_AT",
+        "placeName": "Dingle"
+      }
+    ],
+    "dateContacted": "2024-03-03",
+    "contactResponse": "yes",
+    "internalNotes": "Very popular, high adrenaline due to the RIB vessel. Covers a huge amount of coastline quickly.",
+    "sortOrder": 3,
+    "cancellationPolicy": "Full refund if operator cancels due to extreme weather conditions.",
+    "editorialNote": "The fast RIB allows the skipper to cover significantly more ground than a traditional boat, increasing your chances of finding marine wildlife across Dingle Bay. Not suitable for children under 9 or those with back problems.",
+    "pullQuote": "An exhilarating rush along the majestic coastline of Dingle Bay, tracking marine mammals all the way to the Great Blaskets.",
+    "body": "For thrill-seekers wanting to maximize their wildlife sightings, the Dingle Sea Safari offers an exhilarating 2.5 to 3-hour journey on a specialized high-speed RIB. Departing from the pier at Dingle, the tour covers a vast expanse of water out to the Great Blasket Islands. Depending on the month, passengers frequently spot basking sharks, minke and humpback whales, seals, puffins, and large playful pods of common dolphins."
+  },
+  {
+    "title": "Pelagic Dolphin & Whale Watching Tour",
+    "operatorName": "Blasket Islands Eco Marine Tours",
+    "slug": "pelagic-dolphin-whale-watching-tour",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": ["Ireland", "County Kerry", "Dingle Peninsula"],
+    "categories": ["Whale Watching", "Eco Tour", "Nature & Wildlife", "Bird Watching"],
+    "priceFrom": 79.5,
+    "priceCurrency": "EUR",
+    "priceDisplay": "From €79.50 per person",
+    "priceExtra": "Half-price morning Sea Safari options available for children U12.",
+    "duration": "4 hours",
+    "groupSize": "Up to 12",
+    "season": "April to October",
+    "meetingPoint": "Ventry Pier, Dingle Peninsula, County Kerry",
+    "languages": "English",
+    "operatorWebsite": "https://www.marinetours.ie/",
+    "operatorContact": "info@marinetours.ie",
+    "externalBookingUrl": "https://www.marinetours.ie/booking",
+    "operatorTourBookingUrl": "https://www.marinetours.ie/",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": true,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": ["Pelagic Expertise", "Ventry Departure", "Blasket Islands"],
+    "whatsIncluded": ["4 hour whale & dolphin eco tour", "Marine expert commentary"],
+    "notIncluded": ["Island landing (unless combo tour booked)", "Food and drink"],
+    "highlights": [
+      {
+        "title": "Whale Alley",
+        "description": "Journey past the Blasket Islands into deep oceanic waters to look for feeding humpback and minke whales."
+      },
+      {
+        "title": "Basking Shark Hotspot",
+        "description": "Cruise through nutrient-dense corridors in late spring/early summer for incredible encounters with gentle basking sharks."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [],
+    "dateContacted": "2024-03-04",
+    "contactResponse": "yes",
+    "internalNotes": "Mick Sheeran is highly respected for his pelagic knowledge. Add gttdPlaceIds for Ventry/Blaskets when verified (draft had duplicate Carrigaholt ID).",
+    "sortOrder": 4,
+    "cancellationPolicy": "Full refund if cancelled by skipper due to adverse sea states.",
+    "editorialNote": "Leaving from Ventry rather than Dingle town saves a lot of travel time on the water, putting you closer to the Blasket Islands and deep oceanic drop-offs much faster.",
+    "pullQuote": "Dedicated to the deep waters where the big whales feed.",
+    "body": "Operating out of Ventry Pier on the beautiful Dingle Peninsula, Blasket Islands Eco Marine Tours is a dedicated pelagic wildlife outfit. Skipper Mick Sheeran and his crew focus heavily on tracking marine life in the deep waters beyond the Blaskets. Their 4-hour afternoon tour is strictly focused on whales, dolphins, and basking sharks, while offering breathtaking views of the rugged island archipelago."
+  },
+  {
+    "title": "Courtmacsherry Whale & Wildlife Tour",
+    "operatorName": "Atlantic Whale and Wildlife Tours",
+    "slug": "courtmacsherry-whale-wildlife-tour",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": ["Ireland", "County Cork", "West Cork"],
+    "categories": ["Whale Watching", "Eco Tour", "Nature & Wildlife"],
+    "priceFrom": 60,
+    "priceCurrency": "EUR",
+    "priceDisplay": "From €60 per adult",
+    "priceExtra": "",
+    "duration": "3 to 4 hours",
+    "groupSize": "Up to 12",
+    "season": "March to November",
+    "meetingPoint": "Courtmacsherry Pier, West Cork",
+    "languages": "English",
+    "operatorWebsite": "https://www.atlanticwhaleandwildlifetours.com/",
+    "operatorContact": "info@atlanticwhaleandwildlifetours.com",
+    "externalBookingUrl": "https://www.atlanticwhaleandwildlifetours.com/book",
+    "operatorTourBookingUrl": "https://www.atlanticwhaleandwildlifetours.com/tours",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": false,
+    "verified": false,
+    "imageRights": false,
+    "heroChips": ["Old Head of Kinsale", "Spacious Vessel", "West Cork Coast"],
+    "whatsIncluded": ["3-4 hour marine tour", "Lifejackets", "Onboard toilet facility"],
+    "notIncluded": ["Food and drink"],
+    "highlights": [
+      {
+        "title": "Kinsale Head Waters",
+        "description": "Search the highly productive waters near the Old Head of Kinsale, a frequent feeding ground for Fin and Humpback whales."
+      },
+      {
+        "title": "Dolphin Super-pods",
+        "description": "It is not uncommon to be escorted for miles by massive pods of energetic Common Dolphins."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJrwws2V_kREgREI38kEMmFA0",
+        "relationType": "RELATION_TYPE_LOCATED_AT",
+        "placeName": "Courtmacsherry"
+      }
+    ],
+    "dateContacted": "2024-03-05",
+    "contactResponse": "pending",
+    "internalNotes": "A great alternative in West Cork if Union Hall tours are fully booked.",
+    "sortOrder": 5,
+    "cancellationPolicy": "Full refund if sea conditions are unsuitable.",
+    "editorialNote": "The waters off Courtmacsherry are rich in sprat and herring, drawing massive numbers of whales in the late summer and autumn months.",
+    "pullQuote": "Witness the giants of the sea off the stunning coastline of West Cork.",
+    "body": "Atlantic Whale and Wildlife Tours sail from the picturesque village of Courtmacsherry. Their tours trace the waters down toward the famous Old Head of Kinsale, a stretch of the Celtic Sea that is internationally renowned for its summer and autumn whale activity. The tours offer passengers the chance to witness breaches and blows from some of the largest creatures on earth, alongside seals, basking sharks, and diving gannets."
+  },
+  {
+    "title": "Sliabh Liag Wildlife & Cliff Tour",
+    "operatorName": "Sliabh Liag Boat Trips",
+    "slug": "sliabh-liag-wildlife-cliff-tour",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": ["Ireland", "County Donegal", "Wild Atlantic Way"],
+    "categories": ["Boat Tour", "Nature & Wildlife", "Eco Tour"],
+    "priceFrom": 40,
+    "priceCurrency": "EUR",
+    "priceDisplay": "From €40 per adult",
+    "priceExtra": "Child and family tickets available.",
+    "duration": "1.5 to 2 hours",
+    "groupSize": "Up to 12",
+    "season": "May to September",
+    "meetingPoint": "Teelin Pier, County Donegal",
+    "languages": "English",
+    "operatorWebsite": "https://www.sliabhliagboattrips.com/",
+    "operatorContact": "info@sliabhliagboattrips.com",
+    "externalBookingUrl": "https://www.sliabhliagboattrips.com/book-now",
+    "operatorTourBookingUrl": "https://www.sliabhliagboattrips.com/tours",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": false,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": ["Highest Sea Cliffs", "Basking Sharks", "Donegal Coast"],
+    "whatsIncluded": ["Boat tour beneath the cliffs", "Swimming opportunity (weather permitting)", "Guided local commentary"],
+    "notIncluded": ["Food and drink"],
+    "highlights": [
+      {
+        "title": "Basking Shark Encounters",
+        "description": "The waters beneath Sliabh Liag are a famous corridor for gentle, plankton-eating Basking Sharks during the early summer."
+      },
+      {
+        "title": "Towering Sea Cliffs",
+        "description": "Experience the sheer scale of Sliabh Liag — a dramatic escarpment above the Atlantic, widely regarded as among the highest marine cliffs in Europe."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [],
+    "dateContacted": "2024-03-06",
+    "contactResponse": "yes",
+    "internalNotes": "Draft reused wrong Place ID (Clare coast). Add verified Teelin / Sliabh Liag placeId for GTTD when available.",
+    "sortOrder": 6,
+    "cancellationPolicy": "Weather dependent. Full refund provided for cancellations.",
+    "editorialNote": "A dual-purpose tour: you get to marvel at some of Europe's highest sea cliffs while actively spotting for dolphins, seals, and the massive basking sharks that frequent Donegal.",
+    "pullQuote": "Look up at the towering cliffs, and look down for the gentle giants of the sea.",
+    "body": "Sliabh Liag (Slieve League) Boat Trips depart from Teelin Pier in County Donegal, taking passengers out beneath some of the highest marine cliffs in Europe. While the cliffs are the visual centerpiece, these northern waters are pristine wildlife habitats. During the early summer months, it is incredibly common to sail right alongside Basking Sharks feeding at the surface, as well as pods of playful dolphins and lounging grey seals."
+  }
+]

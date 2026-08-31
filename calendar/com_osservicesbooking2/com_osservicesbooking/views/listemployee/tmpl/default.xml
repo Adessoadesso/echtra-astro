@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<metadata>
+	<layout title="List All Employees">
+		<message>
+			<![CDATA[List All Venues.]]>
+		</message>
+	</layout>
+	<state>
+		<name>List All Employees</name>
+		<description>List All Employees of Services Booking component</description>
+	</state>
+</metadata>

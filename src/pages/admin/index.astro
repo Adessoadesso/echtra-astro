@@ -1,0 +1,36 @@
+---
+// Decap CMS UI — Astro route so /admin/ works in dev and in static build.
+// config.yml stays in public/admin/config.yml → served as /admin/config.yml
+const showLocalHint = import.meta.env.DEV
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Echtra Echtra — Content Manager</title>
+    {showLocalHint && (
+      <style>
+        .decap-local-hint {
+          font: 12px/1.4 system-ui, sans-serif;
+          padding: 10px 14px;
+          background: #1a1916;
+          color: #e8e4dc;
+          border-bottom: 1px solid #333;
+        }
+        .decap-local-hint code { background: #333; padding: 2px 6px; }
+      </style>
+    )}
+  </head>
+  <body>
+    {showLocalHint && (
+      <p class="decap-local-hint">
+        <strong>Local CMS:</strong> In another terminal run <code>npx decap-server</code> from the repo root.
+        If you see Netlify <strong>Email / Password</strong> login, the proxy on port <strong>8081</strong> is not running.
+      </p>
+    )}
+    <div id="nc-root"></div>
+    <script src="https://unpkg.com/decap-cms@3.11.0/dist/decap-cms.js"></script>
+  </body>
+</html>

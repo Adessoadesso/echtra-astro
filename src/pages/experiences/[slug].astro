@@ -1,0 +1,1392 @@
+---
+// src/pages/experiences/[slug].astro
+import { getCollection, getEntry, render } from 'astro:content'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import ExperienceCard from '../../components/ExperienceCard.astro'
+import BookingCalendar from '../../components/BookingCalendar.tsx'
+
+export async function getStaticPaths() {
+  const experiences = await getCollection('experiences', e => e.data.operatorStatus === 'active')
+  return experiences.map(exp => ({
+    params: { slug: exp.id },
+    props:  { exp },
+  }))
+}
+
+const { exp } = Astro.props
+const { Content } = await render(exp)
+const d = exp.data
+const isPreviewListing = (d.listingVisibility ?? 'public') === 'preview'
+
+const sourcePath = Astro.url.pathname
+
+function withReferral(rawUrl: string | undefined | null): string {
+  const u = (rawUrl ?? '').trim()
+  if (!u || u === '#') return '#'
+  try {
+    // Ensure absolute URL (most operator URLs are absolute already)
+    const url = new URL(u, Astro.site)
+    url.searchParams.set('ref', 'echtraechtra')
+    url.searchParams.set('source', sourcePath)
+    return url.toString()
+  } catch {
+    return u
+  }
+}
+
+const showBookingCalendar = d.isBookable && d.bookingCalendarEnabled
+const bookingCalendarTarget = withReferral(
+  d.bookingCheckoutUrl?.trim() ||
+    d.externalBookingUrl ||
+    d.operatorWebsite ||
+    '#'
+)
+
+/** Direct booking page when bookable but calendar widget is off — same precedence as calendar “Book now” target. */
+const bookableDirectUrl = withReferral(
+  d.operatorTourBookingUrl?.trim() ||
+    d.bookingCheckoutUrl?.trim() ||
+    d.externalBookingUrl ||
+    d.operatorWebsite ||
+    ''
+)
+
+/** Live availability: Panoramic Astro API (preferred) or legacy Joomla check-availability.php. */
+const panoramicBookingApiBase =
+  import.meta.env.PUBLIC_PANORAMIC_BOOKING_API?.trim() ||
+  'https://api.panoramicireland.com'
+const panoramicBooking =
+  d.bookingTourId?.trim()
+    ? {
+        apiBase: d.bookingApiBase?.trim() || panoramicBookingApiBase,
+        tourId: d.bookingTourId.trim(),
+        dateParam: 'day' as const,
+      }
+    : undefined
+const panoramicAvailabilityApi =
+  import.meta.env.PUBLIC_PANORAMIC_AVAILABILITY_API?.trim() ||
+  'https://panoramicireland.com/api/booking/check-availability.php'
+const joomlaAvailability =
+  !panoramicBooking &&
+  d.bookingServiceId != null &&
+  d.bookingServiceId > 0
+    ? {
+        apiUrl: d.bookingAvailabilityApiUrl?.trim() || panoramicAvailabilityApi,
+        serviceId: d.bookingServiceId,
+        ...(d.bookingEmployeeId != null && d.bookingEmployeeId > 0
+          ? { employeeId: d.bookingEmployeeId }
+          : {}),
+        participants: 1 as const,
+      }
+    : undefined
+
+const symbols: Record<string, string> = { EUR: '€', GBP: '£', USD: '$', NOK: 'kr' }
+const symbol = symbols[d.priceCurrency ?? 'EUR'] ?? '€'
+
+const locationSlug = d.locations[0] ?? ''
+const locationEntry = locationSlug
+  ? await getEntry('locations', locationSlug).catch(() => null)
+  : null
+const locationName = locationEntry?.data.name ?? locationSlug
+
+const allExp = await getCollection('experiences', e =>
+  e.id !== exp.id &&
+  e.data.locations.some(l => d.locations.includes(l)) &&
+  e.data.operatorStatus === 'active' &&
+  (e.data.listingVisibility ?? 'public') === 'public'
+)
+const related = allExp.slice(0, 3)
+
+const operatorUrlDisplay = d.operatorWebsite
+  ? d.operatorWebsite.replace(/https?:\/\/(www\.)?/, '').replace(/\/$/, '')
+  : ''
+
+/** Short line under the title — pull quote, first sentence of editorial note, or season/duration. */
+function heroDeck(): string | null {
+  if (d.pullQuote?.trim()) return d.pullQuote.trim()
+  if (d.editorialNote?.trim()) {
+    const t = d.editorialNote.replace(/\s+/g, ' ').trim()
+    for (let i = 24; i < Math.min(t.length - 1, 280); i++) {
+      const ch = t[i]
+      if (
+        (ch === '.' || ch === '!' || ch === '?') &&
+        (i + 1 >= t.length || /\s/.test(t[i + 1]))
+      )
+        return t.slice(0, i + 1)
+    }
+    return t.length > 220 ? `${t.slice(0, 217)}…` : t
+  }
+  const bits = [d.season, d.duration].filter(Boolean)
+  return bits.length ? bits.join(' · ') : null
+}
+
+const deck = heroDeck()
+const metaDescription = (
+  d.editorialNote?.replace(/\s+/g, ' ').trim() || d.title
+).slice(0, 155)
+---
+
+<BaseLayout
+  title={d.title}
+  description={metaDescription}
+  darkNav={true}
+>
+{isPreviewListing && (
+  <Fragment slot="head">
+    <meta name="robots" content="noindex,nofollow" />
+  </Fragment>
+)}
+<div data-pagefind-ignore={isPreviewListing ? 'true' : undefined}>
+
+<!-- ══════════════════════════════════════════════════
+     HERO — split: copy + contained image (Variant B)
+══════════════════════════════════════════════════ -->
+<section class="exp-hero exp-hero--split">
+  <div class="exp-hero__copy">
+    <nav class="exp-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Echtra Echtra</a>
+      <span class="exp-breadcrumb__sep">·</span>
+      <a href="/experiences">Experiences</a>
+      {locationName && (
+        <>
+          <span class="exp-breadcrumb__sep">·</span>
+          <a href={locationSlug ? `/experiences/location/${locationSlug}` : '/experiences'}>
+            {locationName}
+          </a>
+        </>
+      )}
+    </nav>
+
+    <div class="exp-hero__badges">
+      {isPreviewListing && (
+        <span class="exp-badge exp-badge--subtle">Preview</span>
+      )}
+      {d.echtraPick && (
+        <span class="exp-badge exp-badge--gold">Echtra Pick</span>
+      )}
+      {!d.echtraPick && d.verified && (
+        <span class="exp-badge exp-badge--subtle">Verified</span>
+      )}
+    </div>
+
+    <p class="exp-hero__operator">{d.operatorName}</p>
+    <h1 class="exp-hero__title">{d.title}</h1>
+    {deck && <p class="exp-hero__deck">{deck}</p>}
+    {d.heroChips && d.heroChips.length > 0 && (
+      <p class="exp-hero__chips">{d.heroChips.join(' · ')}</p>
+    )}
+
+    <div class="exp-hero__cta">
+      {d.isBookable ? (
+        <a href="#booking" class="exp-btn exp-btn--hero exp-btn--primary">
+          Check availability &amp; book
+        </a>
+      ) : d.externalBookingUrl ? (
+        <a
+          href={withReferral(d.externalBookingUrl)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="exp-btn exp-btn--hero exp-btn--primary"
+        >
+          Book via {d.operatorName} ↗
+        </a>
+      ) : (
+        <a
+          href={withReferral(d.operatorWebsite)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="exp-btn exp-btn--hero exp-btn--primary"
+        >
+          Contact {d.operatorName} →
+        </a>
+      )}
+    </div>
+  </div>
+
+  <div class="exp-hero__media">
+    {d.heroImage ? (
+      <img
+        class="exp-hero__img"
+        src={d.heroImage}
+        alt={d.title}
+        loading="eager"
+        decoding="async"
+      />
+    ) : (
+      <div class="exp-hero__media-fallback" aria-hidden="true">
+        <span>{d.operatorName}</span>
+      </div>
+    )}
+    <div class="exp-hero__media-frame" aria-hidden="true"></div>
+    {d.imageSource && (
+      <p class="exp-hero__photo-credit">{d.imageSource}</p>
+    )}
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     TWO-COLUMN BODY — main content + sticky sidebar
+══════════════════════════════════════════════════ -->
+<div class="exp-body">
+  <div class="exp-body__inner">
+
+    <!-- ── LEFT: editorial content ── -->
+    <main class="exp-main">
+
+      <!-- Quick meta strip -->
+      <div class="exp-meta-strip">
+        {d.duration && (
+          <div class="exp-meta-item">
+            <span class="exp-meta-label">Duration</span>
+            <span class="exp-meta-val">{d.duration}</span>
+          </div>
+        )}
+        {d.groupSize && (
+          <div class="exp-meta-item">
+            <span class="exp-meta-label">Group size</span>
+            <span class="exp-meta-val">{d.groupSize}</span>
+          </div>
+        )}
+        {d.meetingPoint && (
+          <div class="exp-meta-item">
+            <span class="exp-meta-label">Meeting point</span>
+            <span class="exp-meta-val">{d.meetingPoint}</span>
+          </div>
+        )}
+        {d.season && (
+          <div class="exp-meta-item">
+            <span class="exp-meta-label">Availability</span>
+            <span class="exp-meta-val">{d.season}</span>
+          </div>
+        )}
+      </div>
+
+      <!-- Editorial note -->
+      {d.editorialNote && (
+        <div class="exp-editorial-note">
+          <span class="exp-editorial-note__label">Why Echtra Echtra features this</span>
+          <p class="exp-editorial-note__body">{d.editorialNote}</p>
+        </div>
+      )}
+
+      <!-- Pull quote (hero already shows pullQuote as deck — skip duplicate here) -->
+      {d.pullQuote && !deck?.includes(d.pullQuote.trim()) && (
+        <blockquote class="exp-pull-quote">
+          <p>{d.pullQuote}</p>
+        </blockquote>
+      )}
+
+      <!-- Markdown body -->
+      <div class="exp-prose">
+        <Content />
+      </div>
+
+      <!-- Highlights -->
+      {d.highlights && d.highlights.length > 0 && (
+        <div class="exp-highlights">
+          <p class="exp-section-label">Highlights</p>
+          <div class="exp-highlights__grid">
+            {d.highlights.map(h => (
+              <div class="exp-highlight">
+                <div class="exp-highlight__rule"></div>
+                <h4 class="exp-highlight__title">{h.title}</h4>
+                <p class="exp-highlight__desc">{h.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <!-- What's included / not included -->
+      {(d.whatsIncluded || d.notIncluded) && (
+        <div class="exp-includes">
+          {d.whatsIncluded && (
+            <div class="exp-includes__col">
+              <p class="exp-section-label">What's included</p>
+              <ul class="exp-includes__list exp-includes__list--yes">
+                {d.whatsIncluded.map(item => (
+                  <li>
+                    <span class="exp-includes__mark exp-includes__mark--yes" aria-hidden="true">&#x2713;</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {d.notIncluded && (
+            <div class="exp-includes__col">
+              <p class="exp-section-label">Not included</p>
+              <ul class="exp-includes__list exp-includes__list--no">
+                {d.notIncluded.map(item => (
+                  <li>
+                    <span class="exp-includes__mark exp-includes__mark--no" aria-hidden="true">&#x2013;</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
+
+    </main>
+
+    <!-- ── RIGHT: sticky sidebar ── -->
+    <aside class="exp-sidebar">
+
+      <!-- Price -->
+      {d.priceFrom && (
+        <div class="exp-sidebar__price-box">
+          <div class="exp-price-from">From</div>
+          <div class="exp-price-main">
+            <sup>{symbol}</sup>{d.priceFrom.toLocaleString()}
+          </div>
+          {d.priceDisplay && <p class="exp-price-note">{d.priceDisplay}</p>}
+          {d.priceExtra  && <p class="exp-price-extra">{d.priceExtra}</p>}
+        </div>
+      )}
+
+      <!-- CTA buttons -->
+      <div class="exp-sidebar__cta">
+        {d.isBookable ? (
+          <>
+            <a href="#booking" class="exp-btn exp-btn--primary">
+              Check Availability &amp; Book
+            </a>
+            <button class="exp-btn exp-btn--ghost">Send an Enquiry</button>
+            <p class="exp-sidebar__guarantee">
+              <strong>Free cancellation</strong> {d.cancellationPolicy} ·
+              <strong>Instant confirmation</strong> · Secure payment via Stripe
+            </p>
+          </>
+        ) : d.externalBookingUrl ? (
+          <>
+            <a
+              href={withReferral(d.externalBookingUrl)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="exp-btn exp-btn--primary"
+            >
+              Book via {d.operatorName} ↗
+            </a>
+            <p class="exp-sidebar__external-note">
+              Booking is made directly with {d.operatorName}. Echtra Echtra
+              earns no commission from this transaction.
+            </p>
+          </>
+        ) : (
+          <a
+            href={withReferral(d.operatorWebsite)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="exp-btn exp-btn--primary"
+          >
+            Contact {d.operatorName} →
+          </a>
+        )}
+      </div>
+
+      <!-- Practical details -->
+      <div class="exp-sidebar__widget">
+        <p class="exp-sidebar__widget-label">Practical Details</p>
+        <div class="exp-practical">
+          {d.meetingPoint && (
+            <div class="exp-practical__row">
+              <span class="exp-practical__key">Meeting point</span>
+              <span class="exp-practical__val">{d.meetingPoint}</span>
+            </div>
+          )}
+          {d.duration && (
+            <div class="exp-practical__row">
+              <span class="exp-practical__key">Duration</span>
+              <span class="exp-practical__val">{d.duration}</span>
+            </div>
+          )}
+          {d.season && (
+            <div class="exp-practical__row">
+              <span class="exp-practical__key">Availability</span>
+              <span class="exp-practical__val">{d.season}</span>
+            </div>
+          )}
+          {d.groupSize && (
+            <div class="exp-practical__row">
+              <span class="exp-practical__key">Group size</span>
+              <span class="exp-practical__val">{d.groupSize}</span>
+            </div>
+          )}
+          {d.languages && (
+            <div class="exp-practical__row">
+              <span class="exp-practical__key">Languages</span>
+              <span class="exp-practical__val">{d.languages}</span>
+            </div>
+          )}
+          {d.cancellationPolicy && (
+            <div class="exp-practical__row">
+              <span class="exp-practical__key">Cancellation</span>
+              <span class="exp-practical__val">{d.cancellationPolicy}</span>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <!-- Operator -->
+      {operatorUrlDisplay && (
+        <div class="exp-sidebar__operator">
+          <p class="exp-sidebar__operator-name">{d.operatorName}</p>
+          <a
+            href={withReferral(d.operatorWebsite)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="exp-sidebar__operator-url"
+          >
+            {operatorUrlDisplay} ↗
+          </a>
+        </div>
+      )}
+
+    </aside>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     BOOKING BAND
+══════════════════════════════════════════════════ -->
+{d.isBookable && (
+  <section class="exp-booking" id="booking">
+    <div class="exp-booking__inner">
+      <div class="exp-booking__text">
+        <p class="exp-booking__eyebrow">Reserve Your Place</p>
+        <h2 class="exp-booking__title">Book the {d.title}</h2>
+        <p class="exp-booking__desc">
+          Choose your date and confirm your group. {d.cancellationPolicy}.
+        </p>
+      </div>
+      <div class="exp-booking__widget">
+        <p class="exp-booking__widget-title">{d.title}</p>
+        <p class="exp-booking__widget-sub">
+          {d.operatorName} · {symbol}{d.priceFrom?.toLocaleString()} per group
+        </p>
+        {showBookingCalendar ? (
+          <>
+            <div class="exp-booking__calendar-wrap">
+              <BookingCalendar
+                client:load
+                experienceSlug={exp.id}
+                experienceName={d.title}
+                bookingUrl={bookingCalendarTarget}
+                apiBase="/api"
+                panoramicBooking={panoramicBooking}
+                joomlaAvailability={joomlaAvailability}
+              />
+            </div>
+            <p class="exp-booking__calendar-alt">
+              <a
+                href={withReferral(d.operatorTourBookingUrl ?? d.operatorWebsite ?? bookingCalendarTarget)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Or book directly on {d.operatorName} (any date) ↗
+              </a>
+            </p>
+          </>
+        ) : (
+          <>
+            <p class="exp-booking__direct-copy">
+              Dates and payment are completed on {d.operatorName}&rsquo;s site — Echtra Echtra sends you there;
+              your booking contract is with the operator.
+            </p>
+            <a
+              href={bookableDirectUrl || '#'}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="exp-btn exp-btn--gold"
+              style="display:block;text-align:center"
+            >
+              Book with {d.operatorName}
+              {d.priceFrom != null && (
+                <> — from {symbol}{d.priceFrom.toLocaleString()}</>
+              )}
+              &nbsp;↗
+            </a>
+            {bookableDirectUrl === '' && (
+              <p class="exp-booking__calendar-alt">Booking URL not set for this listing — use the operator link in the sidebar.</p>
+            )}
+          </>
+        )}
+        <p class="exp-booking__note">
+          By booking you agree to {d.operatorName}'s cancellation policy
+          and Echtra Echtra's terms of service.
+        </p>
+      </div>
+    </div>
+  </section>
+)}
+
+<!-- ══════════════════════════════════════════════════
+     REFERRAL BAND (external booking only)
+══════════════════════════════════════════════════ -->
+{!d.isBookable && d.externalBookingUrl && (
+  <section class="exp-referral">
+    <div class="exp-referral__inner">
+      <div>
+        <p class="exp-referral__eyebrow">Book This Experience</p>
+        <h2 class="exp-referral__title">Ready to book?</h2>
+        <p class="exp-referral__desc">
+          Booking is made directly with {d.operatorName} on their own website.
+          Echtra Echtra sends you there — we earn nothing from the transaction.
+        </p>
+        <p class="exp-referral__disclaimer">
+          This is an editorial listing. Your contract is with {d.operatorName} directly.
+        </p>
+      </div>
+      <div class="exp-referral__cta">
+        {d.priceFrom && (
+          <>
+            <p class="exp-referral__price-label">From</p>
+            <div class="exp-referral__price">
+              <sup>{symbol}</sup>{d.priceFrom.toLocaleString()}
+            </div>
+            <p class="exp-referral__price-note">
+              {d.priceDisplay ?? 'Direct with operator'}
+            </p>
+          </>
+        )}
+        <a
+          href={withReferral(d.externalBookingUrl)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="exp-btn exp-btn--gold"
+        >
+          Book via {d.operatorName} ↗
+        </a>
+        {operatorUrlDisplay && (
+          <p class="exp-referral__operator-url">{operatorUrlDisplay}</p>
+        )}
+      </div>
+    </div>
+  </section>
+)}
+
+<!-- ══════════════════════════════════════════════════
+     RELATED EXPERIENCES
+══════════════════════════════════════════════════ -->
+{related.length > 0 && (
+  <div class="exp-related">
+    <div class="exp-related__inner">
+      <p class="exp-related__eyebrow">More Experiences</p>
+      <h2 class="exp-related__title">More in {locationName}</h2>
+      <div class="exp-related__grid">
+        {related.map(rel => (
+          <ExperienceCard
+            slug={rel.id}
+            title={rel.data.title}
+            operatorName={rel.data.operatorName}
+            priceFrom={rel.data.priceFrom}
+            priceCurrency={rel.data.priceCurrency}
+            priceDisplay={rel.data.priceDisplay}
+            duration={rel.data.duration}
+            season={rel.data.season}
+            heroImage={rel.data.heroImage}
+            echtraPick={rel.data.echtraPick}
+            verified={rel.data.verified}
+            isPreview={rel.data.listingVisibility === 'preview'}
+            isBookable={rel.data.isBookable}
+            externalBookingUrl={rel.data.externalBookingUrl}
+            categories={rel.data.categories}
+          />
+        ))}
+      </div>
+    </div>
+  </div>
+)}
+
+</div>
+</BaseLayout>
+
+<style>
+:root {
+  --gold:#B8922A; --teal:#1A7A6E; --ink:#1A1916; --ink-mid:#4A4844; --ink-lt:#8A8580;
+  --cream:#FAF8F3; --rule:#E4E0D9; --dark:#1A1412; --nav-h:64px;
+  --ff-disp:'Cinzel',serif; --ff-body:'Cormorant Garamond',serif; --ff-ui:'DM Sans',sans-serif;
+}
+
+/* ── HERO (split) ──────────────────────────────────────── */
+.exp-hero--split {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.12fr);
+  min-height: min(88vh, 820px);
+  background: var(--dark);
+}
+.exp-hero__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(var(--nav-h) + 36px) clamp(24px, 4vw, 48px) 48px;
+  max-width: 560px;
+}
+.exp-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.exp-breadcrumb a {
+  font-family: var(--ff-ui);
+  font-size: .58rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.38);
+  transition: color .2s;
+}
+.exp-breadcrumb a:hover { color: rgba(255,255,255,.75); }
+.exp-breadcrumb__sep {
+  color: rgba(255,255,255,.2);
+  font-size: .55rem;
+}
+.exp-hero__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.exp-badge {
+  display: inline-block;
+  font-family: var(--ff-ui);
+  font-size: .52rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+}
+.exp-badge--gold {
+  background: var(--gold);
+  color: #fff;
+}
+.exp-badge--subtle {
+  background: rgba(255,255,255,.12);
+  color: rgba(255,255,255,.7);
+  border: 1px solid rgba(255,255,255,.2);
+}
+.exp-hero__operator {
+  font-family: var(--ff-ui);
+  font-size: .65rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 12px;
+}
+.exp-hero__title {
+  font-family: var(--ff-disp);
+  font-size: clamp(1.75rem, 3.2vw, 2.65rem);
+  font-weight: 400;
+  font-style: normal;
+  color: #fff;
+  letter-spacing: .04em;
+  line-height: 1.12;
+  margin: 0 0 16px;
+}
+.exp-hero__deck {
+  font-family: var(--ff-body);
+  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(255,255,255,.52);
+  line-height: 1.5;
+  margin: 0 0 16px;
+  max-width: 42ch;
+}
+.exp-hero__deck:last-of-type {
+  margin-bottom: 28px;
+}
+.exp-hero__chips {
+  font-family: var(--ff-ui);
+  font-size: clamp(0.5rem, 1.1vw, 0.55rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+  line-height: 1.65;
+  margin: 0 0 0;
+  max-width: 46ch;
+}
+.exp-hero__cta {
+  /* Avoid margin-top: auto here — it stretched a void between copy and CTA to fill 88vh. */
+  margin-top: clamp(28px, 4.5vh, 48px);
+  padding-top: 0;
+}
+.exp-btn--hero {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+  padding: 14px 26px;
+  font-size: .62rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-family: var(--ff-ui);
+  border: none;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.exp-hero__cta .exp-btn--primary {
+  background: var(--teal);
+  color: #fff;
+}
+.exp-hero__cta .exp-btn--primary:hover {
+  background: #156860;
+  color: #fff;
+}
+.exp-hero__media {
+  position: relative;
+  min-height: 280px;
+  background: #12100e;
+}
+.exp-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  min-height: min(88vh, 820px);
+}
+.exp-hero__media-fallback {
+  width: 100%;
+  min-height: min(88vh, 820px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #2a241f 0%, #12100e 100%);
+  color: rgba(255,255,255,.22);
+  font-family: var(--ff-disp);
+  font-size: clamp(0.75rem, 2vw, 0.95rem);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 24px;
+}
+.exp-hero__media-frame {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(255,255,255,.28);
+  pointer-events: none;
+}
+.exp-hero__photo-credit {
+  position: absolute;
+  bottom: 28px;
+  left: 28px;
+  right: 28px;
+  margin: 0;
+  font-family: var(--ff-ui);
+  font-size: .5rem;
+  letter-spacing: .06em;
+  color: rgba(255,255,255,.45);
+  text-shadow: 0 1px 8px rgba(0,0,0,.6);
+}
+
+/* ── TWO-COLUMN BODY ───────────────────────────────────── */
+.exp-body {
+  background: #fff;
+  border-bottom: 1px solid var(--rule);
+}
+.exp-body__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 64px 5vw 80px;
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 64px;
+  align-items: start;
+}
+
+/* ── MAIN LEFT COLUMN ──────────────────────────────────── */
+.exp-main { min-width: 0; }
+
+/* Meta strip */
+.exp-meta-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0;
+  border: 1px solid var(--rule);
+  background: var(--cream);
+  margin-bottom: 48px;
+  box-shadow: 0 1px 0 rgba(26, 25, 22, 0.04);
+}
+.exp-meta-item {
+  padding: 22px 24px;
+  min-height: 5.5rem;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+.exp-meta-item:last-child { border-right: none; }
+.exp-meta-label {
+  font-family: var(--ff-ui);
+  font-size: .58rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+}
+.exp-meta-val {
+  font-family: var(--ff-body);
+  font-size: clamp(1.02rem, 1.25vw, 1.12rem);
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--ink);
+  max-width: 28ch;
+}
+
+/* Editorial note */
+.exp-editorial-note {
+  border-left: 3px solid var(--teal);
+  padding: 20px 24px;
+  background: rgba(26,122,110,.05);
+  margin-bottom: 40px;
+}
+.exp-editorial-note__label {
+  display: block;
+  font-family: var(--ff-ui);
+  font-size: .55rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 10px;
+}
+.exp-editorial-note__body {
+  font-family: var(--ff-body);
+  font-size: 1.1rem;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--ink-mid);
+}
+
+/* Pull quote */
+.exp-pull-quote {
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 28px 0;
+  margin: 0 0 40px;
+}
+.exp-pull-quote p {
+  font-family: var(--ff-body);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+/* Prose from <Content /> — :global() required to reach Astro's rendered HTML */
+.exp-prose {
+  margin-bottom: 48px;
+}
+.exp-prose :global(p) {
+  font-family: var(--ff-body);
+  font-size: 1.15rem;
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--ink-mid);
+  margin-bottom: 22px;
+}
+.exp-prose :global(p:last-child) { margin-bottom: 0; }
+.exp-prose :global(h2) {
+  font-family: var(--ff-disp);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: .04em;
+  margin: 48px 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.exp-prose :global(h3) {
+  font-family: var(--ff-ui);
+  font-size: .65rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  margin: 32px 0 10px;
+}
+.exp-prose :global(em)     { font-style: italic; }
+.exp-prose :global(strong) { font-weight: 600; color: var(--ink); }
+
+/* Section label */
+.exp-section-label {
+  font-family: var(--ff-ui);
+  font-size: .6rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--ink-lt);
+  margin-bottom: 20px;
+}
+
+/* Highlights */
+.exp-highlights { margin-bottom: 48px; }
+.exp-highlights__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 24px 32px;
+}
+.exp-highlight__rule {
+  width: 20px; height: 2px;
+  background: var(--gold);
+  margin-bottom: 12px;
+}
+.exp-highlight__title {
+  font-family: var(--ff-ui);
+  font-size: .62rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.exp-highlight__desc {
+  font-family: var(--ff-body);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--ink-mid);
+}
+
+/* Includes / excludes */
+.exp-includes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
+}
+.exp-includes__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.exp-includes__list li {
+  font-family: var(--ff-body);
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--ink-mid);
+  padding-left: 22px;
+  position: relative;
+}
+/* Markers in HTML (&#x2713; / &#x2013;) so minified CSS doesn’t re-embed UTF-8 in content: */
+.exp-includes__mark {
+  position: absolute;
+  left: 0;
+  font-family: var(--ff-ui);
+}
+.exp-includes__mark--yes {
+  color: var(--teal);
+  font-size: .8rem;
+}
+.exp-includes__mark--no {
+  color: var(--ink-lt);
+}
+
+/* ── SIDEBAR ───────────────────────────────────────────── */
+.exp-sidebar {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--rule);
+  background: #fff;
+}
+
+.exp-sidebar__price-box {
+  padding: 28px 28px 24px;
+  border-bottom: 1px solid var(--rule);
+}
+.exp-price-from {
+  font-family: var(--ff-ui);
+  font-size: .55rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-lt);
+  margin-bottom: 4px;
+}
+.exp-price-main {
+  font-family: var(--ff-disp);
+  font-size: 2.8rem;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.exp-price-main sup {
+  font-size: 1.2rem;
+  vertical-align: super;
+}
+.exp-price-note {
+  font-family: var(--ff-ui);
+  font-size: .62rem;
+  color: var(--ink-mid);
+  margin-bottom: 4px;
+}
+.exp-price-extra {
+  font-family: var(--ff-ui);
+  font-size: .58rem;
+  color: var(--ink-lt);
+}
+
+.exp-sidebar__cta {
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.exp-btn {
+  display: block;
+  font-family: var(--ff-ui);
+  font-size: .6rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 16px 24px;
+  cursor: pointer;
+  border: none;
+  transition: background .2s, color .2s;
+}
+.exp-btn--primary {
+  background: var(--dark);
+  color: #fff;
+}
+.exp-btn--primary:hover { background: #2e2724; }
+.exp-btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+}
+.exp-btn--ghost:hover { border-color: var(--ink-mid); }
+.exp-btn--gold {
+  background: var(--gold);
+  color: #fff;
+}
+.exp-btn--gold:hover { background: #a07c24; }
+.exp-sidebar__guarantee {
+  font-family: var(--ff-ui);
+  font-size: .54rem;
+  line-height: 1.6;
+  color: var(--ink-lt);
+}
+.exp-sidebar__guarantee strong { color: var(--ink-mid); }
+.exp-sidebar__external-note {
+  font-family: var(--ff-ui);
+  font-size: .54rem;
+  line-height: 1.6;
+  color: var(--ink-lt);
+}
+
+.exp-sidebar__widget { border-bottom: 1px solid var(--rule); }
+.exp-sidebar__widget-label {
+  font-family: var(--ff-ui);
+  font-size: .55rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ink-lt);
+  padding: 20px 28px 12px;
+}
+.exp-practical { padding: 0 0 4px; }
+.exp-practical__row {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 8px;
+  padding: 10px 28px;
+  border-top: 1px solid var(--rule);
+}
+.exp-practical__key {
+  font-family: var(--ff-ui);
+  font-size: .55rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-lt);
+  padding-top: 2px;
+}
+.exp-practical__val {
+  font-family: var(--ff-body);
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--ink-mid);
+  line-height: 1.4;
+}
+
+.exp-sidebar__operator {
+  padding: 20px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.exp-sidebar__operator-name {
+  font-family: var(--ff-ui);
+  font-size: .6rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-weight: 600;
+}
+.exp-sidebar__operator-url {
+  font-family: var(--ff-ui);
+  font-size: .58rem;
+  color: var(--teal);
+}
+.exp-sidebar__operator-url:hover { text-decoration: underline; }
+
+/* ── BOOKING BAND ──────────────────────────────────────── */
+.exp-booking {
+  background: var(--dark);
+  padding: 80px 5vw;
+}
+.exp-booking__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 64px;
+  align-items: center;
+}
+.exp-booking__eyebrow {
+  font-family: var(--ff-ui);
+  font-size: .58rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+.exp-booking__title {
+  font-family: var(--ff-disp);
+  font-size: clamp(1.6rem, 2.5vw, 2.4rem);
+  font-weight: 400;
+  color: #fff;
+  letter-spacing: .03em;
+  line-height: 1.1;
+  margin-bottom: 18px;
+}
+.exp-booking__desc {
+  font-family: var(--ff-body);
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.85;
+  color: rgba(255,255,255,.45);
+  max-width: 400px;
+}
+.exp-booking__widget {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  padding: 32px;
+}
+.exp-booking__widget-title {
+  font-family: var(--ff-disp);
+  font-size: .9rem;
+  font-weight: 400;
+  color: #fff;
+  letter-spacing: .05em;
+  margin-bottom: 4px;
+}
+.exp-booking__widget-sub {
+  font-family: var(--ff-ui);
+  font-size: .58rem;
+  color: rgba(255,255,255,.35);
+  letter-spacing: .06em;
+  margin-bottom: 24px;
+}
+.exp-booking__direct-copy {
+  font-family: var(--ff-body);
+  font-size: .92rem;
+  font-style: italic;
+  font-weight: 300;
+  color: rgba(255,255,255,.55);
+  line-height: 1.55;
+  margin: 0 0 20px;
+  text-align: center;
+}
+.exp-booking__calendar-wrap {
+  margin-bottom: 14px;
+}
+.exp-booking__calendar-wrap :global(.ee-cal-wrap) {
+  max-width: 100%;
+}
+.exp-booking__calendar-alt {
+  font-family: var(--ff-ui);
+  font-size: .58rem;
+  text-align: center;
+  margin: 0 0 18px;
+  line-height: 1.5;
+}
+.exp-booking__calendar-alt a {
+  color: rgba(255,255,255,.45);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.exp-booking__calendar-alt a:hover {
+  color: rgba(255,255,255,.75);
+}
+.exp-booking__note {
+  font-family: var(--ff-ui);
+  font-size: .52rem;
+  color: rgba(255,255,255,.2);
+  text-align: center;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+/* ── REFERRAL BAND ─────────────────────────────────────── */
+.exp-referral {
+  background: var(--cream);
+  border-top: 1px solid var(--rule);
+  padding: 80px 5vw;
+}
+.exp-referral__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 64px;
+  align-items: center;
+}
+.exp-referral__eyebrow {
+  font-family: var(--ff-ui);
+  font-size: .58rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 14px;
+}
+.exp-referral__title {
+  font-family: var(--ff-disp);
+  font-size: clamp(1.6rem, 2.5vw, 2.4rem);
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.exp-referral__desc {
+  font-family: var(--ff-body);
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--ink-mid);
+  margin-bottom: 12px;
+}
+.exp-referral__disclaimer {
+  font-family: var(--ff-ui);
+  font-size: .55rem;
+  color: var(--ink-lt);
+  letter-spacing: .04em;
+}
+.exp-referral__cta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+.exp-referral__price-label {
+  font-family: var(--ff-ui);
+  font-size: .55rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-lt);
+}
+.exp-referral__price {
+  font-family: var(--ff-disp);
+  font-size: 2.8rem;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1;
+}
+.exp-referral__price sup { font-size: 1.2rem; vertical-align: super; }
+.exp-referral__price-note {
+  font-family: var(--ff-ui);
+  font-size: .6rem;
+  color: var(--ink-mid);
+}
+.exp-referral__operator-url {
+  font-family: var(--ff-ui);
+  font-size: .58rem;
+  color: var(--ink-lt);
+}
+
+/* ── RELATED ───────────────────────────────────────────── */
+.exp-related {
+  background: var(--cream);
+  padding: 72px 5vw 80px;
+  border-top: 1px solid var(--rule);
+}
+.exp-related__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.exp-related__eyebrow {
+  font-family: var(--ff-ui);
+  font-size: .6rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 12px;
+}
+.exp-related__title {
+  font-family: var(--ff-disp);
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: .04em;
+  margin-bottom: 40px;
+}
+.exp-related__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 28px;
+}
+
+/* ── RESPONSIVE ────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .exp-body__inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .exp-sidebar {
+    position: static;
+  }
+  .exp-booking__inner,
+  .exp-referral__inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .exp-related__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .exp-hero--split {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .exp-hero__copy {
+    max-width: none;
+    padding-bottom: 40px;
+  }
+  .exp-hero__img,
+  .exp-hero__media-fallback {
+    min-height: 42vh;
+  }
+  .exp-hero__media {
+    min-height: 0;
+  }
+}
+@media (max-width: 640px) {
+  .exp-body__inner { padding: 40px 5vw 60px; }
+  .exp-meta-strip { grid-template-columns: 1fr 1fr; }
+  .exp-meta-item {
+    min-height: 0;
+    padding: 18px 16px;
+  }
+  .exp-meta-item:nth-child(even) { border-right: none; }
+  .exp-includes { grid-template-columns: 1fr; }
+  .exp-related__grid { grid-template-columns: 1fr; }
+  .exp-booking { padding: 56px 5vw; }
+  .exp-booking__widget { padding: 20px 14px; }
+}
+</style>

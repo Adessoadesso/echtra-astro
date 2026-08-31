@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<install version="1.0" type="osbplugin" group="payment">
+	<name>os_ipay88</name>
+	<title>Ipay88</title>	
+	<author>Tuan Pham Ngoc</author>
+	<creationDate>06-01-2013</creationDate>
+	<copyright>Copyright 2008-2013 Ossolution Team</copyright>
+	<license>http://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU/GPL version 2</license>
+	<authorEmail>contact@joomdonation.com</authorEmail>
+	<authorUrl>www.joomdonation.com</authorUrl>
+	<version>1.0</version>
+	<description>Ipay88 Payment Plugin For OS Services Booking Extension</description>	
+	<config>	
+		<fields name="params">
+			<fieldset name="basic" addfieldpath="/administrator/components/com_eventbooking/elements">				
+				<field name="merchant_key" type="text" size="40" label="Merchant Key" description="Enter Merchant Key" default=""></field>	
+				<field name="merchant_code" type="text" label="Merchant Code" description="Enter Merchant Code"></field>		
+                <field name="payment_fee_amount" type="text" label="Payment Processing Fee ($)" description=""></field>
+                <field name="payment_fee_percent" type="text" label="Payment Processing Fee (%)" description=""></field>
+                <field name="ipn_log" type="list" label="Log IPN messages"
+                       description="This is only used for debug purpose when requested. Please set it to No unless requested by our support team"
+                       default="0">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </field>
+			</fieldset>			
+		</fields>
+	</config>
+	<files>
+		<filename>os_ipay88.php</filename>				
+	</files>	
+	<installsql />
+	<installfile />	
+</install>

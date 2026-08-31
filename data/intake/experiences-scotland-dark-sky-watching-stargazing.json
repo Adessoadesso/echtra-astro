@@ -1,0 +1,235 @@
+[
+  {
+    "title": "Galloway Forest Dark Sky Tour",
+    "operatorName": "Dark Sky Ranger",
+    "slug": "galloway-forest-dark-sky-tour",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Scotland",
+      "Dumfries & Galloway",
+      "Galloway Forest Park"
+    ],
+    "categories": [
+      "Stargazing",
+      "Astronomy Tour",
+      "Night Walk"
+    ],
+    "priceFrom": 25,
+    "priceCurrency": "GBP",
+    "priceDisplay": "From £25 per person (varies by group size)",
+    "priceExtra": "Private tours and bespoke locations available on request.",
+    "duration": "2 to 2.5 hours",
+    "groupSize": "Small groups (Up to 15)",
+    "season": "Mid-August to early May",
+    "meetingPoint": "Various locations within Galloway Forest Park (confirmed on booking)",
+    "languages": "English",
+    "operatorWebsite": "https://darkskyranger.co.uk/",
+    "operatorContact": "contact@darkskyranger.co.uk",
+    "externalBookingUrl": "https://darkskyranger.co.uk/",
+    "operatorTourBookingUrl": "https://darkskyranger.co.uk/",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": true,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": [
+      "Gold Tier Dark Sky",
+      "Astro-Binoculars",
+      "Expert Astronomer"
+    ],
+    "whatsIncluded": [
+      "2+ hour guided stargazing experience",
+      "Use of high-powered tripod-mounted astro-binoculars",
+      "Practical experiments on space distance and scale"
+    ],
+    "notIncluded": [
+      "Transport to the forest park",
+      "Warm winter clothing (essential)"
+    ],
+    "highlights": [
+      {
+        "title": "Scotland's First Dark Sky Park",
+        "description": "Experience true darkness in Galloway Forest Park, where over 7,000 stars are visible to the naked eye without light pollution."
+      },
+      {
+        "title": "Deep Space Viewing",
+        "description": "Use specialist astro-binoculars to clearly view the moons of Jupiter, the Andromeda Galaxy, and the Orion Nebula."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJc7vVwzEziUgRi3fD32f-Y_s",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Galloway Forest Park"
+      }
+    ],
+    "dateContacted": "2026-04-08",
+    "contactResponse": "yes",
+    "internalNotes": "Run by Matthew McFadzean, a deeply knowledgeable and passionate local ranger. Highly dependent on cloud cover.",
+    "sortOrder": 1,
+    "cancellationPolicy": "Full refund or reschedule offered if the tour is cancelled due to heavy cloud cover or rain.",
+    "editorialNote": "Galloway is famous for being the UK's very first Dark Sky Park. Because there is virtually no artificial light, taking a tour with a local expert who knows exactly where to look is an absolute must.",
+    "pullQuote": "We travel through space and time and every night is different. The most common comment people make is 'Wow!'",
+    "body": "Galloway Forest Park in South West Scotland holds Gold Tier status as an International Dark Sky Park, meaning its night skies are among the darkest and most pristine in Europe. The 'Dark Sky Ranger' (Matthew McFadzean) runs immersive outdoor stargazing tours here from August through May. Beginning with practical experiments to help visitors grasp the sheer scale of the universe, the tour moves on to using high-powered astro-binoculars to search for shooting stars, the Milky Way, and distant galaxies, all accompanied by fascinating stories of ancient constellations.",
+    "isPublished": false
+  },
+  {
+    "title": "Cairngorms Night Sky Walk",
+    "operatorName": "Hillgoers",
+    "slug": "cairngorms-night-sky-walk",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Scotland",
+      "Highlands",
+      "Cairngorms National Park"
+    ],
+    "categories": [
+      "Stargazing",
+      "Night Walk",
+      "Nature & Wildlife"
+    ],
+    "priceFrom": 35,
+    "priceCurrency": "GBP",
+    "priceDisplay": "From £35 per adult",
+    "priceExtra": "Bespoke private tours can be arranged.",
+    "duration": "2.5 hours",
+    "groupSize": "Up to 12",
+    "season": "October to March",
+    "meetingPoint": "Varies (often Tomintoul or Glenlivet area)",
+    "languages": "English",
+    "operatorWebsite": "https://www.hillgoers.com/",
+    "operatorContact": "info@hillgoers.com",
+    "externalBookingUrl": "https://www.hillgoers.com/",
+    "operatorTourBookingUrl": "https://www.hillgoers.com/",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": true,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": [
+      "Cairngorms Dark Sky Park",
+      "Mountain Trails",
+      "Aurora Potential"
+    ],
+    "whatsIncluded": [
+      "Guided night walk in the Cairngorms",
+      "Expert astronomy and navigation instruction",
+      "Hot drinks"
+    ],
+    "notIncluded": [
+      "Head torches with red light (recommended to bring)",
+      "Transport"
+    ],
+    "highlights": [
+      {
+        "title": "Tomintoul & Glenlivet",
+        "description": "Walk within the internationally recognized Cairngorms Dark Sky Park, the most northerly dark sky park in the world."
+      },
+      {
+        "title": "Northern Lights",
+        "description": "Due to the high northern latitude, these walks offer a genuine chance of spotting the Aurora Borealis during high solar activity."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJc7vVwzEziUgRi3fD32f-Y_s",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Cairngorms National Park"
+      }
+    ],
+    "dateContacted": "2026-04-08",
+    "contactResponse": "yes",
+    "internalNotes": "Hillgoers are highly qualified mountain leaders, so this is as much a safe mountain night-walking experience as it is a stargazing one.",
+    "sortOrder": 2,
+    "cancellationPolicy": "Refundable or transferrable if weather conditions make the trails unsafe or visibility zero.",
+    "editorialNote": "A fantastic blend of Scottish mountain walking and astronomy. Because of its northerly position, this is one of the best tours for potentially spotting the Northern Lights.",
+    "pullQuote": "Discover the beauty of nature within the dark skies of the Cairngorms.",
+    "body": "Operating heavily in the Tomintoul and Glenlivet area—the dedicated Dark Sky Park region of the Cairngorms—Hillgoers provides a unique blend of mountain guiding and astronomy. Their Dark Sky events involve wrapping up warm and hiking out into the wilderness under the cover of darkness. Led by qualified mountain leaders, you will learn how to navigate by the stars just as ancient travelers did, while scanning the pristine northern skies for meteor showers, constellations, and potentially the elusive Northern Lights.",
+    "isPublished": false
+  },
+  {
+    "title": "Interactive Dark Space Experience",
+    "operatorName": "Dark Space Planetarium",
+    "slug": "interactive-dark-space-experience",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Scotland",
+      "Dumfries & Galloway",
+      "Kirkcudbright"
+    ],
+    "categories": [
+      "Stargazing",
+      "Planetarium",
+      "Family Friendly"
+    ],
+    "priceFrom": 7,
+    "priceCurrency": "GBP",
+    "priceDisplay": "From £7.00 per adult",
+    "priceExtra": "Child, concession, and family tickets available.",
+    "duration": "1.5 to 2 hours",
+    "groupSize": "Planetarium dome capacity",
+    "season": "Year-round",
+    "meetingPoint": "The Johnston, St Mary St, Kirkcudbright, DG6 4EG",
+    "languages": "English",
+    "operatorWebsite": "https://www.darkspaceplanetarium.org/",
+    "operatorContact": "info@darkspaceplanetarium.org",
+    "externalBookingUrl": "https://www.darkspaceplanetarium.org/book",
+    "operatorTourBookingUrl": "https://www.darkspaceplanetarium.org/book",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": false,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": [
+      "Weatherproof",
+      "Immersive Dome",
+      "Interactive Exhibits"
+    ],
+    "whatsIncluded": [
+      "Access to state-of-the-art interactive exhibits",
+      "Screening/show in the high-definition planetarium dome",
+      "Educational space exploration activities"
+    ],
+    "notIncluded": [
+      "Outdoor stargazing (this is an indoor facility)"
+    ],
+    "highlights": [
+      {
+        "title": "HD Planetarium Dome",
+        "description": "Sit back and travel through the cosmos in the immersive, high-definition dome theatre regardless of the weather outside."
+      },
+      {
+        "title": "Interactive Science",
+        "description": "Learn about space exploration, the solar system, and the nearby Galloway Dark Sky Park through hands-on technology."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJc7vVwzEziUgRi3fD32f-Y_s",
+        "relationType": "RELATION_TYPE_LOCATED_AT",
+        "placeName": "Kirkcudbright"
+      }
+    ],
+    "dateContacted": "2026-04-08",
+    "contactResponse": "yes",
+    "internalNotes": "Crucial inclusion for Scotland, as weather often ruins outdoor stargazing. Great daytime or bad-weather alternative.",
+    "sortOrder": 3,
+    "cancellationPolicy": "Standard ticketing policies apply; generally non-refundable unless facility closes.",
+    "editorialNote": "A brilliant, reliable option if you are visiting the Galloway Forest area but get hit by typical Scottish rain. It’s highly interactive and particularly great for kids.",
+    "pullQuote": "Have you always wondered what it's like to be in space? Now is your chance!",
+    "body": "Located in Kirkcudbright, just on the edge of the Galloway Forest Dark Sky Park, the Dark Space Planetarium is a state-of-the-art indoor facility. Because Scottish weather can frequently obscure the real night sky, this center ensures that visitors still get a spectacular astronomical experience. Featuring custom-made interactive exhibits and a breathtaking high-definition planetarium dome, visitors of all ages can learn about our solar system, space exploration technology, and the specific constellations visible in the dark skies right on their doorstep.",
+    "isPublished": false
+  }
+]

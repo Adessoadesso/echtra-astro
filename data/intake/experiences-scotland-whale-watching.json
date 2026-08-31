@@ -1,0 +1,310 @@
+[
+  {
+    "title": "Ultimate Orca & Wildlife Cruise",
+    "operatorName": "Hebridean Whale Cruises",
+    "slug": "ultimate-orca-wildlife-cruise-gairloch",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Scotland",
+      "Highlands",
+      "Gairloch"
+    ],
+    "categories": [
+      "Whale Watching",
+      "Eco Tour",
+      "Boat Tour"
+    ],
+    "priceFrom": 100,
+    "priceCurrency": "GBP",
+    "priceDisplay": "From £100 per adult",
+    "priceExtra": "Child rate (4-12 yrs) £80. Shorter 2.5 hour cruises available from £65.",
+    "duration": "4 hours",
+    "groupSize": "Up to 12",
+    "season": "Mid-May to Mid-September",
+    "meetingPoint": "Gairloch Pier, Gairloch, Scottish Highlands",
+    "languages": "English",
+    "operatorWebsite": "https://www.hebridean-whale-cruises.co.uk/",
+    "operatorContact": "info@hebridean-whale-cruises.co.uk",
+    "externalBookingUrl": "https://www.hebridean-whale-cruises.co.uk/prices-and-booking/",
+    "operatorTourBookingUrl": "https://www.hebridean-whale-cruises.co.uk/prices-and-booking/",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": true,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": [
+      "Orca Spotting",
+      "Remote Minch Waters",
+      "Longer Duration"
+    ],
+    "whatsIncluded": [
+      "4-hour extended boat cruise",
+      "Expert local skipper",
+      "Life jackets"
+    ],
+    "notIncluded": [
+      "Food and drink",
+      "Children under 4 years old"
+    ],
+    "highlights": [
+      {
+        "title": "The North Minch",
+        "description": "Travel up to 100 miles round-trip into the deep waters of the North Minch where few other boats go."
+      },
+      {
+        "title": "Resident Orcas",
+        "description": "This extended cruise specifically targets the areas where the elusive West Coast Community of Killer Whales are known to hunt."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJD78H2U9miEgRL-yv1x6_P1w",
+        "relationType": "RELATION_TYPE_LOCATED_AT",
+        "placeName": "Gairloch"
+      }
+    ],
+    "dateContacted": "2024-04-08",
+    "contactResponse": "yes",
+    "internalNotes": "Highly reputable operator. The 4-hour 'Orca 1' trip is their premium offering for serious wildlife watchers.",
+    "sortOrder": 1,
+    "cancellationPolicy": "Full refund if sailing cancelled by skipper due to sea conditions.",
+    "editorialNote": "If you want the best possible chance of seeing Orcas in Scotland, you need to go where the other boats don't. This 4-hour cruise covers a massive amount of open water.",
+    "pullQuote": "We can cover up to 100 miles out there and get to the areas where no-one else goes!",
+    "body": "Operating out of Gairloch on the stunning northwest coast of Scotland, Hebridean Whale Cruises focuses on the deep, nutrient-rich waters of the North Minch. While they offer standard 2.5-hour trips, their 4-hour 'Ultimate Orca 1' cruise is designed for dedicated wildlife enthusiasts. By traveling further offshore than standard tours, they maximize the chances of encountering Minke Whales, dolphins, and the legendary resident pod of Scottish Orcas."
+  },
+  {
+    "title": "Mull Whale & Dolphin Watch",
+    "operatorName": "Sea Life Surveys",
+    "slug": "mull-whale-dolphin-watch-tobermory",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Scotland",
+      "Inner Hebrides",
+      "Isle of Mull"
+    ],
+    "categories": [
+      "Whale Watching",
+      "Eco Tour",
+      "Marine Biology"
+    ],
+    "priceFrom": 75,
+    "priceCurrency": "GBP",
+    "priceDisplay": "From £75 per person",
+    "priceExtra": "Half-day trips available for £45.",
+    "duration": "All day (or half-day options)",
+    "groupSize": "Up to 12",
+    "season": "April to October",
+    "meetingPoint": "Tobermory Harbour, Isle of Mull",
+    "languages": "English",
+    "operatorWebsite": "https://www.sealifesurveys.com/",
+    "operatorContact": "info@sealifesurveys.com",
+    "externalBookingUrl": "https://www.sealifesurveys.com/",
+    "operatorTourBookingUrl": "https://www.sealifesurveys.com/",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": true,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": [
+      "Pioneering Operator",
+      "Minke Whale Focus",
+      "Tobermory Departure"
+    ],
+    "whatsIncluded": [
+      "Expert marine guide",
+      "Boat tour to feeding grounds",
+      "Scientific tracking participation"
+    ],
+    "notIncluded": [
+      "Under 15s generally not permitted on full-day surveys",
+      "Food and drink"
+    ],
+    "highlights": [
+      {
+        "title": "Minke Whales",
+        "description": "The waters northwest of Mull are one of the most reliable places in Europe to observe feeding Minke whales."
+      },
+      {
+        "title": "Citizen Science",
+        "description": "Travel with the longest-running whale watching operator on the island and help collect vital data on cetacean movements."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJc7vVwzEziUgRi3fD32f-Y_s",
+        "relationType": "RELATION_TYPE_LOCATED_AT",
+        "placeName": "Tobermory"
+      }
+    ],
+    "dateContacted": "2024-04-08",
+    "contactResponse": "yes",
+    "internalNotes": "Sea Life Surveys (now grouped with Sea Life Mull) is a pioneer in Scottish whale watching.",
+    "sortOrder": 2,
+    "cancellationPolicy": "Weather dependent refunds provided.",
+    "editorialNote": "A must-do for nature lovers on the Isle of Mull. Their approach is highly respectful, focusing on non-intrusive observation.",
+    "pullQuote": "Join the longest running whale watching tour operator on the island.",
+    "body": "Sailing from the picturesque, brightly colored harbour of Tobermory, Sea Life Surveys (also operating as Sea Life Mull) is the Isle of Mull's premier and longest-running cetacean watching outfit. Their deep knowledge of the ocean currents that deliver plankton to the northwestern coast allows them to reliably locate Minke Whales, Harbour Porpoises, and massive pods of dolphins."
+  },
+  {
+    "title": "Staffa & Treshnish Isles Wildlife Tour",
+    "operatorName": "Staffa Tours",
+    "slug": "staffa-treshnish-isles-wildlife-tour",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Scotland",
+      "Inner Hebrides",
+      "Isle of Mull"
+    ],
+    "categories": [
+      "Boat Tour",
+      "Whale Watching",
+      "Bird Watching"
+    ],
+    "priceFrom": 80,
+    "priceCurrency": "GBP",
+    "priceDisplay": "From £80 per adult (approx)",
+    "priceExtra": "",
+    "duration": "6 hours",
+    "groupSize": "Large vessel (up to 50+)",
+    "season": "April to early August (for puffins)",
+    "meetingPoint": "Tobermory Harbour (or Kilchoan)",
+    "languages": "English",
+    "operatorWebsite": "https://staffatours.com/",
+    "operatorContact": "info@staffatours.com",
+    "externalBookingUrl": "https://staffatours.com/tours/staffa-and-treshnish-isles-wildlife-tour/",
+    "operatorTourBookingUrl": "https://staffatours.com/tours/staffa-and-treshnish-isles-wildlife-tour/",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": false,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": [
+      "Puffins & Whales",
+      "Fingal's Cave",
+      "Island Landings"
+    ],
+    "whatsIncluded": [
+      "Boat cruise on the fast MV Angus",
+      "1 hour landing on Staffa (Fingal's Cave)",
+      "2+ hours landing on Lunga (Treshnish Isles)"
+    ],
+    "notIncluded": [
+      "Food and drink"
+    ],
+    "highlights": [
+      {
+        "title": "Pelagic Crossings",
+        "description": "Keep watch for Minke whales, dolphins, and basking sharks during the crossings between the islands."
+      },
+      {
+        "title": "Puffin Colonies",
+        "description": "Land on the Isle of Lunga to get within meters of thousands of nesting, inquisitive Atlantic Puffins."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJc7vVwzEziUgRi3fD32f-Y_s",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Isle of Mull"
+      }
+    ],
+    "dateContacted": "2024-04-08",
+    "contactResponse": "pending",
+    "internalNotes": "This is a combo tour. Not exclusively whale watching, but covers the same prime cetacean waters while adding island landings.",
+    "sortOrder": 3,
+    "cancellationPolicy": "Refundable if operator cancels due to weather conditions.",
+    "editorialNote": "This is the ultimate Hebridean day out if you want to see both whales in the water and puffins on land in a single trip.",
+    "pullQuote": "Spend time with Puffins, view Eagles, and watch for Sealife while exploring Staffa & the Treshnish Isles.",
+    "body": "Departing from Tobermory, Staffa Tours operates the MV Angus, a large, fast vessel that covers the rich waters of Mull's west coast. While the primary destinations are the basalt columns of Fingal's Cave on Staffa and the puffin colonies on Lunga, the route travels directly through prime sea life feeding grounds. The crew is always on the lookout for sightings of Whales, Dolphins, Basking Sharks, and Sea Eagles along the way."
+  },
+  {
+    "title": "Outer Hebrides Wildlife Cruise",
+    "operatorName": "Hebridean Adventures",
+    "slug": "outer-hebrides-wildlife-cruise-stornoway",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Scotland",
+      "Outer Hebrides",
+      "Isle of Lewis"
+    ],
+    "categories": [
+      "Whale Watching",
+      "Multi-Day Cruise",
+      "Nature & Wildlife",
+      "Multi-Day"
+    ],
+    "priceFrom": 400,
+    "priceCurrency": "GBP",
+    "priceDisplay": "Prices vary by cruise length",
+    "priceExtra": "Offers 2 to 6 night live-aboard cruises.",
+    "duration": "Multi-Day (2 to 6 nights)",
+    "groupSize": "Up to 8",
+    "season": "Spring to Autumn",
+    "meetingPoint": "Stornoway (or Ullapool/Mallaig depending on itinerary)",
+    "languages": "English",
+    "operatorWebsite": "https://www.hebrideanadventures.co.uk/",
+    "operatorContact": "info@hebrideanadventures.co.uk",
+    "externalBookingUrl": "https://www.hebrideanadventures.co.uk/",
+    "operatorTourBookingUrl": "https://www.hebrideanadventures.co.uk/",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": true,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": [
+      "Live-Aboard",
+      "The Minch",
+      "Outer Hebrides"
+    ],
+    "whatsIncluded": [
+      "Accommodation in cozy cabins",
+      "All meals prepared by onboard cook",
+      "Expert wildlife guide"
+    ],
+    "notIncluded": [
+      "Travel to departure port",
+      "Personal travel insurance"
+    ],
+    "highlights": [
+      {
+        "title": "The Minch",
+        "description": "Spend multiple days navigating the Minch, one of Europe's richest habitats for whales, dolphins, and basking sharks."
+      },
+      {
+        "title": "Remote Anchorages",
+        "description": "Drop anchor in remote sea lochs for the night, listening to seals and eagles from the deck."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJc1uY1b30iEgRK0I0LofnE1E",
+        "relationType": "RELATION_TYPE_LOCATED_AT",
+        "placeName": "Stornoway"
+      }
+    ],
+    "dateContacted": "2024-04-08",
+    "contactResponse": "yes",
+    "internalNotes": "Live-aboard converted fishing boat. High percentage of returning guests.",
+    "sortOrder": 4,
+    "cancellationPolicy": "Standard multi-day live-aboard cancellation terms apply.",
+    "editorialNote": "For total immersion, living aboard a boat for several days allows you to reach remote areas of the Outer Hebrides that day-trippers simply cannot access.",
+    "pullQuote": "The local seas and coastlines are some of the very best in Europe for the wealth and variety of whales, dolphins and seabirds.",
+    "body": "For a truly immersive Scottish wildlife experience, Hebridean Adventures offers fully-guided live-aboard cruises around the Outer Hebrides. Operating from Stornoway (and occasionally mainland ports), their comfortable converted fishing boat takes a maximum of 8 guests on 2 to 6-night voyages. From the spectacular seabird colonies in the spring to the massive whales of the high summer, the expert crew ensures you see the very best of Scotland's marine life while handling all your meals and accommodation onboard."
+  }
+]

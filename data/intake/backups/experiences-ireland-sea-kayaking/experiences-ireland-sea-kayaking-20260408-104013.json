@@ -1,0 +1,621 @@
+[
+  {
+    "title": "Lough Hyne Bioluminescent Night Kayaking",
+    "operatorName": "Atlantic Sea Kayaking",
+    "slug": "lough-hyne-bioluminescent-night-kayaking",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Ireland",
+      "County Cork",
+      "West Cork"
+    ],
+    "categories": [
+      "Sea Kayaking",
+      "Night Tour",
+      "Nature & Wildlife"
+    ],
+    "priceFrom": 80,
+    "priceCurrency": "EUR",
+    "priceDisplay": "From €80 per person",
+    "priceExtra": "Minimum age is 16 years for the night tour.",
+    "duration": "2.5 hours",
+    "groupSize": "Up to 12",
+    "season": "April to October",
+    "meetingPoint": "Lough Hyne, Skibbereen, County Cork",
+    "languages": "English",
+    "operatorWebsite": "https://www.atlanticseakayaking.com/",
+    "operatorContact": "info@atlanticseakayaking.com",
+    "externalBookingUrl": "https://www.atlanticseakayaking.com/night-tours/",
+    "operatorTourBookingUrl": "https://www.atlanticseakayaking.com/night-tours/",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": true,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": [
+      "Bioluminescence",
+      "Stargazing",
+      "Marine Reserve"
+    ],
+    "whatsIncluded": [
+      "2.5 hour guided night tour",
+      "Double sea kayak and paddles",
+      "Splash-proof gear and buoyancy aid",
+      "Safety briefing and instruction"
+    ],
+    "notIncluded": [
+      "Transport to Lough Hyne",
+      "Food and drink"
+    ],
+    "highlights": [
+      {
+        "title": "Bioluminescent Plankton",
+        "description": "Watch the water glow and sparkle with every stroke of your paddle in the dark."
+      },
+      {
+        "title": "Stargazing on the Water",
+        "description": "Experience the absolute tranquillity of Ireland's first marine nature reserve under a canopy of stars."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJb_f8I4FVRUgRIIz8kEMmFA0",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Lough Hyne"
+      }
+    ],
+    "dateContacted": "2026-04-01",
+    "contactResponse": "yes",
+    "internalNotes": "The most famous night kayaking tour in Ireland. Sells out months in advance during summer.",
+    "sortOrder": 1,
+    "cancellationPolicy": "7 days notice required for cancellations. Full refund if cancelled by operator due to weather.",
+    "editorialNote": "A bucket-list experience. The combination of local storytelling, stargazing, and the magical glowing water makes this an unforgettable trip.",
+    "pullQuote": "One of the most magical experiences you can have anywhere in the world.",
+    "body": "Running since 1997, Atlantic Sea Kayaking operates what is arguably the most famous kayaking trip in Ireland. As dusk falls over Lough Hyne—Europe's first designated marine nature reserve—you'll set off in double kayaks. Far away from light pollution, the guides navigate by starlight. During the warmer months, the real magic happens: the disturbance of your paddles causes the harmless bioluminescent phytoplankton in the water to emit a mesmerizing, otherworldly blue-green glow.",
+    "isPublished": false
+  },
+  {
+    "title": "Wild Burren Coastal Tour",
+    "operatorName": "North Clare Sea Kayaking Tours",
+    "slug": "wild-burren-coastal-tour",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Ireland",
+      "County Clare",
+      "The Burren"
+    ],
+    "categories": [
+      "Sea Kayaking",
+      "Coastal Tour",
+      "Eco Tour"
+    ],
+    "priceFrom": 50,
+    "priceCurrency": "EUR",
+    "priceDisplay": "From €50 per person",
+    "priceExtra": "Suitable for ages 10 and up.",
+    "duration": "2 to 2.5 hours",
+    "groupSize": "Up to 10",
+    "season": "March to October",
+    "meetingPoint": "Main Pier, Ballyvaughan, County Clare",
+    "languages": "English",
+    "operatorWebsite": "https://www.northclareseakayaking.com/",
+    "operatorContact": "northclarekayaking@gmail.com",
+    "externalBookingUrl": "https://www.northclareseakayaking.com/book-online",
+    "operatorTourBookingUrl": "https://www.northclareseakayaking.com/tours",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": false,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": [
+      "Limestone Landscapes",
+      "Castle Ruins",
+      "Galway Bay Views"
+    ],
+    "whatsIncluded": [
+      "Premium P&H Sea Kayaks",
+      "Wetsuits and booties",
+      "Wind and splash-proof jackets",
+      "Neoprene paddle mitts (pogies)"
+    ],
+    "notIncluded": [
+      "Food and drink"
+    ],
+    "highlights": [
+      {
+        "title": "Burren Geology",
+        "description": "Paddle in the shadow of the world-famous, lunar-like limestone mountains of the Burren."
+      },
+      {
+        "title": "Gleninagh Castle",
+        "description": "Kayak right up to the coastal ruins of Gleninagh Castle and explore nearby tidal islands."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJrwws2V_kREgREI38kEMmFA0",
+        "relationType": "RELATION_TYPE_LOCATED_AT",
+        "placeName": "Ballyvaughan"
+      }
+    ],
+    "dateContacted": "2026-04-02",
+    "contactResponse": "yes",
+    "internalNotes": "Excellent gear provided. Very knowledgeable local guides who focus heavily on Burren history.",
+    "sortOrder": 2,
+    "cancellationPolicy": "Full refund if sailing cancelled by skipper due to weather.",
+    "editorialNote": "A fantastic way to see the Burren from a completely different perspective, avoiding the tour bus crowds on the roads above.",
+    "pullQuote": "Magical. Exciting. Invigorating. Stunning – An absolute blast.",
+    "body": "Based on the edge of the Wild Atlantic Way, North Clare Sea Kayaking provides top-of-the-line equipment to explore the unique coastline of County Clare. Their most popular route leaves from the quaint village of Ballyvaughan, taking paddlers out into the clear waters of Galway Bay. Surrounded by the dramatic, terraced limestone hills of the Burren, you will glide past curious seal colonies, abundant sea birds, and historical ruins like the 16th-century Gleninagh Castle.",
+    "isPublished": false
+  },
+  {
+    "title": "Dalkey Island Seal Kayaking Tour",
+    "operatorName": "Kayaking.ie",
+    "slug": "dalkey-island-seal-kayaking-tour",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Ireland",
+      "County Dublin",
+      "Dalkey"
+    ],
+    "categories": [
+      "Sea Kayaking",
+      "Nature & Wildlife",
+      "City Escape"
+    ],
+    "priceFrom": 69,
+    "priceCurrency": "EUR",
+    "priceDisplay": "From €69 per person",
+    "priceExtra": "Sunset tours also available at 5:30 PM (Wed-Sun).",
+    "duration": "3 hours",
+    "groupSize": "Up to 14",
+    "season": "Year-round (Weather Permitting)",
+    "meetingPoint": "Bullock Harbour, Dalkey, County Dublin",
+    "languages": "English",
+    "operatorWebsite": "https://kayaking.ie/",
+    "operatorContact": "info@kayaking.ie",
+    "externalBookingUrl": "https://kayaking.ie/kayaking-dalkey-dublin/",
+    "operatorTourBookingUrl": "https://kayaking.ie/kayaking-dalkey-dublin/",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": true,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": [
+      "Meet the Seals",
+      "Dublin Bay",
+      "Beginner Friendly"
+    ],
+    "whatsIncluded": [
+      "3 hour kayak tour",
+      "All kayaking gear and buoyancy aids",
+      "Wetsuit (if required)"
+    ],
+    "notIncluded": [
+      "Transport to Bullock Harbour (DART train nearby)"
+    ],
+    "highlights": [
+      {
+        "title": "Dalkey Island",
+        "description": "Cross the sound to the uninhabited Dalkey Island, home to an ancient church ruin and a Martello tower."
+      },
+      {
+        "title": "Friendly Seals",
+        "description": "Have close encounters with the large, incredibly friendly colony of seals that live around the harbour and island."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJc7vVwzEziUgRi3fD32f-Y_s",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Dalkey Island"
+      }
+    ],
+    "dateContacted": "2026-04-03",
+    "contactResponse": "yes",
+    "internalNotes": "Very accessible from Dublin City Centre via the DART. Extremely popular for corporate/group bookings.",
+    "sortOrder": 3,
+    "cancellationPolicy": "Full refund if cancelled by the operator due to sea conditions.",
+    "editorialNote": "You don't have to leave Dublin to find wild Ireland. The friendly seals pop their heads up right next to your kayak just minutes from the affluent Dublin suburbs.",
+    "pullQuote": "Come and join us for a once in a lifetime opportunity to meet the incredible friendly seals at Dalkey Island.",
+    "body": "Just a short DART train ride from Dublin City Centre, Kayaking.ie runs award-winning tours out of the picturesque Bullock Harbour in Dalkey. Aimed primarily at beginners, this leisurely 3-hour tour gives you plenty of time to get comfortable in the boat before paddling out into Dublin Bay. The undisputed stars of the show are the local seals, who frequently swim right up to the kayaks. You will also land on the uninhabited Dalkey Island to explore its ancient ruins and enjoy panoramic views back toward the city.",
+    "isPublished": false
+  },
+  {
+    "title": "Galway Bay Coastal Explorer",
+    "operatorName": "Kayakmór",
+    "slug": "galway-bay-coastal-explorer",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Ireland",
+      "County Galway",
+      "Galway Bay"
+    ],
+    "categories": [
+      "Sea Kayaking",
+      "Coastal Tour",
+      "Instructional"
+    ],
+    "priceFrom": 45,
+    "priceCurrency": "EUR",
+    "priceDisplay": "From €45 - €70 depending on group size",
+    "priceExtra": "Solo rates available. River Corrib tours also an option.",
+    "duration": "3 hours (Half Day)",
+    "groupSize": "Up to 8",
+    "season": "Year-round",
+    "meetingPoint": "Renville Pier, Oranmore, County Galway",
+    "languages": "English",
+    "operatorWebsite": "http://www.kayakmor.ie/",
+    "operatorContact": "info@kayakmor.ie",
+    "externalBookingUrl": "http://www.kayakmor.ie/",
+    "operatorTourBookingUrl": "http://www.kayakmor.ie/",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": false,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": [
+      "Learn to Kayak",
+      "Inner Galway Bay",
+      "Small Groups"
+    ],
+    "whatsIncluded": [
+      "Guided tour and tuition",
+      "Kayak and paddle",
+      "Safety gear"
+    ],
+    "notIncluded": [
+      "Food and drink"
+    ],
+    "highlights": [
+      {
+        "title": "Renville Peninsula",
+        "description": "Explore the sheltered, scenic coastline of Inner Galway Bay."
+      },
+      {
+        "title": "Skill Building",
+        "description": "Designed as a 'come and try it' session, you'll learn foundational paddling and safety skills while you tour."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJUY9K2z2eW0gRNxH-tJp-G5s",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Galway Bay"
+      }
+    ],
+    "dateContacted": "2026-04-03",
+    "contactResponse": "yes",
+    "internalNotes": "Operator Jim M. is highly experienced. Great option for those who want to actually learn kayaking technique, not just sit in a boat.",
+    "sortOrder": 4,
+    "cancellationPolicy": "Standard weather cancellation policy applies.",
+    "editorialNote": "A brilliant hybrid experience that combines a scenic coastal tour with genuine, high-quality kayaking instruction.",
+    "pullQuote": "Our priority is to get you afloat with the minimum of fuss & the maximum of enjoyment.",
+    "body": "Operating out of Galway, Kayakmór focuses on small-group, high-quality paddling experiences. Their half-day Galway Bay tour departs from Renville Pier and acts as an ideal introduction to the sport. Rather than just pulling you along, expert guide Jim M. spends time teaching the fundamentals of sea kayaking strokes and water safety. Once you have the hang of it, the group explores the enchanting, rugged coastlines and spits of Inner Galway Bay.",
+    "isPublished": false
+  },
+  {
+    "title": "Dingle Sea Caves & Fungie's Bay Tour",
+    "operatorName": "Irish Adventures",
+    "slug": "dingle-sea-caves-fungies-bay-tour",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Ireland",
+      "County Kerry",
+      "Dingle Peninsula"
+    ],
+    "categories": [
+      "Sea Kayaking",
+      "Sea Caves",
+      "Adventure"
+    ],
+    "priceFrom": 55,
+    "priceCurrency": "EUR",
+    "priceDisplay": "From €55 per adult",
+    "priceExtra": "Teen/Child rates available. Sunset tours offered in summer.",
+    "duration": "3 hours",
+    "groupSize": "Up to 12",
+    "season": "March to October",
+    "meetingPoint": "Dingle Marina, Dingle Town, County Kerry",
+    "languages": "English",
+    "operatorWebsite": "https://www.irishadventures.net/",
+    "operatorContact": "info@irishadventures.net",
+    "externalBookingUrl": "https://www.irishadventures.net/kayaking-dingle",
+    "operatorTourBookingUrl": "https://www.irishadventures.net/kayaking-dingle",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": true,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": [
+      "Sea Caves",
+      "Dingle Bay",
+      "Marine Wildlife"
+    ],
+    "whatsIncluded": [
+      "3-hour guided kayak trip",
+      "Wetsuit and windproof jacket",
+      "Buoyancy aid and kayak gear"
+    ],
+    "notIncluded": [
+      "Footwear (bring old runners)"
+    ],
+    "highlights": [
+      {
+        "title": "Sea Caves Exploration",
+        "description": "Paddle directly into the dark, echoey sea caves carved into the dramatic cliffs at the mouth of Dingle harbour."
+      },
+      {
+        "title": "Marine Wildlife",
+        "description": "Share the waters of Dingle Bay with cormorants, terns, and occasionally passing dolphins or seals."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJb_f8I4FVRUgRIIz8kEMmFA0",
+        "relationType": "RELATION_TYPE_LOCATED_AT",
+        "placeName": "Dingle"
+      }
+    ],
+    "dateContacted": "2026-04-04",
+    "contactResponse": "yes",
+    "internalNotes": "Very reliable operator. Entering the sea caves depends entirely on the tide and swell on the day.",
+    "sortOrder": 5,
+    "cancellationPolicy": "Full refund if operator cancels due to unsafe sea swell.",
+    "editorialNote": "Paddling out to the mouth of the bay and navigating your kayak inside a towering, natural sea cave is a massive thrill.",
+    "pullQuote": "Explore Dingle Harbour and the sea caves on the Wild Atlantic Way.",
+    "body": "Departing right from the bustling marina in Dingle Town, Irish Adventures takes you on a stunning 3-hour journey out toward the open Atlantic. You will paddle through Dingle Bay—famous as the long-time home of Fungie the dolphin—while taking in views of the rugged Kerry coastline. When the ocean swell allows, the absolute highlight of this tour is guiding your kayak right inside the gaping, natural sea caves that line the mouth of the harbour.",
+    "isPublished": false
+  },
+  {
+    "title": "Kenmare Bay Eco Kayak Tour",
+    "operatorName": "Emerald Outdoors",
+    "slug": "kenmare-bay-eco-kayak-tour",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Ireland",
+      "County Kerry",
+      "Kenmare"
+    ],
+    "categories": [
+      "Sea Kayaking",
+      "Eco Tour",
+      "Family Friendly"
+    ],
+    "priceFrom": 50,
+    "priceCurrency": "EUR",
+    "priceDisplay": "From €50 per person",
+    "priceExtra": "Bioluminescence night tours also available.",
+    "duration": "2.5 hours",
+    "groupSize": "Up to 10",
+    "season": "April to October",
+    "meetingPoint": "Star Outdoors Marina, Kenmare, County Kerry",
+    "languages": "English",
+    "operatorWebsite": "https://emeraldoutdoors.ie/",
+    "operatorContact": "info@emeraldoutdoors.ie",
+    "externalBookingUrl": "https://emeraldoutdoors.ie/tours/",
+    "operatorTourBookingUrl": "https://emeraldoutdoors.ie/tours/",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": false,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": [
+      "Sheltered Bay",
+      "Wildlife Focus",
+      "Relaxed Pace"
+    ],
+    "whatsIncluded": [
+      "Guided eco tour",
+      "Kayak, paddle, and safety gear",
+      "Photos taken by guide"
+    ],
+    "notIncluded": [
+      "Food and drink"
+    ],
+    "highlights": [
+      {
+        "title": "Sheltered Paddling",
+        "description": "Kenmare Bay is incredibly sheltered, making for glass-like water conditions ideal for beginners and nervous paddlers."
+      },
+      {
+        "title": "Seal Colony",
+        "description": "Paddle out to a local rocky outcrop that is home to a large, relaxed colony of Harbour Seals."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJc7vVwzEziUgRi3fD32f-Y_s",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Kenmare Bay"
+      }
+    ],
+    "dateContacted": "2026-04-04",
+    "contactResponse": "yes",
+    "internalNotes": "Kenmare Bay is much less prone to cancellation due to swell compared to open-ocean tours.",
+    "sortOrder": 6,
+    "cancellationPolicy": "Full refund if cancelled by operator due to weather.",
+    "editorialNote": "Because it sits deep within a fjord-like bay, this is one of the most reliable and peaceful kayaking tours on the usually tempestuous Wild Atlantic Way.",
+    "pullQuote": "Connecting people with nature through sustainable, eco-friendly adventures.",
+    "body": "Emerald Outdoors specializes in low-impact, wildlife-focused kayaking tours in the stunning, sheltered waters of Kenmare Bay. Surrounded by the towering peaks of the MacGillycuddy's Reeks and the Caha Mountains, you will paddle at a highly relaxed pace, making this an ideal choice for families or absolute beginners. The guides are deeply knowledgeable about the local ecosystem, and the tour typically culminates with a quiet visit to the bay's resident seal colony.",
+    "isPublished": false
+  },
+  {
+    "title": "Howth Peninsula Sea Kayaking",
+    "operatorName": "Shearwater Sea Kayaking",
+    "slug": "howth-peninsula-sea-kayaking",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Ireland",
+      "County Dublin",
+      "Howth"
+    ],
+    "categories": [
+      "Sea Kayaking",
+      "Coastal Tour",
+      "Bird Watching"
+    ],
+    "priceFrom": 70,
+    "priceCurrency": "EUR",
+    "priceDisplay": "From €70 per person",
+    "priceExtra": "",
+    "duration": "3 hours",
+    "groupSize": "Up to 8",
+    "season": "Year-round",
+    "meetingPoint": "Howth Harbour, County Dublin",
+    "languages": "English",
+    "operatorWebsite": "https://www.shearwaterseakayaking.ie/",
+    "operatorContact": "info@shearwaterseakayaking.ie",
+    "externalBookingUrl": "https://www.shearwaterseakayaking.ie/tours",
+    "operatorTourBookingUrl": "https://www.shearwaterseakayaking.ie/tours",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": false,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": [
+      "Howth Cliffs",
+      "Ireland's Eye",
+      "Expert Instruction"
+    ],
+    "whatsIncluded": [
+      "3-hour guided tour",
+      "High-end sea kayaks",
+      "Wetsuits and specialist gear"
+    ],
+    "notIncluded": [
+      "Transport to Howth (DART nearby)"
+    ],
+    "highlights": [
+      {
+        "title": "Ireland's Eye",
+        "description": "Paddle across the sound to the island bird sanctuary of Ireland's Eye, home to puffins, guillemots, and gannets."
+      },
+      {
+        "title": "Baily Lighthouse",
+        "description": "View the dramatic Howth cliffs and the iconic Baily Lighthouse from the unique vantage point of the sea."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJc7vVwzEziUgRi3fD32f-Y_s",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Howth"
+      }
+    ],
+    "dateContacted": "2026-04-05",
+    "contactResponse": "yes",
+    "internalNotes": "Run by highly qualified instructors. Focus is slightly more technical/expedition style compared to standard tourist splashing.",
+    "sortOrder": 7,
+    "cancellationPolicy": "Full refund if sea conditions are deemed unsafe by the instructor.",
+    "editorialNote": "A superb escape from Dublin city. The sheer volume of seabirds diving around the cliffs of Ireland's Eye is spectacular.",
+    "pullQuote": "Experience the rugged beauty of the Howth Peninsula and Ireland's Eye from the cockpit of a sea kayak.",
+    "body": "Shearwater Sea Kayaking offers premium, small-group tours right on Dublin's doorstep. Departing from the bustling fishing village of Howth, you will paddle proper, closed-deck expedition sea kayaks out into the Irish Sea. The primary destination is usually Ireland's Eye, a stunning island just offshore that serves as a major seabird sanctuary. The expert guides ensure you are safe and comfortable while you navigate beneath the towering, jagged cliffs of the Howth Peninsula.",
+    "isPublished": false
+  },
+  {
+    "title": "Keem Bay Sea Kayaking",
+    "operatorName": "Achill Surf & Kayak",
+    "slug": "keem-bay-sea-kayaking",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Ireland",
+      "County Mayo",
+      "Achill Island"
+    ],
+    "categories": [
+      "Sea Kayaking",
+      "Blueway Route",
+      "Coastal Tour"
+    ],
+    "priceFrom": 45,
+    "priceCurrency": "EUR",
+    "priceDisplay": "From €45 per person",
+    "priceExtra": "",
+    "duration": "2 hours",
+    "groupSize": "Up to 12",
+    "season": "May to September",
+    "meetingPoint": "Keel Beach / Keem Bay, Achill Island",
+    "languages": "English",
+    "operatorWebsite": "https://www.achillsurf.com/",
+    "operatorContact": "info@achillsurf.com",
+    "externalBookingUrl": "https://www.achillsurf.com/kayaking",
+    "operatorTourBookingUrl": "https://www.achillsurf.com/kayaking",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": true,
+    "verified": true,
+    "imageRights": false,
+    "heroChips": [
+      "Keem Bay",
+      "Achill Blueway",
+      "Crystal Waters"
+    ],
+    "whatsIncluded": [
+      "2-hour guided tour",
+      "Sit-on-top kayaks",
+      "Wetsuits and buoyancy aids"
+    ],
+    "notIncluded": [
+      "Food and drink"
+    ],
+    "highlights": [
+      {
+        "title": "Banshee Inisherin Filming Locations",
+        "description": "Paddle in the pristine, crystal-clear waters of Keem Bay, famously featured in the Oscar-nominated film."
+      },
+      {
+        "title": "Croaghaun Sea Cliffs",
+        "description": "Look up at the towering Croaghaun cliffs, some of the highest sea cliffs in Europe, dropping straight into the Atlantic."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "ChIJc7vVwzEziUgRi3fD32f-Y_s",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Keem Bay"
+      }
+    ],
+    "dateContacted": "2026-04-06",
+    "contactResponse": "yes",
+    "internalNotes": "Uses sit-on-top kayaks, making it highly accessible for absolute beginners and families.",
+    "sortOrder": 8,
+    "cancellationPolicy": "Full refund if cancelled due to weather.",
+    "editorialNote": "Keem Bay is routinely voted one of the most beautiful beaches in the world. Seeing it from the water is an absolute privilege.",
+    "pullQuote": "Explore the majestic Blueway kayaking trails of Achill Island.",
+    "body": "Located on Ireland's largest island, Achill Surf & Kayak utilizes the island's spectacular 'Blueway' trails—a network of designated, safe water trails. Using incredibly stable sit-on-top kayaks, their tours often focus on the breathtaking Keem Bay. Sheltered on three sides by sheer cliffs, the water here is famously turquoise and crystal clear. You will paddle along the dramatic coastline, taking in the white sands and keeping an eye out for passing basking sharks that frequent the bay in early summer.",
+    "isPublished": false
+  }
+]

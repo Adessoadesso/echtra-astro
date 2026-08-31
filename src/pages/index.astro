@@ -1,0 +1,608 @@
+---
+import { getCollection } from 'astro:content'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { WEB3FORMS_DEFAULT_KEY } from '../constants/web3forms'
+
+const web3AccessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() || WEB3FORMS_DEFAULT_KEY
+
+const allPosts = await getCollection('blog')
+const posts = allPosts.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
+
+const allExp = await getCollection('experiences')
+const picks = allExp.filter(e => e.data.echtraPick)
+
+const heroSlides = posts.slice(0, 4)
+const featuredPosts = posts.slice(0, 3)
+const recentPosts = posts.slice(0, 8)
+
+const categories = [
+  { label: 'All Stories',    href: '/blog' },
+  { label: 'Europe',         href: '/blog/category/europe' },
+  { label: 'Ireland',        href: '/blog/category/ireland' },
+  { label: 'North America',  href: '/blog/category/north-america' },
+  { label: 'South America',  href: '/blog/category/south-america' },
+  { label: 'Middle East',    href: '/blog/category/middle-east' },
+  { label: 'Beach',          href: '/blog/category/beach' },
+  { label: 'Getting Around', href: '/blog/category/getting-around' },
+  { label: 'Culture',        href: '/blog/category/culture' },
+]
+
+const destinations = [
+  { label: 'Europe',        image: '/images/categories/saint-marks-square-venice-C2A3116-darren-mcloughlin-echtra-echtra.jpg', href: '/blog/category/europe',        span: 'row-span-2' },
+  { label: 'Ireland',       image: '/images/categories/kylemore-abbey-galway-connemara-ireland-C2A7414-darren-mcloughlin-echtra-echtra.jpg', href: '/blog/category/ireland', span: '' },
+  { label: 'North America', image: '/images/categories/new-york-city-skyline-canva.jpg',                                       href: '/blog/category/north-america', span: '' },
+  { label: 'Middle East',   image: '/images/categories/Dubai-skyline-canva-2.jpg',                                             href: '/blog/category/middle-east',   span: '' },
+  { label: 'Beach',         image: '/images/categories/ireland-beach-surfer-C2A7259-darren-mcloughlin-echtra-echtra.jpg',      href: '/blog/category/beach',         span: '' },
+]
+---
+
+<BaseLayout title="Stories Worth Reading" fullNav={true}>
+
+<style>
+:root {
+  --gold:#B8922A;--teal:#1A7A6E;--ink:#1A1916;--ink-mid:#4A4844;--ink-lt:#8A8580;
+  --cream:#FAF8F3;--rule:#E4E0D9;--dark:#1A1412;--nav-h:64px;
+  --ff-disp:'Cinzel',serif;--ff-body:'Cormorant Garamond',serif;--ff-ui:'DM Sans',sans-serif;
+}
+
+/* ── HERO CAROUSEL ───────────────────────────────────── */
+.hero{position:relative;height:100dvh;max-height:100vh;overflow:hidden;touch-action:pan-y}
+.hero-track{display:flex;height:100%;transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.hero-slide{flex:0 0 100%;height:100%;position:relative;overflow:hidden}
+.hero-slide__bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 6s ease}
+.hero-track.is-animating .hero-slide__bg{transform:scale(1.04)}
+.hero-slide__overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,6,.88) 0%,rgba(10,8,6,.3) 55%,rgba(10,8,6,.1) 100%)}
+.hero-slide__content{position:absolute;bottom:0;left:0;right:0;padding:0 6vw 120px;max-width:860px}
+.hero-eyebrow{font-family:var(--ff-ui);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.hero-title{font-family:var(--ff-body);font-size:clamp(2.2rem,5vw,4rem);font-weight:300;line-height:1.1;color:#fff;margin-bottom:18px;letter-spacing:.01em}
+.hero-deck{font-family:var(--ff-body);font-size:clamp(1rem,1.5vw,1.25rem);font-style:italic;font-weight:300;color:rgba(255,255,255,.72);line-height:1.65;margin-bottom:24px;max-width:560px}
+.hero-meta{display:flex;align-items:center;gap:16px;margin-bottom:28px;font-family:var(--ff-ui);font-size:.62rem;color:rgba(255,255,255,.5)}
+.hero-meta-sep{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.3)}
+.hero-cta{display:inline-block;padding:13px 28px;background:var(--gold);color:var(--ink);font-family:var(--ff-ui);font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;transition:background .2s}
+.hero-cta:hover{background:#a37d22}
+
+.hero-counter{position:absolute;top:calc(var(--nav-h) + 20px);right:6vw;font-family:var(--ff-ui);font-size:.6rem;color:rgba(255,255,255,.45);letter-spacing:.12em}
+.hero-counter b{color:rgba(255,255,255,.9);font-weight:500}
+
+.hero-controls{position:absolute;bottom:52px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px}
+.hero-dots{display:flex;gap:8px}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);border:none;cursor:pointer;padding:0;transition:background .25s}
+.hero-dot.active{background:var(--gold)}
+.hero-playpause{width:26px;height:26px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.8);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.65rem;line-height:1;padding:0;backdrop-filter:blur(4px);transition:background .2s}
+.hero-playpause:hover{background:rgba(255,255,255,.22)}
+
+.hero-arrows{position:absolute;bottom:44px;right:6vw;display:flex;gap:4px}
+.hero-arrow{width:40px;height:40px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;backdrop-filter:blur(4px)}
+.hero-arrow:hover{background:rgba(255,255,255,.22)}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+@media(prefers-reduced-motion:reduce){
+  .hero-track{transition:none}
+  .hero-slide__bg{transition:none}
+  .hero-track.is-animating .hero-slide__bg{transform:none}
+}
+
+/* ── CATEGORY NAV ────────────────────────────────────── */
+.cat-nav{position:sticky;top:var(--nav-h);z-index:90;background:#fff;border-bottom:1px solid var(--rule)}
+.cat-nav-inner{max-width:1200px;margin:0 auto;padding:0 5vw;display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.cat-nav-inner::-webkit-scrollbar{display:none}
+.cat-nav-inner a{flex-shrink:0;padding:14px 18px;font-family:var(--ff-ui);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-lt);border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s}
+.cat-nav-inner a:hover{color:var(--ink)}
+.cat-nav-inner a.active{color:var(--teal);border-bottom-color:var(--teal)}
+
+/* ── FEATURED GRID ───────────────────────────────────── */
+.featured{max-width:1200px;margin:0 auto;padding:72px 5vw}
+.featured-label{font-family:var(--ff-ui);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-lt);margin-bottom:28px;display:flex;align-items:center;gap:12px}
+.featured-label::after{content:'';flex:1;height:1px;background:var(--rule)}
+.featured-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:3px;height:600px}
+.feat-card{position:relative;overflow:hidden;display:block;background:var(--rule)}
+.feat-card--large{grid-row:1 / 3}
+.feat-card__bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .5s ease}
+.feat-card:hover .feat-card__bg{transform:scale(1.04)}
+.feat-card__overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,6,.82) 0%,rgba(10,8,6,.1) 60%)}
+.feat-card__body{position:absolute;bottom:0;left:0;right:0;padding:28px}
+.feat-cat{font-family:var(--ff-ui);font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.feat-title{font-family:var(--ff-body);line-height:1.2;color:#fff;font-weight:300}
+.feat-card--large .feat-title{font-size:clamp(1.4rem,2.5vw,2rem);margin-bottom:10px}
+.feat-card--small .feat-title{font-size:1.1rem}
+.feat-deck{font-family:var(--ff-body);font-size:.95rem;font-style:italic;font-weight:300;color:rgba(255,255,255,.65);line-height:1.5;margin-top:6px}
+.feat-meta{font-family:var(--ff-ui);font-size:.55rem;color:rgba(255,255,255,.45);margin-top:10px}
+
+/* ── EXPERIENCES STRIP ───────────────────────────────── */
+.exp-strip{background:var(--dark);padding:72px 5vw}
+.exp-strip-inner{max-width:1200px;margin:0 auto}
+.section-label{font-family:var(--ff-ui);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px}
+.section-label--gold{color:var(--gold)}
+.section-label--lt{color:var(--ink-lt)}
+.section-heading{font-family:var(--ff-disp);font-size:clamp(1.4rem,2.5vw,2rem);font-weight:400;margin-bottom:36px}
+.section-heading--light{color:#fff}
+.section-heading--ink{color:var(--ink)}
+.exp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.exp-card{background:rgba(255,255,255,.04);padding:0 0 24px;overflow:hidden;transition:background .2s;display:block}
+.exp-card:hover{background:rgba(255,255,255,.08)}
+.exp-card__thumb{height:180px;overflow:hidden;background:rgba(255,255,255,.06);margin-bottom:18px}
+.exp-card__thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.exp-card:hover .exp-card__thumb img{transform:scale(1.05)}
+.exp-card__inner{padding:0 18px}
+.exp-badge{display:inline-block;font-family:var(--ff-ui);font-size:.48rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dark);background:var(--gold);padding:3px 8px;margin-bottom:10px}
+.exp-op{font-family:var(--ff-ui);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:4px}
+.exp-title{font-family:var(--ff-body);font-size:1.1rem;font-weight:300;color:#fff;line-height:1.3;margin-bottom:8px}
+.exp-footer{font-family:var(--ff-ui);font-size:.58rem;color:rgba(255,255,255,.4);display:flex;gap:12px}
+
+/* ── RECENT STORIES SCROLL ───────────────────────────── */
+.recent{max-width:1200px;margin:0 auto;padding:72px 5vw}
+.recent-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
+.recent-arrows{display:flex;gap:4px}
+.scroll-arrow{width:38px;height:38px;background:#fff;border:1px solid var(--rule);color:var(--ink);font-size:.9rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.scroll-arrow:hover{background:var(--cream)}
+.recent-track-wrap{overflow:hidden}
+.recent-track{display:flex;gap:20px;transition:transform .4s ease}
+.story-card{flex:0 0 280px;display:block}
+.story-card__img{height:190px;overflow:hidden;background:var(--rule);margin-bottom:14px}
+.story-card__img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.story-card:hover .story-card__img img{transform:scale(1.04)}
+.story-cat{font-family:var(--ff-ui);font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.story-title{font-family:var(--ff-body);font-size:1.15rem;font-weight:300;color:var(--ink);line-height:1.3;margin-bottom:6px}
+.story-meta{font-family:var(--ff-ui);font-size:.55rem;color:var(--ink-lt)}
+
+/* ── QUOTE BAND ──────────────────────────────────────── */
+.quote-band{background:var(--cream);padding:96px 5vw;text-align:center}
+.quote-band blockquote{max-width:720px;margin:0 auto}
+.quote-band p{font-family:var(--ff-body);font-size:clamp(1.5rem,3vw,2.4rem);font-weight:300;font-style:italic;line-height:1.5;color:var(--ink)}
+.quote-band cite{display:block;margin-top:20px;font-family:var(--ff-ui);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-lt);font-style:normal}
+.quote-rule{width:40px;height:2px;background:var(--gold);margin:0 auto 28px}
+
+/* ── DESTINATIONS GRID ───────────────────────────────── */
+.destinations{max-width:1200px;margin:0 auto;padding:72px 5vw}
+.dest-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:280px 280px;gap:3px;margin-top:28px}
+.dest-card{position:relative;overflow:hidden;display:block;background:var(--rule)}
+.dest-card--large{grid-row:1 / 3}
+.dest-card__bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .5s ease}
+.dest-card:hover .dest-card__bg{transform:scale(1.06)}
+.dest-card__overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,6,.6) 0%,rgba(10,8,6,.05) 60%)}
+.dest-card__label{position:absolute;bottom:20px;left:20px;font-family:var(--ff-disp);font-size:clamp(.8rem,1.5vw,1.1rem);color:#fff;letter-spacing:.05em}
+
+/* ── NEWSLETTER ──────────────────────────────────────── */
+.newsletter{background:var(--dark);padding:96px 5vw;text-align:center}
+.newsletter-inner{max-width:520px;margin:0 auto}
+.newsletter h2{font-family:var(--ff-disp);font-size:clamp(1.4rem,2.5vw,2rem);font-weight:400;color:#fff;margin-bottom:12px}
+.newsletter p{font-family:var(--ff-ui);font-size:.72rem;color:rgba(255,255,255,.4);line-height:1.7;margin-bottom:32px}
+.newsletter-form{display:flex;gap:2px}
+.newsletter-form input{flex:1;padding:14px 18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#fff;font-family:var(--ff-ui);font-size:.72rem;outline:none}
+.newsletter-form input::placeholder{color:rgba(255,255,255,.3)}
+.newsletter-form button{padding:14px 24px;background:var(--gold);color:var(--ink);border:none;font-family:var(--ff-ui);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .2s}
+.newsletter-form button:hover{background:#a37d22}
+.newsletter-form button:disabled{opacity:.55;cursor:not-allowed}
+.home-newsletter-feedback{font-family:var(--ff-ui);font-size:.72rem;line-height:1.5;margin:0 0 16px;min-height:1.2em}
+.home-newsletter-feedback.is-error{color:#f0b4b4}
+.home-newsletter-feedback.is-success{color:rgba(255,255,255,.75)}
+
+/* ── RESPONSIVE ──────────────────────────────────────── */
+@media(max-width:900px){
+  .featured-grid{grid-template-columns:1fr;grid-template-rows:400px 220px 220px;height:auto}
+  .feat-card--large{grid-row:auto}
+  .exp-grid{grid-template-columns:repeat(2,1fr)}
+  .dest-grid{grid-template-columns:1fr 1fr;grid-template-rows:220px 220px 220px}
+  .dest-card--large{grid-row:auto}
+}
+@media(max-width:600px){
+  .exp-grid{grid-template-columns:1fr}
+  .dest-grid{grid-template-columns:1fr;grid-template-rows:unset}
+  .dest-card{height:200px}
+  .newsletter-form{flex-direction:column}
+  .featured-grid{grid-template-rows:320px 200px 200px}
+}
+</style>
+
+<!-- ① HERO CAROUSEL -->
+<section class="hero" id="hero" aria-label="Featured stories" aria-roledescription="carousel" tabindex="0">
+  <div class="hero-track" id="heroTrack">
+    {heroSlides.map((post, i) => (
+      <div
+        class="hero-slide"
+        data-index={i}
+        role="group"
+        aria-roledescription="slide"
+        aria-label={`${i + 1} of ${heroSlides.length}: ${post.data.title}`}
+      >
+        <div
+          class="hero-slide__bg"
+          style={`background-image:url('${post.data.heroImage ?? '/images/home/hero-fallback.jpg'}')`}
+        ></div>
+        <div class="hero-slide__overlay"></div>
+        <div class="hero-slide__content">
+          <div class="hero-eyebrow">{post.data.category.replace(/-/g,' ')}</div>
+          <h2 class="hero-title">{post.data.title}</h2>
+          {post.data.deck && <p class="hero-deck">{post.data.deck}</p>}
+          <div class="hero-meta">
+            <span>{post.data.author}</span>
+            {post.data.readTime && <><div class="hero-meta-sep"></div><span>{post.data.readTime} min read</span></>}
+          </div>
+          <a href={`/blog/${post.id}`} class="hero-cta">Read the Story</a>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <!-- Visually hidden live region — announces slide changes to screen readers -->
+  <span class="sr-only" id="heroLive" aria-live="polite" aria-atomic="true"></span>
+
+  <div class="hero-counter" aria-hidden="true">
+    <b id="heroCurrentLabel">1</b> / {heroSlides.length}
+  </div>
+
+  <!-- Dots + play/pause grouped together at bottom-centre -->
+  <div class="hero-controls">
+    <div class="hero-dots" id="heroDots">
+      {heroSlides.map((post, i) => (
+        <button
+          class={`hero-dot${i === 0 ? ' active' : ''}`}
+          aria-label={`Go to slide ${i + 1}: ${post.data.title}`}
+          data-slide={i}
+        ></button>
+      ))}
+    </div>
+    <button class="hero-playpause" id="heroPlayPause" aria-label="Pause auto-advance">⏸</button>
+  </div>
+
+  <div class="hero-arrows">
+    <button class="hero-arrow" id="heroPrev" aria-label="Previous slide">&#8592;</button>
+    <button class="hero-arrow" id="heroNext" aria-label="Next slide">&#8594;</button>
+  </div>
+</section>
+
+<!-- ② CATEGORY NAV -->
+<nav class="cat-nav" aria-label="Story categories">
+  <div class="cat-nav-inner">
+    {categories.map((c, i) => (
+      <a href={c.href} class={i === 0 ? 'active' : ''}>{c.label}</a>
+    ))}
+  </div>
+</nav>
+
+<!-- ③ FEATURED STORIES -->
+<section class="featured">
+  <div class="featured-label">Featured Stories</div>
+  <div class="featured-grid">
+    {featuredPosts[0] && (
+      <a class="feat-card feat-card--large" href={`/blog/${featuredPosts[0].id}`}>
+        <div class="feat-card__bg" style={`background-image:url('${featuredPosts[0].data.heroImage ?? ''}')`}></div>
+        <div class="feat-card__overlay"></div>
+        <div class="feat-card__body">
+          <div class="feat-cat">{featuredPosts[0].data.category.replace(/-/g,' ')}</div>
+          <h3 class="feat-title">{featuredPosts[0].data.title}</h3>
+          {featuredPosts[0].data.deck && <p class="feat-deck">{featuredPosts[0].data.deck}</p>}
+          <div class="feat-meta">{featuredPosts[0].data.author}{featuredPosts[0].data.readTime ? ` · ${featuredPosts[0].data.readTime} min` : ''}</div>
+        </div>
+      </a>
+    )}
+    {featuredPosts[1] && (
+      <a class="feat-card feat-card--small" href={`/blog/${featuredPosts[1].id}`}>
+        <div class="feat-card__bg" style={`background-image:url('${featuredPosts[1].data.heroImage ?? ''}')`}></div>
+        <div class="feat-card__overlay"></div>
+        <div class="feat-card__body">
+          <div class="feat-cat">{featuredPosts[1].data.category.replace(/-/g,' ')}</div>
+          <h3 class="feat-title">{featuredPosts[1].data.title}</h3>
+          <div class="feat-meta">{featuredPosts[1].data.author}{featuredPosts[1].data.readTime ? ` · ${featuredPosts[1].data.readTime} min` : ''}</div>
+        </div>
+      </a>
+    )}
+    {featuredPosts[2] && (
+      <a class="feat-card feat-card--small" href={`/blog/${featuredPosts[2].id}`}>
+        <div class="feat-card__bg" style={`background-image:url('${featuredPosts[2].data.heroImage ?? ''}')`}></div>
+        <div class="feat-card__overlay"></div>
+        <div class="feat-card__body">
+          <div class="feat-cat">{featuredPosts[2].data.category.replace(/-/g,' ')}</div>
+          <h3 class="feat-title">{featuredPosts[2].data.title}</h3>
+          <div class="feat-meta">{featuredPosts[2].data.author}{featuredPosts[2].data.readTime ? ` · ${featuredPosts[2].data.readTime} min` : ''}</div>
+        </div>
+      </a>
+    )}
+  </div>
+</section>
+
+<!-- ④ EXPERIENCES STRIP -->
+{picks.length > 0 && (
+  <section class="exp-strip">
+    <div class="exp-strip-inner">
+      <div class="section-label section-label--gold">Echtra Pick</div>
+      <h2 class="section-heading section-heading--light">Bookable Experiences</h2>
+      <div class="exp-grid">
+        {picks.slice(0, 4).map(exp => (
+          <a class="exp-card" href={`/experiences/${exp.id}`}>
+            <div class="exp-card__thumb">
+              {exp.data.heroImage
+                ? <img src={exp.data.heroImage} alt={exp.data.title} loading="lazy">
+                : <div style="width:100%;height:100%;background:rgba(255,255,255,.04)"></div>
+              }
+            </div>
+            <div class="exp-card__inner">
+              <span class="exp-badge">Echtra Pick</span>
+              <div class="exp-op">{exp.data.operatorName}</div>
+              <div class="exp-title">{exp.data.title}</div>
+              <div class="exp-footer">
+                {exp.data.priceDisplay && <span>{exp.data.priceDisplay}</span>}
+                {exp.data.duration && <span>{exp.data.duration}</span>}
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<!-- ⑤ RECENT STORIES SCROLL -->
+<section class="recent">
+  <div class="recent-header">
+    <div>
+      <div class="section-label section-label--lt">Latest Writing</div>
+      <h2 class="section-heading section-heading--ink">Recent Stories</h2>
+    </div>
+    <div class="recent-arrows">
+      <button class="scroll-arrow" id="recentPrev" aria-label="Scroll left">&#8592;</button>
+      <button class="scroll-arrow" id="recentNext" aria-label="Scroll right">&#8594;</button>
+    </div>
+  </div>
+  <div class="recent-track-wrap">
+    <div class="recent-track" id="recentTrack">
+      {recentPosts.map(post => (
+        <a class="story-card" href={`/blog/${post.id}`}>
+          <div class="story-card__img">
+            {post.data.heroImage
+              ? <img src={post.data.heroImage} alt={post.data.title} loading="lazy">
+              : <div style="width:100%;height:100%;background:var(--rule)"></div>
+            }
+          </div>
+          <div class="story-cat">{post.data.category.replace(/-/g,' ')}</div>
+          <div class="story-title">{post.data.title}</div>
+          <div class="story-meta">{post.data.author}{post.data.readTime ? ` · ${post.data.readTime} min` : ''}</div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ⑥ QUOTE BAND -->
+<section class="quote-band">
+  <div class="quote-rule"></div>
+  <blockquote>
+    <p>
+      The name Echtra Echtra comes from the Old Irish word <em>echtra</em> — meaning adventure, or
+      a journey to another world. The doubling is intentional: every journey worth taking contains
+      another journey within it.
+    </p>
+  </blockquote>
+</section>
+
+<!-- ⑦ DESTINATIONS GRID -->
+<section class="destinations">
+  <div class="section-label section-label--lt">Explore by Region</div>
+  <h2 class="section-heading section-heading--ink">Destinations</h2>
+  <div class="dest-grid">
+    {destinations.map((d, i) => (
+      <a class={`dest-card${i === 0 ? ' dest-card--large' : ''}`} href={d.href}>
+        <div class="dest-card__bg" style={`background-image:url('${d.image}');${i === 0 ? 'background-position:35% center;' : i === 1 ? 'background-position:15% center;' : ''}`}></div>
+        <div class="dest-card__overlay"></div>
+        <div class="dest-card__label">{d.label}</div>
+      </a>
+    ))}
+  </div>
+</section>
+
+<!-- ⑧ NEWSLETTER -->
+<section class="newsletter">
+  <div class="newsletter-inner">
+    <h2>Stories Worth Reading</h2>
+    <p>New writing from Echtra Echtra when it's published. No algorithm. No sponsored content. No noise.</p>
+    <p id="home-newsletter-feedback" class="home-newsletter-feedback" hidden role="status"></p>
+    <form class="newsletter-form" id="home-newsletter-form" data-web3-key={web3AccessKey} novalidate>
+      <input
+        type="text"
+        name="website"
+        tabindex="-1"
+        autocomplete="off"
+        aria-hidden="true"
+        style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"
+      >
+      <input
+        type="email"
+        name="email"
+        placeholder="your@email.com"
+        aria-label="Email address"
+        required
+        autocomplete="email"
+      >
+      <button type="submit" id="home-newsletter-btn">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<script>
+// ── Hero carousel ────────────────────────────────────────
+const hero         = document.getElementById('hero') as HTMLElement
+const track        = document.getElementById('heroTrack') as HTMLElement
+const dots         = document.querySelectorAll<HTMLButtonElement>('.hero-dot')
+const counterEl    = document.getElementById('heroCurrentLabel') as HTMLElement
+const liveEl       = document.getElementById('heroLive') as HTMLElement
+const playPauseBtn = document.getElementById('heroPlayPause') as HTMLButtonElement
+const total        = dots.length
+let current        = 0
+let timer: ReturnType<typeof setInterval> | null = null
+
+// Collect slide titles from the rendered HTML for live-region announcements
+const slideTitles = Array.from(
+  document.querySelectorAll<HTMLElement>('.hero-title')
+).map(el => el.textContent?.trim() ?? '')
+
+// Respect OS-level reduced-motion preference
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+// isPlaying starts false when reducedMotion is set (auto-advance disabled entirely)
+let isPlaying = !reducedMotion
+
+function updatePlayPauseBtn() {
+  if (!playPauseBtn) return
+  if (isPlaying) {
+    playPauseBtn.textContent = '⏸'
+    playPauseBtn.setAttribute('aria-label', 'Pause auto-advance')
+  } else {
+    playPauseBtn.textContent = '▶'
+    playPauseBtn.setAttribute('aria-label', 'Resume auto-advance')
+  }
+}
+
+function goTo(n: number) {
+  current = (n + total) % total
+  track.style.transform = `translateX(-${current * 100}%)`
+  dots.forEach((d, i) => d.classList.toggle('active', i === current))
+  counterEl.textContent = String(current + 1)
+  // Announce to screen readers (polite — waits for current speech to finish)
+  if (liveEl) liveEl.textContent = `Slide ${current + 1} of ${total}: ${slideTitles[current] ?? ''}`
+  // Restart Ken Burns on the newly-active slide (no-op when reducedMotion is true
+  // because the @media query strips the transform)
+  if (!reducedMotion) {
+    track.classList.remove('is-animating')
+    requestAnimationFrame(() => track.classList.add('is-animating'))
+  }
+}
+
+function startTimer() {
+  clearInterval(timer ?? undefined)
+  timer = setInterval(() => goTo(current + 1), 5500)
+}
+
+function stopTimer() {
+  if (timer !== null) { clearInterval(timer); timer = null }
+}
+
+function resetTimer() {
+  // Restart countdown only if auto-advance is active
+  if (isPlaying) startTimer()
+}
+
+// Play/pause toggle button
+playPauseBtn?.addEventListener('click', () => {
+  isPlaying = !isPlaying
+  updatePlayPauseBtn()
+  isPlaying ? startTimer() : stopTimer()
+})
+
+// Prev / next arrows
+document.getElementById('heroNext')?.addEventListener('click', () => { goTo(current + 1); resetTimer() })
+document.getElementById('heroPrev')?.addEventListener('click', () => { goTo(current - 1); resetTimer() })
+
+// Dot indicators
+dots.forEach((dot, i) => dot.addEventListener('click', () => { goTo(i); resetTimer() }))
+
+// Keyboard navigation — fires when the carousel section itself has focus (tabindex="0")
+hero?.addEventListener('keydown', (e: KeyboardEvent) => {
+  if (e.key === 'ArrowLeft')  { e.preventDefault(); goTo(current - 1); resetTimer() }
+  if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current + 1); resetTimer() }
+})
+
+// Pause auto-advance on hover; resume on leave (respects isPlaying state)
+hero?.addEventListener('mouseenter', stopTimer)
+hero?.addEventListener('mouseleave', () => { if (isPlaying) startTimer() })
+
+// Initialise
+updatePlayPauseBtn()
+if (!reducedMotion) {
+  track.classList.add('is-animating')  // trigger initial Ken Burns on first slide
+  startTimer()
+}
+
+// ── Recent stories scroll ────────────────────────────────
+const recentTrack = document.getElementById('recentTrack') as HTMLElement
+const cardW       = 300
+
+document.getElementById('recentNext')?.addEventListener('click', () => {
+  recentTrack.style.transform = `translateX(calc(${recentTrack.style.transform.match(/-?\d+/)?.[0] ?? 0}px - ${cardW}px))`
+})
+document.getElementById('recentPrev')?.addEventListener('click', () => {
+  const cur = parseInt(recentTrack.style.transform.match(/-?\d+/)?.[0] ?? '0')
+  const next = Math.min(0, cur + cardW)
+  recentTrack.style.transform = `translateX(${next}px)`
+})
+
+// ── Newsletter (Web3Forms — same inbox as contact; subject line tags source) ─────────
+function setupHomeNewsletter() {
+  const form = document.getElementById('home-newsletter-form') as HTMLFormElement | null
+  const feedback = document.getElementById('home-newsletter-feedback') as HTMLElement | null
+  const btn = document.getElementById('home-newsletter-btn') as HTMLButtonElement | null
+  if (!form || !feedback || !btn) return
+  const createdAt = Date.now()
+  const MIN_FILL_MS = 3000
+  const web3Key = (form.getAttribute('data-web3-key') || form.dataset.web3Key || '').trim()
+  const defaultBtn = btn.textContent || 'Subscribe'
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    feedback.hidden = true
+    if (!form.checkValidity()) {
+      form.reportValidity()
+      return
+    }
+    const honeypot = form.querySelector('[name="website"]') as HTMLInputElement | null
+    if (honeypot && honeypot.value.trim()) {
+      feedback.textContent = 'Could not subscribe. Please try again later.'
+      feedback.className = 'home-newsletter-feedback is-error'
+      feedback.hidden = false
+      return
+    }
+    if (Date.now() - createdAt < MIN_FILL_MS) {
+      feedback.textContent = 'Please wait a moment and try again.'
+      feedback.className = 'home-newsletter-feedback is-error'
+      feedback.hidden = false
+      return
+    }
+    const input = form.querySelector('[name="email"]') as HTMLInputElement
+    const email = input.value.trim()
+    if (!web3Key) {
+      feedback.textContent = 'Newsletter is not configured yet.'
+      feedback.className = 'home-newsletter-feedback is-error'
+      feedback.hidden = false
+      return
+    }
+    btn.disabled = true
+    btn.textContent = 'Sending…'
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: web3Key,
+          subject: '[Echtra Echtra] Newsletter signup',
+          email,
+          name: 'Newsletter subscriber',
+          message: `Newsletter signup (homepage).\nEmail: ${email}`,
+          replyto: email,
+        }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || data.success !== true) {
+        const nested =
+          data?.body && typeof data.body.message === 'string' ? data.body.message : null
+        const top = typeof data.message === 'string' ? data.message : null
+        throw new Error(nested || top || 'Something went wrong.')
+      }
+      feedback.textContent = "Thanks — you're on the list."
+      feedback.className = 'home-newsletter-feedback is-success'
+      feedback.hidden = false
+      form.reset()
+    } catch (err) {
+      feedback.textContent =
+        err instanceof Error ? err.message : 'Could not subscribe. Try again later.'
+      feedback.className = 'home-newsletter-feedback is-error'
+      feedback.hidden = false
+    } finally {
+      btn.disabled = false
+      btn.textContent = defaultBtn
+    }
+  })
+}
+setupHomeNewsletter()
+</script>
+
+</BaseLayout>

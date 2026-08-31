@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+const updated = '28 March 2026'
+---
+
+<BaseLayout title="Privacy Policy" fullNav={true}>
+
+<style>
+:root{
+  --gold:#B8922A;--teal:#1A7A6E;--ink:#1A1916;--ink-mid:#4A4844;--ink-lt:#8A8580;
+  --cream:#FAF8F3;--rule:#E4E0D9;--dark:#1A1412;--nav-h:64px;
+  --ff-disp:'Cinzel',serif;--ff-body:'Cormorant Garamond',serif;--ff-ui:'DM Sans',sans-serif;
+}
+
+.privacy-page{padding:calc(var(--nav-h) + 72px) 5vw 96px;background:#fff}
+.privacy-inner{max-width:860px;margin:0 auto}
+
+/* ── HEADER ──────────────────────────────────────────── */
+.privacy-eyebrow{font-family:var(--ff-ui);font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin-bottom:18px}
+.privacy-inner h1{font-family:var(--ff-disp);font-size:clamp(1.8rem,3vw,2.4rem);font-weight:400;color:var(--ink);letter-spacing:.05em;margin-bottom:12px}
+.privacy-updated{font-family:var(--ff-ui);font-size:.62rem;color:var(--ink-lt);margin-bottom:40px;padding-bottom:40px;border-bottom:1px solid var(--rule)}
+
+/* ── BODY PROSE ──────────────────────────────────────── */
+.privacy-body h2{font-family:var(--ff-disp);font-size:1rem;font-weight:400;color:var(--ink);letter-spacing:.04em;margin:48px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.privacy-body h2:first-child{margin-top:0}
+.privacy-body p{font-family:var(--ff-body);font-size:1.12rem;font-weight:300;line-height:1.9;color:var(--ink-mid);margin-bottom:18px}
+.privacy-body ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:20px;padding-left:0}
+.privacy-body ul li{font-family:var(--ff-body);font-size:1.12rem;font-weight:300;line-height:1.7;color:var(--ink-mid);display:flex;gap:12px}
+.privacy-body ul li::before{content:'—';color:var(--gold);flex-shrink:0;font-family:var(--ff-ui);font-size:.85rem;margin-top:4px}
+.privacy-body a{color:var(--teal);border-bottom:1px solid rgba(26,122,110,.25)}
+.privacy-body a:hover{border-color:var(--teal)}
+.privacy-body strong{font-weight:600;color:var(--ink)}
+</style>
+
+<div class="privacy-page">
+  <div class="privacy-inner">
+
+    <div class="privacy-eyebrow">Legal</div>
+    <h1>Privacy Policy</h1>
+    <p class="privacy-updated">Last updated: {updated}</p>
+
+    <div class="privacy-body">
+
+      <h2>Who We Are</h2>
+      <p>
+        Echtra Echtra is a travel editorial and experiences platform. This privacy policy explains how
+        we collect, use and protect personal data when you use our website at echtraechtra.com,
+        submit our contact form, or sign up to our newsletter. We are the data controller for the
+        purposes of applicable data protection law.
+      </p>
+
+      <h2>Data We Collect</h2>
+      <p>We collect personal data only when you actively provide it, or when it is generated automatically as part of normal website operation. This includes:</p>
+      <ul>
+        <li><strong>Contact form submissions</strong> — your name, email address, the subject you selected and the content of your message.</li>
+        <li><strong>Newsletter sign-ups</strong> — your email address.</li>
+        <li><strong>Usage data</strong> — pages visited, time on site, referring URL, browser type and approximate location (country/region level only), collected via analytics software.</li>
+        <li><strong>Cookies</strong> — small text files placed on your device. See the Cookies section below.</li>
+      </ul>
+      <p>We do not collect payment information directly. Any booking transactions are handled by the operator's own booking system or third-party payment processor.</p>
+
+      <h2>How We Use Your Data</h2>
+      <p>We use the data we collect for the following purposes:</p>
+      <ul>
+        <li>To respond to messages submitted via the contact form.</li>
+        <li>To send our newsletter to subscribers who have opted in. You can unsubscribe at any time using the link in any newsletter email.</li>
+        <li>To understand how our site is used and to improve it, using aggregated and anonymised analytics data.</li>
+        <li>To detect and prevent spam, abuse or security incidents.</li>
+      </ul>
+      <p>
+        We will never sell your personal data to third parties. We will never use your data for
+        automated profiling or targeted advertising. We do not share your data with anyone except
+        where required to operate the services described above or where required by law.
+      </p>
+
+      <h2>Legal Basis for Processing</h2>
+      <p>
+        For contact form and newsletter data, our legal basis is <strong>consent</strong> — you
+        provide data voluntarily and can withdraw consent at any time. For analytics and security
+        data, our legal basis is <strong>legitimate interests</strong> in operating and improving
+        a functional, secure website.
+      </p>
+
+      <h2>Cookies</h2>
+      <p>We use cookies in the following categories:</p>
+      <ul>
+        <li><strong>Essential cookies</strong> — required for the site to function correctly. These cannot be disabled.</li>
+        <li><strong>Analytics cookies</strong> — used to understand aggregate traffic patterns. No personal identifiers are stored. You can opt out of analytics by enabling Do Not Track in your browser or by using a browser extension.</li>
+      </ul>
+      <p>
+        We do not use advertising cookies, retargeting cookies or any tracking that follows you
+        across other websites.
+      </p>
+
+      <h2>Third-Party Services</h2>
+      <p>Our website makes use of the following third-party services, each with their own privacy policies:</p>
+      <ul>
+        <li><strong>Google Fonts</strong> — used to load typefaces. Google may log the request. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>.</li>
+        <li><strong>Bunny CDN / Bunny.net</strong> — used to deliver embedded video content. See <a href="https://bunny.net/privacy" target="_blank" rel="noopener">Bunny.net's privacy policy</a>.</li>
+      </ul>
+      <p>
+        We do not embed content from social media platforms (Facebook, Instagram, X/Twitter, TikTok)
+        and we do not use social login or social sharing buttons that track users.
+      </p>
+
+      <h2>Data Retention</h2>
+      <p>
+        Contact form messages are retained for as long as necessary to respond and for a reasonable
+        period thereafter in case of follow-up. Newsletter subscriber email addresses are retained
+        until you unsubscribe. Analytics data is retained in aggregated, anonymised form indefinitely;
+        raw log data is not retained beyond 90 days.
+      </p>
+
+      <h2>Your Rights</h2>
+      <p>Under applicable data protection law you have the right to:</p>
+      <ul>
+        <li>Request access to the personal data we hold about you.</li>
+        <li>Request correction of inaccurate data.</li>
+        <li>Request deletion of your data where we have no ongoing legitimate reason to retain it.</li>
+        <li>Object to or restrict our processing of your data.</li>
+        <li>Withdraw consent at any time, without affecting the lawfulness of prior processing.</li>
+        <li>Lodge a complaint with your national data protection authority.</li>
+      </ul>
+      <p>
+        To exercise any of these rights, please contact us using the details below. We will respond
+        within 30 days.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        If you have any questions about this privacy policy or about how we handle your data,
+        please use our <a href="/contact">contact form</a> and select <em>General Enquiry</em>
+        as the subject.
+      </p>
+      <p>
+        We may update this policy from time to time. The date at the top of this page reflects
+        when the policy was last revised. Continued use of the site after a revision constitutes
+        acceptance of the updated policy.
+      </p>
+
+    </div>
+  </div>
+</div>
+
+</BaseLayout>

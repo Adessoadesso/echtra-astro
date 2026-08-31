@@ -1,0 +1,305 @@
+---
+// src/layouts/BaseLayout.astro
+interface Props {
+  title:        string
+  description?: string
+  ogImage?:     string
+  backLabel?:   string
+  backHref?:    string
+  darkNav?:     boolean
+  fullNav?:     boolean
+}
+const {
+  title,
+  description = 'Curated bookable wildlife and nature experiences across Ireland, Scotland and wider Europe.',
+  ogImage     = '/images/categories/kylemore-abbey-galway-connemara-ireland-C2A7414-darren-mcloughlin-echtra-echtra.jpg',
+  backLabel   = '← Experiences',
+  backHref    = '/experiences',
+  darkNav     = false,
+  fullNav     = false,
+} = Astro.props
+const canonicalURL = new URL(Astro.url.pathname, Astro.site)
+const ogImageURL   = new URL(ogImage, Astro.site).toString()
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title} — Echtra Echtra</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonicalURL}>
+  <meta property="og:title" content={`${title} — Echtra Echtra`}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content="website">
+  <meta property="og:image" content={ogImageURL}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="800">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content={ogImageURL}>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/global.css">
+  <slot name="head" />
+</head>
+<body>
+
+{fullNav ? (
+  <!-- Full magazine nav — blog + homepage -->
+  <nav class="ee-nav-full" id="ee-nav">
+    <a href="/" class="ee-nav-full__logo">ECHTRA<span>·</span>ECHTRA</a>
+    <div class="ee-nav-full__links">
+      <a href="/blog/category/europe">Europe</a>
+      <a href="/blog/category/ireland">Ireland</a>
+      <a href="/blog/category/north-america">North America</a>
+      <a href="/blog/category/south-america">South America</a>
+      <a href="/blog/category/middle-east">Middle East</a>
+      <a href="/experiences" class="ee-nav-full__exp">Experiences →</a>
+    </div>
+    <button
+      type="button"
+      class="ee-nav-full__ham"
+      id="ee-nav-ham"
+      aria-label="Menu"
+      aria-expanded="false"
+      aria-controls="ee-mobile-menu"
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+) : (
+  <!-- Minimal nav — experience pages -->
+  <nav class={`ee-nav${darkNav ? ' is-dark' : ''}`} id="ee-nav">
+    <a href={backHref} class="ee-nav__back">{backLabel}</a>
+    <a href="/" class="ee-nav__logo">ECHTRA<span>·</span>ECHTRA</a>
+    <button
+      class="ee-nav__share"
+      onclick="navigator.share && navigator.share({title: document.title, url: window.location.href})"
+    >Share ↗</button>
+  </nav>
+)}
+
+<main>
+  <slot />
+</main>
+
+{fullNav ? (
+  <!-- Full footer — blog + homepage -->
+  <footer class="ee-footer-full">
+    <div class="ee-footer-full__top">
+      <div>
+        <a href="/" class="ee-footer-full__logo">ECHTRA<span>·</span>ECHTRA</a>
+        <p class="ee-footer-full__tag">Stories worth reading.<br>Places worth going.</p>
+      </div>
+      <div>
+        <div class="ee-footer-full__h">Destinations</div>
+        <nav class="ee-footer-full__links">
+          <a href="/blog/category/europe">Europe</a>
+          <a href="/blog/category/ireland">Ireland</a>
+          <a href="/blog/category/middle-east">Middle East</a>
+          <a href="/blog/category/north-america">North America</a>
+          <a href="/blog/category/south-america">South America</a>
+          <a href="/blog">All Stories</a>
+        </nav>
+      </div>
+      <div>
+        <div class="ee-footer-full__h">Experiences</div>
+        <nav class="ee-footer-full__links">
+          <a href="/experiences">Browse All</a>
+          <a href="/experiences/location/ireland">Ireland</a>
+          <a href="/experiences/location/causeway-coast">Causeway Coast</a>
+          <a href="/experiences/location/scotland">Scotland</a>
+          <a href="/experiences/location/usa">United States</a>
+        </nav>
+      </div>
+      <div>
+        <div class="ee-footer-full__h">About</div>
+        <nav class="ee-footer-full__links">
+          <a href="/about">About Echtra</a>
+          <a href="/contact">Contact</a>
+          <a href="/privacy">Privacy Policy</a>
+        </nav>
+      </div>
+    </div>
+    <div class="ee-footer-full__bot">
+      <span>© 2026 Echtra Echtra. All rights reserved.</span>
+      <span>Travel Stories · Honest Writing · Real Places</span>
+    </div>
+  </footer>
+) : (
+  <!-- Minimal footer — experience pages -->
+  <footer class="ee-footer">
+    <a href="/" class="ee-footer__logo">ECHTRA<span>·</span>ECHTRA</a>
+    <nav class="ee-footer__links">
+      <a href="/experiences">Experiences</a>
+      <a href="/experiences/location/ireland">Ireland</a>
+      <a href="/experiences/location/causeway-coast">Causeway Coast</a>
+      <a href="/experiences/location/scotland">Scotland</a>
+      <a href="/experiences/location/usa">United States</a>
+      <a href="/about">About</a>
+    </nav>
+  </footer>
+)}
+
+{darkNav && (
+  <script is:inline>
+    (function () {
+      var nav = document.getElementById('ee-nav')
+      if (!nav) return
+      window.addEventListener(
+        'scroll',
+        function () {
+          nav.classList.toggle('is-dark', window.scrollY <= 80)
+        },
+        { passive: true }
+      )
+    })()
+  </script>
+)}
+
+{fullNav && (
+  <>
+    <div class="ee-mobile-menu" id="ee-mobile-menu" hidden>
+      <button type="button" class="ee-mobile-menu__backdrop" id="ee-mobile-menu-backdrop" aria-label="Close menu" tabindex="-1"></button>
+      <div class="ee-mobile-menu__panel" role="dialog" aria-modal="true" aria-label="Site menu">
+        <div class="ee-mobile-menu__head">
+          <span class="ee-mobile-menu__title">Menu</span>
+          <button type="button" class="ee-mobile-menu__close" id="ee-mobile-menu-close" aria-label="Close menu">×</button>
+        </div>
+        <nav class="ee-mobile-menu__links" aria-label="Mobile navigation">
+          <a href="/blog/category/europe">Europe</a>
+          <a href="/blog/category/ireland">Ireland</a>
+          <a href="/blog/category/north-america">North America</a>
+          <a href="/blog/category/south-america">South America</a>
+          <a href="/blog/category/middle-east">Middle East</a>
+          <a href="/experiences" class="ee-mobile-menu__exp">Experiences →</a>
+        </nav>
+      </div>
+    </div>
+    <script is:inline>
+      (function () {
+        var nav = document.getElementById('ee-nav')
+        if (nav) {
+          window.addEventListener(
+            'scroll',
+            function () {
+              nav.classList.toggle('scrolled', window.scrollY > 80)
+            },
+            { passive: true }
+          )
+        }
+
+        function initMobileMenu() {
+          var ham = document.getElementById('ee-nav-ham')
+          var menu = document.getElementById('ee-mobile-menu')
+          var backdrop = document.getElementById('ee-mobile-menu-backdrop')
+          var closeBtn = document.getElementById('ee-mobile-menu-close')
+          if (!ham || !menu || !backdrop || ham.dataset.menuReady === '1') return
+          ham.dataset.menuReady = '1'
+
+          function setOpen(open) {
+            menu.classList.toggle('is-open', open)
+            if (open) {
+              menu.removeAttribute('hidden')
+            } else {
+              menu.setAttribute('hidden', '')
+            }
+            ham.setAttribute('aria-expanded', open ? 'true' : 'false')
+            document.body.classList.toggle('ee-menu-open', open)
+          }
+
+          ham.addEventListener('click', function (e) {
+            e.preventDefault()
+            setOpen(!menu.classList.contains('is-open'))
+          })
+
+          backdrop.addEventListener('click', function () {
+            setOpen(false)
+          })
+
+          if (closeBtn) {
+            closeBtn.addEventListener('click', function () {
+              setOpen(false)
+              ham.focus()
+            })
+          }
+
+          menu.querySelectorAll('.ee-mobile-menu__links a').forEach(function (link) {
+            link.addEventListener('click', function () {
+              setOpen(false)
+            })
+          })
+
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && menu.classList.contains('is-open')) setOpen(false)
+          })
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initMobileMenu)
+        } else {
+          initMobileMenu()
+        }
+      })()
+    </script>
+  </>
+)}
+
+<div
+  id="ee-cookie"
+  class="ee-cookie"
+  role="region"
+  aria-label="Cookie notice"
+  hidden
+>
+  <p class="ee-cookie__text">
+    We use cookies to improve the site and understand how it is used.
+    <a href="/privacy">Privacy</a>
+  </p>
+  <button type="button" class="ee-cookie__ok" id="ee-cookie-ok">OK</button>
+</div>
+
+<script is:inline>
+  (function () {
+    var KEY = 'echtra_cookie_notice'
+    var bar = document.getElementById('ee-cookie')
+    var btn = document.getElementById('ee-cookie-ok')
+    if (!bar || !btn) return
+    try {
+      if (localStorage.getItem(KEY) === '1') return
+    } catch (e) {}
+    bar.hidden = false
+    btn.addEventListener('click', function () {
+      try {
+        localStorage.setItem(KEY, '1')
+      } catch (e) {}
+      bar.hidden = true
+      window.dispatchEvent(new CustomEvent('echtra:cookies-accepted'))
+    })
+  })()
+</script>
+
+<!-- Default Statcounter code for Echtra Echtra (must be is:inline — do not bundle through Vite) -->
+<script is:inline>
+  var sc_project = 12810231;
+  var sc_invisible = 1;
+  var sc_security = "87264c67";
+  var sc_remove_link = 1;
+</script>
+<script is:inline src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript>
+  <div class="statcounter">
+    <img
+      class="statcounter"
+      src="https://c.statcounter.com/12810231/0/87264c67/1/"
+      alt="Web Analytics"
+      referrerpolicy="no-referrer-when-downgrade"
+    />
+  </div>
+</noscript>
+<!-- End of Statcounter Code -->
+
+</body>
+</html>

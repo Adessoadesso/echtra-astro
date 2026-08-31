@@ -1,0 +1,48 @@
+---
+interface Props {
+  name: string
+  size?: number
+}
+
+const { name, size = 40 } = Astro.props
+
+const initials = name
+  .split(' ')
+  .map(w => w[0])
+  .join('')
+  .slice(0, 2)
+  .toUpperCase()
+
+const fontSize = Math.round(size * 0.38)
+const borderWidth = size >= 56 ? 2 : 1.5
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox={`0 0 ${size} ${size}`}
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label={name}
+  style="flex-shrink:0;display:block"
+>
+  <circle
+    cx={size / 2}
+    cy={size / 2}
+    r={(size / 2) - borderWidth}
+    fill="#1A1412"
+    stroke="#B8922A"
+    stroke-width={borderWidth}
+  />
+  <text
+    x="50%"
+    y="50%"
+    dominant-baseline="central"
+    text-anchor="middle"
+    fill="#B8922A"
+    font-family="Cinzel, serif"
+    font-size={fontSize}
+    font-weight="400"
+    letter-spacing="0.05em"
+  >{initials}</text>
+</svg>

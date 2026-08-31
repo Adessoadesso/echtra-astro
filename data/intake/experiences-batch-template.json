@@ -1,0 +1,56 @@
+[
+  {
+    "title": "Experience title",
+    "operatorName": "Operator name",
+    "slug": "experience-slug",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": ["ireland"],
+    "categories": ["Boat Tour", "Eco Tour"],
+    "priceFrom": 50,
+    "priceCurrency": "EUR",
+    "priceDisplay": "From €50 per person",
+    "priceExtra": "Optional price context",
+    "duration": "2.5 hours",
+    "groupSize": "Up to 12",
+    "season": "April to October",
+    "meetingPoint": "Portmagee Marina, County Kerry",
+    "languages": "English",
+    "operatorWebsite": "https://example.com",
+    "operatorContact": "info@example.com",
+    "externalBookingUrl": "https://example.com/booking",
+    "operatorTourBookingUrl": "https://example.com/tour-page",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "cancellationPolicy": "Free cancellation up to 48 hours before",
+    "imageRights": false,
+    "echtraPick": false,
+    "verified": false,
+    "heroChips": ["Family Friendly", "Coastal Views"],
+    "whatsIncluded": ["Boat tour", "Safety briefing"],
+    "notIncluded": ["Island landing", "Food and drink"],
+    "highlights": [
+      {
+        "title": "Highlight title",
+        "description": "Highlight description"
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "PLACE_ID_HERE",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Optional place name"
+      }
+    ],
+    "dateContacted": "2026-04-07",
+    "contactResponse": "pending",
+    "internalNotes": "Private notes for admin only",
+    "editorialNote": "Optional public editorial note",
+    "pullQuote": "Optional pull quote",
+    "sortOrder": 1,
+    "body": "Main body copy for the experience page."
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "name": "echtra-astro",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist",
+    "preview": "astro preview",
+    "sync:intake": "node scripts/sync-intake-json.mjs",
+    "import:intake": "node scripts/import-experience-intake.mjs",
+    "report:multiday": "node scripts/report-multi-day.mjs",
+    "export:contacts": "node scripts/export-experience-contacts.mjs",
+    "seed:usa": "node scripts/seed-usa-festival-experiences.mjs",
+    "pipeline:intake": "python scripts/intake_pipeline.py --auto",
+    "pipeline:intake:overwrite": "python scripts/intake_pipeline.py --auto --overwrite"
+  },
+  "dependencies": {
+    "@astrojs/react": "^5.0.2",
+    "@astrojs/sitemap": "^3.7.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "astro": "^6.1.1",
+    "marked": "^17.0.5",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "pagefind": "^1.4.0",
+    "typescript": "^5.0.0"
+  }
+}

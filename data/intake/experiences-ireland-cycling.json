@@ -1,0 +1,166 @@
+[
+  {
+    "title": "Cycling Connemara — Self-Guided & Guided Tours with Green Marble",
+    "operatorName": "Green Marble Cycle Tours",
+    "slug": "green-marble-cycle-tours-connemara-wild-atlantic-way",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Ireland",
+      "Galway",
+      "Connemara"
+    ],
+    "categories": [
+      "Cycling",
+      "Multi-Day"
+    ],
+    "priceFrom": 1650,
+    "priceCurrency": "EUR",
+    "priceDisplay": "From €1,650 for a 7-night self-guided tour",
+    "priceExtra": "E-bikes available; guided tours also offered",
+    "duration": "3–8 days",
+    "groupSize": "Couples, small groups, families",
+    "season": "Spring–Autumn (March–October)",
+    "meetingPoint": "Galway City",
+    "languages": "English",
+    "operatorWebsite": "https://greenmarblecycletours.com",
+    "operatorContact": "",
+    "externalBookingUrl": "https://greenmarblecycletours.com",
+    "operatorTourBookingUrl": "https://greenmarblecycletours.com",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": false,
+    "verified": false,
+    "imageRights": false,
+    "heroChips": [
+      "Connemara",
+      "Wild Atlantic Way",
+      "E-bikes Available"
+    ],
+    "whatsIncluded": [
+      "Quality bikes or e-bikes",
+      "GPX route files",
+      "Accommodation bookings",
+      "Luggage transfers",
+      "Route notes and highlights"
+    ],
+    "notIncluded": [
+      "Flights",
+      "Evening meals (some packages include)"
+    ],
+    "highlights": [
+      {
+        "title": "Connemara's backroads and hidden laneways",
+        "description": "Green Marble's routes are designed around quiet country lanes and off-the-beaten-track roads that reveal a Connemara most visitors never see."
+      },
+      {
+        "title": "Aran Islands day excursion",
+        "description": "Several itineraries include a day cycling on the Aran Islands — some of the most remarkable cycling terrain in Ireland, with ancient stone forts and Atlantic light."
+      },
+      {
+        "title": "Full support even on self-guided trips",
+        "description": "Despite being self-guided, you have full support on call — accommodation pre-booked, luggage transferred ahead, and GPS files ready to go from day one."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "[]",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Connemara National Park, Galway"
+      }
+    ],
+    "dateContacted": "",
+    "contactResponse": "pending",
+    "internalNotes": "Transparent pricing, strong reviews, Galway-based. Also runs Kerry guided tours. E-bike option broadens the audience. Long-running well-established operator.",
+    "sortOrder": 10,
+    "cancellationPolicy": "",
+    "editorialNote": "",
+    "pullQuote": "Your routes took advantage of local knowledge of the backroads and lanes — resulting in simply beautiful cycling.",
+    "body": "",
+    "isPublished": false
+  },
+  {
+    "title": "Cycling Donegal — Self-Guided E-Bike Tours of the Wild Coast",
+    "operatorName": "Ireland by Bike",
+    "slug": "ireland-by-bike-donegal-coastal-e-bike-tours",
+    "operatorType": "editorial",
+    "operatorStatus": "active",
+    "listingVisibility": "preview",
+    "locations": [
+      "Ireland",
+      "Donegal"
+    ],
+    "categories": [
+      "Cycling",
+      "Multi-Day"
+    ],
+    "priceFrom": 0,
+    "priceCurrency": "EUR",
+    "priceDisplay": "Contact for current pricing",
+    "priceExtra": "One-day and multi-day options",
+    "duration": "1–7 days",
+    "groupSize": "Solo, couples, small groups",
+    "season": "Year-round",
+    "meetingPoint": "Donegal Town",
+    "languages": "English",
+    "operatorWebsite": "https://www.irelandbybike.com",
+    "operatorContact": "",
+    "externalBookingUrl": "https://www.irelandbybike.com",
+    "operatorTourBookingUrl": "https://www.irelandbybike.com",
+    "commercialModel": "free-editorial",
+    "isBookable": false,
+    "bookingCalendarEnabled": false,
+    "echtraPick": false,
+    "verified": false,
+    "imageRights": false,
+    "heroChips": [
+      "Donegal",
+      "E-bikes",
+      "Sliabh Liag"
+    ],
+    "whatsIncluded": [
+      "E-bike hire",
+      "GPS route files",
+      "Accommodation bookings",
+      "Luggage transfers"
+    ],
+    "notIncluded": [
+      "Flights",
+      "Some meals"
+    ],
+    "highlights": [
+      {
+        "title": "Sliabh Liag — Europe's highest accessible sea cliffs",
+        "description": "Several itineraries include Sliabh Liag, where sea cliffs plunge nearly 600 metres into the Atlantic — a defining moment in any Donegal cycling trip."
+      },
+      {
+        "title": "Truly quiet back roads",
+        "description": "Operator Séamus has mapped routes across Donegal's least-trafficked roads — the kind of lanes where you might meet more sheep than cars in an entire day's cycling."
+      },
+      {
+        "title": "One-day cruise ship excursions",
+        "description": "Ireland by Bike also runs one-day e-bike tours timed for cruise ship arrivals in Killybegs — a nimble, well-reviewed product for visitors with limited time."
+      }
+    ],
+    "gttdActive": false,
+    "gttdPlaceIds": [
+      {
+        "placeId": "[]",
+        "relationType": "RELATION_TYPE_NEAR",
+        "placeName": "Sliabh Liag, County Donegal"
+      }
+    ],
+    "dateContacted": "",
+    "contactResponse": "pending",
+    "internalNotes": "Family-run by Séamus and Nóra. Strong solo traveller reviews. One-day cruise tour product is interesting for Echtra — quick bookable experience, high demand. Covers Donegal well.",
+    "sortOrder": 11,
+    "cancellationPolicy": "",
+    "editorialNote": "",
+    "pullQuote": "The roads are quiet, the views are vast, and the only thing on the schedule is the next headland.",
+    "body": "",
+    "isPublished": false
+  }
+]

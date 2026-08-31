@@ -1,0 +1,369 @@
+---
+// src/pages/experiences/index.astro
+// All experiences — searchable via Pagefind, filterable by location and category
+
+import { getCollection } from 'astro:content'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import ExperienceCard from '../../components/ExperienceCard.astro'
+
+// All active experiences sorted by echtraPick first, then sortOrder
+const allExp = await getCollection('experiences', e =>
+  e.data.operatorStatus === 'active' &&
+  (e.data.listingVisibility ?? 'public') === 'public'
+)
+const experiences = allExp.sort((a, b) => {
+  if (a.data.echtraPick && !b.data.echtraPick) return -1
+  if (!a.data.echtraPick && b.data.echtraPick) return 1
+  return a.data.sortOrder - b.data.sortOrder
+})
+
+// All locations that have at least one experience
+const allLocs = await getCollection('locations')
+const locationsWithExp = allLocs
+  .filter(loc => experiences.some(e => e.data.locations.includes(loc.id)))
+  .sort((a, b) => a.data.sortOrder - b.data.sortOrder)
+
+// All unique categories
+const categorySet = new Set<string>()
+experiences.forEach(e => e.data.categories.forEach(c => categorySet.add(c)))
+const categories = [...categorySet].sort()
+---
+
+<BaseLayout
+  title="All Experiences"
+  description="Curated bookable wildlife and nature experiences across Ireland, Scotland, the United States, and wider Europe."
+  backLabel="← Home"
+  backHref="/"
+>
+
+  <!-- ══════ PAGE HEADER ══════ -->
+  <div class="ee-archive-header">
+    <div class="ee-archive-header__inner">
+
+      <!-- Pagefind search -->
+      <div id="search" class="ee-search"></div>
+
+      <p class="ee-eyebrow">All Experiences</p>
+      <h1 class="ee-archive-title">
+        Wildlife &amp;<br>Nature Experiences
+      </h1>
+      <p class="ee-archive-desc">
+        Private and small‑group days out across Ireland, Scotland, the United States, and wider Europe,
+        chosen for places where the landscape, wildlife and guiding are worth the journey.
+      </p>
+    </div>
+  </div>
+
+  <!-- ══════ FILTERS ══════ -->
+  <div class="ee-filters" id="ee-filters">
+    <div class="ee-filters__inner">
+
+      <!-- Location filters -->
+      <div class="ee-filter-group">
+        <span class="ee-filter-label">Where</span>
+        <button
+          class="ee-filter-btn is-active"
+          data-filter="location"
+          data-value=""
+          onclick="filterExperiences(this)"
+        >
+          All
+        </button>
+        {locationsWithExp.map(loc => (
+          <button
+            class="ee-filter-btn"
+            data-filter="location"
+            data-value={loc.id}
+            onclick="filterExperiences(this)"
+          >
+            {loc.data.name}
+          </button>
+        ))}
+      </div>
+
+      <!-- Category filters -->
+      <div class="ee-filter-group">
+        <span class="ee-filter-label">Type</span>
+        {categories.map(cat => (
+          <button
+            class="ee-filter-btn"
+            data-filter="category"
+            data-value={cat}
+            onclick="filterExperiences(this)"
+          >
+            {cat.replace(/-/g, ' ')}
+          </button>
+        ))}
+      </div>
+
+      <!-- Result count -->
+      <div class="ee-filter-count" id="ee-filter-count">
+        {experiences.length} experiences
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════ EXPERIENCE GRID ══════ -->
+  <div class="ee-grid" id="ee-grid" style="background:var(--cream)">
+    {experiences.map(exp => (
+      <div
+        class="ee-grid-item"
+        data-locations={exp.data.locations.join(',')}
+        data-categories={exp.data.categories.join(',')}
+      >
+        <ExperienceCard
+          slug={exp.id}
+          title={exp.data.title}
+          operatorName={exp.data.operatorName}
+          priceFrom={exp.data.priceFrom}
+          priceCurrency={exp.data.priceCurrency}
+          priceDisplay={exp.data.priceDisplay}
+          duration={exp.data.duration}
+          season={exp.data.season}
+          heroImage={exp.data.heroImage}
+          echtraPick={exp.data.echtraPick}
+          verified={exp.data.verified}
+          isPreview={exp.data.listingVisibility === 'preview'}
+          isBookable={exp.data.isBookable}
+          externalBookingUrl={exp.data.externalBookingUrl}
+          categories={exp.data.categories}
+        />
+      </div>
+    ))}
+  </div>
+
+  <!-- No results message -->
+  <div id="ee-no-results" style="display:none;padding:80px;text-align:center;font-family:var(--ff-body);font-size:1.2rem;color:var(--ink-mid)">
+    No experiences match those filters.
+    <button
+      onclick="clearFilters()"
+      style="display:block;margin:16px auto 0;font-family:var(--ff-ui);font-size:0.65rem;color:var(--teal);background:none;border:none;cursor:pointer;letter-spacing:0.1em;text-transform:uppercase"
+    >
+      Clear filters →
+    </button>
+  </div>
+
+  <!-- ══════ LOCATION DESTINATION GRID ══════ -->
+  <div class="ee-destinations">
+    <div class="ee-destinations__inner">
+      <p class="ee-eyebrow">Destination Guides</p>
+      <h2 class="ee-destinations__title">Explore by destination</h2>
+      <div class="ee-destinations__grid">
+        {locationsWithExp.map(loc => (
+          <a
+            href={`/experiences/location/${loc.id}`}
+            class="ee-destination-card"
+            style={loc.data.heroImage
+              ? `background-image:url(${loc.data.heroImage})`
+              : 'background:var(--dark)'}
+          >
+            <div class="ee-destination-card__overlay"></div>
+            <div class="ee-destination-card__content">
+              <h3>{loc.data.name}</h3>
+              {loc.data.subtitle && <p>{loc.data.subtitle}</p>}
+              <span class="ee-destination-card__cta">View Guide →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+
+</BaseLayout>
+
+<!-- ══════ CLIENT-SIDE FILTER SCRIPT ══════ -->
+<script>
+  // Active filters state
+  const filters = { location: '', category: '' }
+
+  function filterExperiences(btn: HTMLButtonElement) {
+    const filterType = btn.dataset.filter as 'location' | 'category'
+    const value = btn.dataset.value ?? ''
+
+    // Toggle — if already active, clear it
+    if (filters[filterType] === value) {
+      filters[filterType] = ''
+    } else {
+      filters[filterType] = value
+    }
+
+    // Update button active states
+    document.querySelectorAll(`[data-filter="${filterType}"]`).forEach(b => {
+      b.classList.toggle('is-active',
+        (b as HTMLButtonElement).dataset.value === filters[filterType]
+      )
+    })
+
+    applyFilters()
+  }
+
+  function applyFilters() {
+    const items = document.querySelectorAll<HTMLElement>('.ee-grid-item')
+    let visible = 0
+
+    items.forEach(item => {
+      const locations  = item.dataset.locations  ?? ''
+      const categories = item.dataset.categories ?? ''
+
+      const locationMatch = !filters.location ||
+        locations.split(',').includes(filters.location)
+      const categoryMatch = !filters.category ||
+        categories.split(',').includes(filters.category)
+
+      const show = locationMatch && categoryMatch
+      item.style.display = show ? 'block' : 'none'
+      if (show) visible++
+    })
+
+    // Update count
+    const countEl = document.getElementById('ee-filter-count')
+    if (countEl) {
+      countEl.textContent = `${visible} experience${visible !== 1 ? 's' : ''}`
+    }
+
+    // No results message
+    const noResults = document.getElementById('ee-no-results')
+    if (noResults) {
+      noResults.style.display = visible === 0 ? 'block' : 'none'
+    }
+  }
+
+  function clearFilters() {
+    filters.location = ''
+    filters.category = ''
+    document.querySelectorAll('.ee-filter-btn').forEach(btn => {
+      btn.classList.remove('is-active')
+      if ((btn as HTMLButtonElement).dataset.value === '') {
+        btn.classList.add('is-active')
+      }
+    })
+    applyFilters()
+  }
+
+  // Expose to onclick handlers
+  (window as any).filterExperiences = filterExperiences;
+  (window as any).clearFilters = clearFilters;
+</script>
+
+<!-- Pagefind: `npm run build` runs `pagefind --site dist` (see package.json). In dev, index may be missing until you run a build once. -->
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css" onerror="this.remove()" />
+<script type="module">
+  const searchEl = document.getElementById('search')
+  async function initPagefind() {
+    if (!searchEl) return
+    try {
+      await import('/pagefind/pagefind-ui.js')
+      const UI = globalThis.PagefindUI
+      if (typeof UI === 'function') {
+        new UI({
+          element: '#search',
+          showSubResults: false,
+          resetStyles: false,
+        })
+      } else {
+        searchEl.style.display = 'none'
+      }
+    } catch {
+      searchEl.style.display = 'none'
+    }
+  }
+  initPagefind()
+</script>
+
+<style>
+/* Archive header */
+.ee-archive-header {
+  background: white;
+  padding: 120px 5vw 60px;
+  border-bottom: 1px solid var(--rule);
+}
+.ee-archive-header__inner { max-width: 900px; }
+.ee-archive-title {
+  font-family: var(--ff-disp);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 400; line-height: 1.05;
+  color: var(--ink); margin-bottom: 16px;
+}
+.ee-archive-desc {
+  font-family: var(--ff-body); font-size: 1.2rem;
+  font-weight: 300; line-height: 1.8;
+  color: var(--ink-mid); max-width: 600px;
+}
+
+/* Search */
+.ee-search {
+  margin-bottom: 32px;
+  max-width: 500px;
+}
+
+/* Filter count */
+.ee-filter-count {
+  margin-left: auto;
+  font-family: var(--ff-ui); font-size: 0.62rem;
+  color: var(--ink-lt); letter-spacing: 0.06em;
+}
+
+/* Grid item wrapper — needed for JS show/hide */
+.ee-grid-item { display: block; }
+
+/* Destinations section */
+.ee-destinations {
+  background: white;
+  padding: 80px 5vw;
+  border-top: 1px solid var(--rule);
+}
+.ee-destinations__inner { max-width: 1400px; margin: 0 auto; }
+.ee-destinations__title {
+  font-family: var(--ff-disp);
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  font-weight: 400; color: var(--ink); margin-bottom: 32px;
+}
+.ee-destinations__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+.ee-destination-card {
+  position: relative; overflow: hidden;
+  aspect-ratio: 3/2;
+  background-size: cover; background-position: center;
+  background-color: var(--dark);
+  display: block;
+}
+.ee-destination-card__overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(26,20,18,0.8) 0%, transparent 60%);
+  transition: background 0.3s;
+}
+.ee-destination-card:hover .ee-destination-card__overlay {
+  background: linear-gradient(to top, rgba(26,20,18,0.9) 0%, rgba(26,20,18,0.2) 60%);
+}
+.ee-destination-card__content {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 20px;
+}
+.ee-destination-card__content h3 {
+  font-family: var(--ff-disp); font-size: 1rem;
+  font-weight: 400; color: white; letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+.ee-destination-card__content p {
+  font-family: var(--ff-body); font-size: 0.85rem;
+  font-style: italic; color: rgba(255,255,255,0.5);
+  margin-bottom: 6px;
+}
+.ee-destination-card__cta {
+  font-family: var(--ff-ui); font-size: 0.6rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--gold);
+}
+
+@media (max-width: 1024px) {
+  .ee-destinations__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .ee-destinations__grid { grid-template-columns: 1fr 1fr; }
+  .ee-archive-header { padding: 100px 5vw 40px; }
+}
+</style>
