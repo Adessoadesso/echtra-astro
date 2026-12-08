@@ -1,15 +1,16 @@
 ---
-title: "Venice, Before It Fills"
-deck: "In the early morning, Venice feels less like a destination than a space waiting to be used."
-author: "Darren McLoughlin"
-date: "2026-04-30"
-category: "italy"
+title: Venice, Before It Fills
+deck: In the early morning, Venice feels less like a destination than a space
+  waiting for you.
+author: Darren McLoughlin
+date: 2026-04-30
+category: italy
 tags:
-  - "Venice"
-  - "Photography"
-  - "Italy"
-  - "Mediterranean"
-heroImage: "/images/venice/st-marks-square-fog.svg"
+  - Venice
+  - Photography
+  - Italy
+  - Mediterranean
+heroImage: /images/venice/st-marks-square-fog.svg
 heroFullWidth: false
 featured: false
 ---
