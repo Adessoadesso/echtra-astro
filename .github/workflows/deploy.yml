@@ -1,24 +1,57 @@
 name: Build and deploy
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      confirm_production:
+        description: Confirm that this build should be uploaded to cPanel production
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
 
 concurrency:
-  group: deploy-main
-  cancel-in-progress: true
+  group: echtra-production-deploy
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
+    if: github.ref == 'refs/heads/main' && inputs.confirm_production
     runs-on: ubuntu-latest
 
     steps:
+      - name: Validate deployment configuration
+        shell: bash
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_REMOTE_DIR: ${{ secrets.FTP_REMOTE_DIR }}
+        run: |
+          for name in FTP_SERVER FTP_USERNAME FTP_PASSWORD FTP_REMOTE_DIR; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Required Actions secret is missing: ${name}"
+              exit 1
+            fi
+          done
+
+          if [[ "$FTP_REMOTE_DIR" != */ ]]; then
+            echo "::error::FTP_REMOTE_DIR must end with a slash."
+            exit 1
+          fi
+
+          if [[ "/$FTP_REMOTE_DIR/" =~ (^|/)\.\.(/|$) ]]; then
+            echo "::error::FTP_REMOTE_DIR must not contain parent-directory segments."
+            exit 1
+          fi
+
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -32,12 +65,46 @@ jobs:
           PUBLIC_WEB3FORMS_ACCESS_KEY: ${{ secrets.PUBLIC_WEB3FORMS_ACCESS_KEY }}
           PUBLIC_PANORAMIC_BOOKING_API: ${{ secrets.PUBLIC_PANORAMIC_BOOKING_API }}
 
-      - name: Deploy to cPanel (FTP)
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.6
+      - name: Prepare upload payload and rollback page manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p deploy-payload/site
+          cp -a dist/. deploy-payload/site/
+          # cPanel Directory Privacy writes this server-owned file. Keep its
+          # production version intact instead of uploading the local placeholder.
+          rm -f deploy-payload/site/admin/.htaccess
+          find deploy-payload/site -type f -name '*.html' -printf '%P\n' |
+            LC_ALL=C sort > deploy-payload/page-manifest.txt
+
+      - name: Save deployable site for rollback
+        uses: actions/upload-artifact@v6
+        with:
+          name: echtra-site-${{ github.sha }}
+          path: |
+            deploy-payload/site/
+            deploy-payload/page-manifest.txt
+          if-no-files-found: error
+          retention-days: 90
+          include-hidden-files: true
+
+      - name: Upload to cPanel over FTPS (upload only)
+        uses: dennisameling/ftp-upload-action@e2142e7e9feee4589fa71cbedafb293001ad59a1
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: dist/
-          server-dir: ${{ secrets.FTP_REMOTE_DIR }}
-          dangerous-clean-slate: false
+          port: 21
+          secure: true
+          local_dir: deploy-payload/site/
+          server_dir: ${{ secrets.FTP_REMOTE_DIR }}
+
+      - name: Verify production pages
+        shell: bash
+        run: |
+          base='https://echtraechtra.com'
+          for path in / /sitemap-index.xml /experiences/panoramic-ireland-causeway-coast/; do
+            echo "Checking ${path}"
+            curl --fail --silent --show-error --retry 4 --retry-delay 3 --retry-all-errors \
+              "${base}${path}" --output /dev/null
+          done

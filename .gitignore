@@ -14,3 +14,12 @@ Thumbs.db
 # Local scratch / downloads
 live-*.html
 live-global.css
+
+# Potentially sensitive business export; retain locally but never commit
+data/exports/experiences.csv
+
+# cPanel Directory Privacy owns this file; never commit its local placeholder
+public/admin/.htaccess
+
+# Disposable payload prepared by the deploy workflow
+deploy-payload/

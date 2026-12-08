@@ -1,7 +1,7 @@
 # Decap CMS configuration for Echtra Echtra
 #
 # Production (https://echtraechtra.com/admin/):
-#   Log in with GitHub. One-time OAuth setup — see README "Decap CMS (production)".
+#   Log in with GitHub via Cloudflare Worker OAuth — see workers/decap-oauth/README.md
 #
 # Local development:
 #   1. Repo root:        npx decap-server          (default proxy http://localhost:8081)
@@ -14,10 +14,15 @@ backend:
   name: github
   repo: Adessoadesso/echtra-astro
   branch: main
+  auth_scope: repo
+  base_url: https://echtra-decap-auth.dmclfoto.workers.dev
+  auth_endpoint: auth
 
-# Local dev only — ignored on production when decap-server is not reachable; CMS falls back to github backend.
-local_backend:
-  url: http://127.0.0.1:8081/api/v1
+publish_mode: editorial_workflow
+
+# For local editing: run `npx decap-server` from repo root, then temporarily add:
+#   local_backend:
+#     url: http://127.0.0.1:8081/api/v1
 
 # Media and Astro: uploads MUST go under public/ (repo root), never under src/.
 # - media_folder  = disk path relative to repo root → e.g. public/images/blog
@@ -43,7 +48,6 @@ collections:
     media_folder: public/images/blog
     public_folder: /images/blog
     summary: "{{title}} — {{date}}"
-    sortable_fields: [date, title, author]
     view_filters:
       - label: Featured
         field: featured
@@ -161,7 +165,6 @@ collections:
     media_folder: public/images/locations
     public_folder: /images/locations
     summary: "{{name}} — {{subtitle}}"
-    sortable_fields: [sortOrder, name]
     view_filters:
       - label: Has original photography
         field: hasPersonalPhotography
@@ -318,7 +321,6 @@ collections:
     media_folder: public/images/experiences
     public_folder: /images/experiences
     summary: "{{operatorName}} — {{title}} ({{operatorStatus}})"
-    sortable_fields: [sortOrder, operatorName, title, operatorStatus]
     view_filters:
       - label: Active
         field: operatorStatus

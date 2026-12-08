@@ -10,6 +10,7 @@
     "import:intake": "node scripts/import-experience-intake.mjs",
     "report:multiday": "node scripts/report-multi-day.mjs",
     "export:contacts": "node scripts/export-experience-contacts.mjs",
+    "export:experiences": "node scripts/export-experiences-csv.mjs",
     "seed:usa": "node scripts/seed-usa-festival-experiences.mjs",
     "pipeline:intake": "python scripts/intake_pipeline.py --auto",
     "pipeline:intake:overwrite": "python scripts/intake_pipeline.py --auto --overwrite"

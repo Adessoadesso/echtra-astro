@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Echtra Echtra — Content Manager</title>
+    <style>
+      #cms-error {
+        display: none;
+        font: 14px/1.5 system-ui, sans-serif;
+        margin: 1rem;
+        padding: 1rem;
+        border: 1px solid #c00;
+        background: #fff5f5;
+        color: #600;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="cms-error" role="alert"></div>
+    <div id="nc-root"></div>
+    <script>
+      (function () {
+        var box = document.getElementById('cms-error');
+        function show(msg) {
+          box.style.display = 'block';
+          box.textContent = msg;
+        }
+        window.addEventListener('error', function (e) {
+          show('CMS error: ' + (e.message || 'unknown'));
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+          show('CMS error: ' + (e.reason && e.reason.message ? e.reason.message : String(e.reason)));
+        });
+      })();
+    </script>
+    <script src="https://unpkg.com/decap-cms@3.4.0/dist/decap-cms.js"></script>
+  </body>
+</html>

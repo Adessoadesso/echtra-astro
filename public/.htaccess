@@ -1,0 +1,67 @@
+# Apache rules for echtraechtra.com (static Astro + Decap CMS)
+
+# Decap CMS requires config.yml to be served as YAML (not missing Content-Type).
+AddType text/yaml .yml .yaml
+
+# Origin-only Referer on cross-origin navigations (matches panoramicireland).
+# Pairs with BaseLayout outbound-link script that strips noreferrer.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Block PHP / PHAR execution (mitigate common RCE droppers on shared hosting).
+RewriteRule \.(?:php[0-9]*|phtml|pht|phar)(?:/|$) - [F,L,NC]
+
+# Legacy WordPress-style redirect sends /admin/ → /blog/admin/ (404). Undo it.
+RewriteRule ^blog/admin/?(.*)$ /admin/$1 [R=301,L]
+
+# Let /admin/ serve index.html and config.yml without further rewrites.
+RewriteRule ^admin/ - [L]
+</IfModule>
+
+# Allow Let's Encrypt / SSL DCV challenges without Cloudflare IP check.
+SetEnvIf Request_URI "^/\.well-known/(acme-challenge|pki-validation)/" allow_dcv
+
+# Origin only accepts Cloudflare, this server, and loopback (site sits behind CF proxy).
+# Server IP: 217.115.119.32 — update if hosting IP changes.
+<RequireAny>
+    # Cloudflare IPv4
+    Require expr "%{CONN_REMOTE_ADDR} -ipmatch '103.21.244.0/22'"
+    Require expr "%{CONN_REMOTE_ADDR} -ipmatch '103.22.200.0/22'"
+    Require expr "%{CONN_REMOTE_ADDR} -ipmatch '103.31.4.0/22'"
+    Require expr "%{CONN_REMOTE_ADDR} -ipmatch '104.16.0.0/13'"
+    Require expr "%{CONN_REMOTE_ADDR} -ipmatch '104.24.0.0/14'"
+    Require expr "%{CONN_REMOTE_ADDR} -ipmatch '108.162.192.0/18'"
+    Require expr "%{CONN_REMOTE_ADDR} -ipmatch '131.0.72.0/22'"
+    Require expr "%{CONN_REMOTE_ADDR} -ipmatch '141.101.64.0/18'"
+    Require expr "%{CONN_REMOTE_ADDR} -ipmatch '162.158.0.0/15'"
+    Require expr "%{CONN_REMOTE_ADDR} -ipmatch '172.64.0.0/13'"
+    Require expr "%{CONN_REMOTE_ADDR} -ipmatch '173.245.48.0/20'"
+    Require expr "%{CONN_REMOTE_ADDR} -ipmatch '188.114.96.0/20'"
+    Require expr "%{CONN_REMOTE_ADDR} -ipmatch '190.93.240.0/20'"
+    Require expr "%{CONN_REMOTE_ADDR} -ipmatch '197.234.240.0/22'"
+    Require expr "%{CONN_REMOTE_ADDR} -ipmatch '198.41.128.0/17'"
+
+    # Cloudflare IPv6
+    Require expr "%{CONN_REMOTE_ADDR} -ipmatch '2400:cb00::/32'"
+    Require expr "%{CONN_REMOTE_ADDR} -ipmatch '2606:4700::/32'"
+    Require expr "%{CONN_REMOTE_ADDR} -ipmatch '2803:f800::/32'"
+    Require expr "%{CONN_REMOTE_ADDR} -ipmatch '2405:b500::/32'"
+    Require expr "%{CONN_REMOTE_ADDR} -ipmatch '2405:8100::/32'"
+    Require expr "%{CONN_REMOTE_ADDR} -ipmatch '2a06:98c0::/29'"
+    Require expr "%{CONN_REMOTE_ADDR} -ipmatch '2c0f:f248::/32'"
+
+    # This server and loopback
+    Require expr "%{CONN_REMOTE_ADDR} -ipmatch '127.0.0.1'"
+    Require expr "%{CONN_REMOTE_ADDR} -ipmatch '::1'"
+    Require expr "%{CONN_REMOTE_ADDR} -ipmatch '217.115.119.32'"
+
+    Require env allow_dcv
+</RequireAny>
+
+DirectoryIndex index.html index.htm

@@ -360,7 +360,7 @@ const seasons = [
                     <ul class="loc-stay-list loc-stay-list--nested">
                       {staysGrouped.map.get(region)!.map(stay => (
                         <li class="loc-stay">
-                          <a class="loc-stay__link" href={stay.url} target="_blank" rel="noopener noreferrer">
+                          <a class="loc-stay__link" href={stay.url} target="_blank" rel="noopener">
                             <span class="loc-stay__name">{stay.name}</span>
                             {stay.area && <span class="loc-stay__area">{stay.area}</span>}
                           </a>
@@ -375,7 +375,7 @@ const seasons = [
               <ul class="loc-stay-list">
                 {staysList.map(stay => (
                   <li class="loc-stay">
-                    <a class="loc-stay__link" href={stay.url} target="_blank" rel="noopener noreferrer">
+                    <a class="loc-stay__link" href={stay.url} target="_blank" rel="noopener">
                       <span class="loc-stay__name">{stay.name}</span>
                       {stay.area && <span class="loc-stay__area">{stay.area}</span>}
                     </a>

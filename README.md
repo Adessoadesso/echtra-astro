@@ -165,18 +165,18 @@ your-server/public_html/
 
 Or point your domain directly at the `dist/` folder.
 
-### Automatic deploy (GitHub Actions)
+### Production deploy (GitHub Actions)
 
-Pushes to `main` run `.github/workflows/deploy.yml`: `npm ci` → `npm run build` → upload `dist/` to your server via FTP.
+`.github/workflows/deploy.yml` is currently manual-only. From `main`, run **Actions → Build and deploy → Run workflow** and enable the production confirmation. It checks the required FTP configuration before building, saves the upload payload and page manifest as a rollback artifact, uploads over FTPS without deleting remote files, then checks the homepage, sitemap, and a representative experience URL. The workflow preserves cPanel-managed `admin/.htaccess`. Pushes to `main` do not deploy automatically.
 
 **Repository secrets** (GitHub → Settings → Secrets and variables → Actions):
 
 | Secret | Example | Purpose |
 |---|---|---|
 | `FTP_SERVER` | `ftp.echtraechtra.com` | cPanel FTP host |
-| `FTP_USERNAME` | your cPanel user | FTP login |
-| `FTP_PASSWORD` | •••••••• | FTP password |
-| `FTP_REMOTE_DIR` | `public_html/` | Remote folder that should receive the *contents* of `dist/` (trailing slash) |
+| `FTP_USERNAME` | dedicated cPanel FTP user | FTP login, restricted to this site's document root |
+| `FTP_PASSWORD` | set in GitHub; never commit | FTP password |
+| `FTP_REMOTE_DIR` | verified cPanel FTP path | Remote folder receiving the *contents* of `dist/` (must end in `/`) |
 
 Optional build-time secrets (only if you want to override defaults in CI):
 
@@ -185,26 +185,45 @@ Optional build-time secrets (only if you want to override defaults in CI):
 | `PUBLIC_WEB3FORMS_ACCESS_KEY` | Contact form key |
 | `PUBLIC_PANORAMIC_BOOKING_API` | Booking API origin |
 
-You can also trigger a deploy manually: **Actions → Build and deploy → Run workflow**.
+Confirm the cPanel document root and the FTP account's starting directory before setting `FTP_REMOTE_DIR`. The upload-only deployment overwrites matching files but retains server-only files, including older hashed assets and media. It transfers the full build each time.
 
 ---
 
 ## Decap CMS (production)
 
-Content editor: **https://echtraechtra.com/admin/** — log in with GitHub.
+Content editor: **https://echtraechtra.com/admin/index.html** — log in with GitHub.
 
-### One-time OAuth setup
+### OAuth (Cloudflare Worker)
 
-Decap uses GitHub to commit content. Authentication is handled by Netlify’s free OAuth proxy (no Netlify hosting required).
+The site is on cPanel, not Netlify. GitHub login uses **`workers/decap-oauth`**:
 
-1. **GitHub OAuth app** — [github.com/settings/developers](https://github.com/settings/developers) → New OAuth App:
-   - **Homepage URL:** `https://echtraechtra.com/admin/`
-   - **Authorization callback URL:** `https://api.netlify.com/auth/done`
-2. Copy the app’s **Client ID** and **Client secret**.
-3. **Netlify** — [app.netlify.com/user/applications](https://app.netlify.com/user/applications) → **New OAuth application** → **GitHub** → paste Client ID and secret → Save.
-4. Ensure your GitHub user can push to `Adessoadesso/echtra-astro` (you own it — done).
+- **Worker:** `https://echtra-decap-auth.dmclfoto.workers.dev`
+- **GitHub OAuth callback:** `https://echtra-decap-auth.dmclfoto.workers.dev/callback?provider=github`
+- **Secrets:** `GITHUB_OAUTH_ID`, `GITHUB_OAUTH_SECRET` (via `wrangler secret put`)
+- **Deploy:** `cd workers/decap-oauth && npx wrangler deploy`
 
-After deploy, open `/admin/`, click **Login with GitHub**, and authorize. Edits commit directly to `main`; the deploy workflow rebuilds the site.
+See `workers/decap-oauth/README.md` for full setup.
+
+`public/admin/config.yml` must keep:
+
+```yaml
+backend:
+  name: github
+  repo: Adessoadesso/echtra-astro
+  branch: main
+  auth_scope: repo
+  base_url: https://echtra-decap-auth.dmclfoto.workers.dev
+  auth_endpoint: auth
+publish_mode: editorial_workflow
+```
+
+Decap saves drafts and review changes through CMS branches and pull requests. A change is published to the site only after its pull request is merged to `main`; production deployment then requires a confirmed manual Actions run. A successful CMS save does not indicate that production has been updated.
+
+**Do not use Netlify OAuth** for this project — it only works reliably when the site is hosted on Netlify.
+
+### Lock down /admin/
+
+`config.yml` is public by design (Decap loads it in the browser). Use **cPanel → Directory Privacy → `public_html/admin`** to password-protect the CMS and config.
 
 ### Local editing (desktop)
 
@@ -214,7 +233,7 @@ npm run dev         # terminal 2
 # http://localhost:4321/admin/
 ```
 
-With `decap-server` running, local `/admin/` writes to your working tree without GitHub login.
+Temporarily add `local_backend: { url: http://127.0.0.1:8081/api/v1 }` to `config.yml` for local-only editing without GitHub login.
 
 ---
 

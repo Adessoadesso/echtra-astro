@@ -263,6 +263,38 @@ const ogImageURL   = new URL(ogImage, Astro.site).toString()
 
 <script is:inline>
   (function () {
+    var host = location.hostname.replace(/^www\./, '')
+    document.querySelectorAll('main a[href]').forEach(function (a) {
+      var href = a.getAttribute('href')
+      if (
+        !href ||
+        href.charAt(0) === '#' ||
+        href.charAt(0) === '/' ||
+        href.indexOf('mailto:') === 0 ||
+        href.indexOf('tel:') === 0
+      ) {
+        return
+      }
+      try {
+        var url = new URL(href, location.origin)
+        if (url.protocol !== 'http:' && url.protocol !== 'https:') return
+        if (url.hostname.replace(/^www\./, '') === host) return
+        a.setAttribute('target', '_blank')
+        // noopener only — allow Referer so destinations can credit echtraechtra.com
+        var rel = (a.getAttribute('rel') || '')
+          .split(/\s+/)
+          .filter(function (t) {
+            return t && t !== 'noreferrer' && t !== 'noopener'
+          })
+        rel.push('noopener')
+        a.setAttribute('rel', rel.join(' '))
+      } catch (_) {}
+    })
+  })()
+</script>
+
+<script is:inline>
+  (function () {
     var KEY = 'echtra_cookie_notice'
     var bar = document.getElementById('ee-cookie')
     var btn = document.getElementById('ee-cookie-ok')
