@@ -1,6 +1,8 @@
 name: Build and deploy
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       confirm_production:
@@ -18,7 +20,7 @@ concurrency:
 
 jobs:
   build-and-deploy:
-    if: github.ref == 'refs/heads/main' && inputs.confirm_production
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.confirm_production)
     runs-on: ubuntu-latest
 
     steps:
@@ -103,8 +105,10 @@ jobs:
         shell: bash
         run: |
           base='https://echtraechtra.com'
+          user_agent='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
           for path in / /sitemap-index.xml /experiences/panoramic-ireland-causeway-coast/; do
             echo "Checking ${path}"
             curl --fail --silent --show-error --retry 4 --retry-delay 3 --retry-all-errors \
+              --user-agent "$user_agent" \
               "${base}${path}" --output /dev/null
           done

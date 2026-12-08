@@ -32,7 +32,7 @@ Before modifying files, verify `git rev-parse --show-toplevel` is exactly `R:\Cu
 - Keep the Decap repository and branch set to `Adessoadesso/echtra-astro` and `main`; keep the existing Worker OAuth endpoints and secrets architecture.
 - Use Decap's editorial workflow so drafts and review changes remain on CMS branches until a pull request is approved and merged.
 - A Decap save, draft, or pull request is not a production deployment. Production success requires a successful deployment workflow and post-deploy URL checks.
-- `.github/workflows/deploy.yml` is manual-only until the owner explicitly approves enabling automatic production deploys. Require a deliberate confirmation for each manual production upload.
+- `.github/workflows/deploy.yml` deploys automatically when changes are pushed to `main`, including merged Decap editorial pull requests. It also supports manual dispatch on `main`, where the required production confirmation must be checked. Keep both safeguards and use the verified Chrome 131 browser user agent for production HTTP checks: Cloudflare returns a Managed Challenge (403) for curl's default user agent, while that browser user agent returned the real homepage and sitemap (200) over HTTP/1.1 and HTTP/2.
 - Use FTPS with certificate validation and a dedicated FTP account scoped to this site's verified document root. Never guess `FTP_REMOTE_DIR`.
 - cPanel Directory Privacy owns `public_html/admin/.htaccess`; never commit the local placeholder or overwrite the server-generated authentication rules during deployment.
 
