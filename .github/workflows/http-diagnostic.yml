@@ -1,0 +1,74 @@
+name: HTTP production diagnostics
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: echtra-http-diagnostic
+  cancel-in-progress: false
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Compare production HTTP responses
+        shell: bash
+        run: |
+          set -u
+          mkdir -p diagnostic-output
+          base='https://echtraechtra.com'
+          urls=( '/' '/sitemap-index.xml' )
+          labels=( default browser )
+          agents=( '' 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' )
+          protocols=( http1.1 http2 )
+
+          for path in "${urls[@]}"; do
+            for i in 0 1; do
+              for protocol in "${protocols[@]}"; do
+                label="${path//\//root}"
+                label="${label//./_}"
+                name="${label}-${labels[$i]}-${protocol}"
+                headers="diagnostic-output/${name}.headers"
+                body="diagnostic-output/${name}.body.tmp"
+                meta="diagnostic-output/${name}.txt"
+                # fail-with-body preserves the original --fail exit behavior while
+                # allowing a bounded excerpt from a 403 response to be retained.
+                args=(--fail-with-body --silent --show-error --location --dump-header "$headers" --output "$body"
+                  --connect-timeout 15 --max-time 45 --write-out $'http_code=%{http_code}\nremote_ip=%{remote_ip}\nhttp_version=%{http_version}\nurl_effective=%{url_effective}\nredirect_url=%{redirect_url}\n')
+                if [[ "$protocol" == http1.1 ]]; then args+=(--http1.1); else args+=(--http2); fi
+                if [[ "$i" == 1 ]]; then args+=(--user-agent "${agents[$i]}"); fi
+
+                # The default-agent HTTP/1.1 request reproduces production verification options.
+                if [[ "$i" == 0 && "$protocol" == http1.1 ]]; then
+                  args+=(--retry 4 --retry-delay 3 --retry-all-errors)
+                fi
+
+                {
+                  printf 'url=%s%s\nagent=%s\nprotocol_request=%s\n' "$base" "$path" "${labels[$i]}" "$protocol"
+                  curl "${args[@]}" "${base}${path}"
+                  rc=$?
+                  printf 'curl_exit=%s\n' "$rc"
+                } > "$meta" 2>&1
+
+                if [[ -f "$body" ]]; then
+                  { printf '\nbody_excerpt_first_1024_bytes:\n'; head -c 1024 "$body"; printf '\n'; } >> "$meta"
+                  rm -f "$body"
+                else
+                  printf '\nbody_excerpt: no response body captured\n' >> "$meta"
+                fi
+              done
+            done
+          done
+
+      - name: Retain diagnostic output
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: http-diagnostic-${{ github.run_id }}
+          path: diagnostic-output/
+          if-no-files-found: error
+          retention-days: 14
