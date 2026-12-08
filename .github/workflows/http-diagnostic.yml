@@ -18,7 +18,8 @@ jobs:
       - name: Compare production HTTP responses
         shell: bash
         run: |
-          set -u
+set +e          
+set -u
           mkdir -p diagnostic-output
           base='https://echtraechtra.com'
           urls=( '/' '/sitemap-index.xml' )
