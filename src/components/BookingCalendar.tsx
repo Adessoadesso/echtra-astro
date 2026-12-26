@@ -590,6 +590,8 @@ export default function BookingCalendar({
           {selectedISO && (
             <a
               className="ee-book-btn"
+              target="_blank"
+              rel="noopener noreferrer"
               href={
                 bookingUrl.includes('?')
                   ? `${bookingUrl}&${dateParam}=${selectedISO}`

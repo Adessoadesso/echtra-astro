@@ -55,6 +55,7 @@ const directBooking = !isBookable && Boolean(externalBookingUrl || bookingCtaUrl
     <div class:list={['ee-card__image', !showImage && 'ee-card__image--fallback']}>
       {showImage && (
         <img
+          class="ee-card__img"
           src={heroImage}
           alt={title}
           loading="lazy"

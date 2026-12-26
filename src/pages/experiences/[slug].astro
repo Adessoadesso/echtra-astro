@@ -182,14 +182,19 @@ const metaDescription = (
           Check availability &amp; book
         </a>
       ) : d.bookingCtaUrl ? (
-        <a href={d.bookingCtaUrl} class="exp-btn exp-btn--hero exp-btn--primary">
+        <a
+          href={d.bookingCtaUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="exp-btn exp-btn--hero exp-btn--primary"
+        >
           Check availability and book
         </a>
       ) : d.externalBookingUrl ? (
         <a
           href={withReferral(d.externalBookingUrl)}
           target="_blank"
-          rel="noopener"
+          rel="noopener noreferrer"
           class="exp-btn exp-btn--hero exp-btn--primary"
         >
           Book via {d.operatorName} ↗
@@ -366,7 +371,12 @@ const metaDescription = (
           </>
         ) : d.bookingCtaUrl ? (
           <>
-            <a href={d.bookingCtaUrl} class="exp-btn exp-btn--primary">
+            <a
+              href={d.bookingCtaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="exp-btn exp-btn--primary"
+            >
               Check availability and book
             </a>
             <p class="exp-sidebar__external-note">
@@ -379,7 +389,7 @@ const metaDescription = (
             <a
               href={withReferral(d.externalBookingUrl)}
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
               class="exp-btn exp-btn--primary"
             >
               Book via {d.operatorName} ↗
@@ -500,7 +510,7 @@ const metaDescription = (
               <a
                 href={withReferral(d.operatorTourBookingUrl ?? d.operatorWebsite ?? bookingCalendarTarget)}
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
               >
                 Or book directly on {d.operatorName} (any date) ↗
               </a>
@@ -572,14 +582,19 @@ const metaDescription = (
           </>
         )}
         {d.bookingCtaUrl ? (
-          <a href={d.bookingCtaUrl} class="exp-btn exp-btn--gold">
+          <a
+            href={d.bookingCtaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="exp-btn exp-btn--gold"
+          >
             Check availability and book ↗
           </a>
         ) : (
           <a
             href={withReferral(d.externalBookingUrl)}
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
             class="exp-btn exp-btn--gold"
           >
             Book via {d.operatorName} ↗

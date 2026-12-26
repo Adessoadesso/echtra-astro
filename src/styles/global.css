@@ -36,8 +36,9 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
-/* Default responsive images — NOT full-bleed heroes (they use 100% + object-fit; height:auto breaks fill) */
-img:not(.loc-hero__img):not(.exp-hero__img):not(.loc-guide-gallery__img) {
+/* Default responsive images — NOT full-bleed heroes, gallery images or card photos that must
+   fill their container (height:auto at this specificity would beat .ee-card__image img). */
+img:not(.loc-hero__img):not(.exp-hero__img):not(.loc-guide-gallery__img):not(.ee-card__img) {
   display: block;
   max-width: 100%;
   height: auto;
@@ -238,16 +239,18 @@ button { cursor: pointer; }
   aspect-ratio: 4/3;
   background: var(--rule);
 }
-/* Absolutely positioned so the photo always fills the 4:3 box (no grey strip below). */
-.ee-card__image img {
+/* Absolutely positioned so the photo always fills the 4:3 box (no grey strip below).
+   img.ee-card__img is excluded from the default responsive-image reset at the top of this file. */
+.ee-card__image img.ee-card__img {
   position: absolute; inset: 0;
   display: block;
   width: 100%; height: 100%;
+  max-width: none;
   object-fit: cover; object-position: center;
   filter: brightness(0.85);
   transition: transform 0.5s ease;
 }
-.ee-card:hover .ee-card__image img { transform: scale(1.04); }
+.ee-card:hover .ee-card__image img.ee-card__img { transform: scale(1.04); }
 /* Intentional placeholder for missing/unavailable photographs (branded, no alt text or
    broken-image icon). Sits above the photo layer, below the season/booking overlays. */
 .ee-card__placeholder {
@@ -260,7 +263,7 @@ button { cursor: pointer; }
   text-align: center;
   background: linear-gradient(150deg, #2A241F 0%, #1A1412 70%);
 }
-.ee-card__image--fallback img { display: none; }
+.ee-card__image.ee-card__image--fallback img.ee-card__img { display: none; }
 .ee-card__image--fallback .ee-card__placeholder { display: flex; }
 .ee-card__placeholder-mark {
   font-family: var(--ff-disp);
