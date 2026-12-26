@@ -1,6 +1,8 @@
 ---
 // src/components/ExperienceCard.astro
 // Reusable card — used in grids across all pages
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 
 interface Props {
   slug:          string
@@ -17,6 +19,7 @@ interface Props {
   isPreview?:    boolean
   isBookable?:   boolean
   externalBookingUrl?: string
+  bookingCtaUrl?: string
   categories?:   string[]
 }
 
@@ -26,7 +29,7 @@ const {
   duration, season, heroImage,
   echtraPick, verified,
   isPreview,
-  isBookable, externalBookingUrl,
+  isBookable, externalBookingUrl, bookingCtaUrl,
   categories = [],
 } = Astro.props
 
@@ -34,23 +37,34 @@ const symbols: Record<string, string> = { EUR: '€', GBP: '£', USD: '$', NOK: 
 const symbol = symbols[priceCurrency] ?? '€'
 
 const seasonShort = season?.split('·')[0].trim()
+
+// Only emit an <img> when the referenced asset actually exists in public/ at build
+// time. Missing local assets (and any runtime load failure, handled by onerror)
+// fall back to the branded placeholder instead of a broken-image icon / raw alt text.
+const hasLocalImage = Boolean(
+  heroImage && heroImage.startsWith('/') && existsSync(join(process.cwd(), 'public', heroImage))
+)
+const showImage = hasLocalImage && heroImage
+const directBooking = !isBookable && Boolean(externalBookingUrl || bookingCtaUrl)
 ---
 
 <article class="ee-card">
   <a href={`/experiences/${slug}`} class="ee-card__link">
 
     <!-- Image -->
-    <div class="ee-card__image">
-      {heroImage && (
+    <div class:list={['ee-card__image', !showImage && 'ee-card__image--fallback']}>
+      {showImage && (
         <img
           src={heroImage}
           alt={title}
           loading="lazy"
+          decoding="async"
           onerror="this.parentElement.classList.add('ee-card__image--fallback')"
-        >
+        />
       )}
-      <div class="ee-card__placeholder">
-        <span>{operatorName}</span>
+      <div class="ee-card__placeholder" aria-hidden="true">
+        <span class="ee-card__placeholder-mark">Echtra<span>·</span>Echtra</span>
+        <span class="ee-card__placeholder-rule"></span>
       </div>
 
       {seasonShort && <span class="ee-card__season">{seasonShort}</span>}
@@ -68,7 +82,7 @@ const seasonShort = season?.split('·')[0].trim()
       {isBookable && (
         <span class="ee-card__booking ee-card__booking--direct">Book Online</span>
       )}
-      {!isBookable && externalBookingUrl && (
+      {directBooking && (
         <span class="ee-card__booking ee-card__booking--external">Direct Booking ↗</span>
       )}
     </div>

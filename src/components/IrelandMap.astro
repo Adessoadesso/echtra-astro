@@ -1,0 +1,391 @@
+---
+// src/components/IrelandMap.astro
+// Self-contained SVG map of the island of Ireland (Natural Earth 10m Land).
+// No map library, tile requests, API key or third-party script: the coastline
+// is projected at build time; markers are SVG links/buttons plus an accessible list.
+// Marker kinds: experience (teal dot), place of interest (gold dot), accommodation (house icon).
+import { buildIrelandMapModel, type IrelandMapMarkerInput } from '../lib/ireland-map';
+
+interface Props {
+  markers: IrelandMapMarkerInput[];
+  title?: string;
+  class?: string;
+}
+
+const {
+  markers,
+  title = 'Map of Ireland — experience locations',
+  class: className = '',
+} = Astro.props;
+
+const model = buildIrelandMapModel({ markers });
+const titleId = `ireland-map-title-${Math.random().toString(36).slice(2, 7)}`;
+
+/** Offset of each label from its marker dot, in SVG user units. */
+const LABEL_POS: Record<string, { x: number; y: number }> = {
+  right: { x: 10, y: 4.5 },
+  left: { x: -10, y: 4.5 },
+  up: { x: 0, y: -10 },
+  down: { x: 0, y: 19 },
+};
+const LABEL_CHAR_W = 6.8;
+
+const places = model.markers.filter(m => m.kind !== 'stay');
+
+/** Approximate bounding box of a place marker's text label (for collision checks). */
+function labelBox(o: (typeof places)[number]) {
+  const w = o.label.length * LABEL_CHAR_W;
+  const pos = LABEL_POS[o.side];
+  if (o.side === 'right') return { x1: o.x + pos.x, x2: o.x + pos.x + w, y1: o.y - 4, y2: o.y + 12 };
+  if (o.side === 'left') return { x1: o.x + pos.x - w, x2: o.x + pos.x, y1: o.y - 4, y2: o.y + 12 };
+  if (o.side === 'up') return { x1: o.x - w / 2, x2: o.x + w / 2, y1: o.y + pos.y - 12, y2: o.y + pos.y + 2 };
+  return { x1: o.x - w / 2, x2: o.x + w / 2, y1: o.y + pos.y - 12, y2: o.y + pos.y };
+}
+
+/** Accommodation markers that would collide with a dot, a label or another accommodation
+ *  icon are drawn as a small callout beside it, with a leader line back to their true
+ *  position. Candidates are tried in order; non-colliding stays keep their exact position. */
+const STAY_CANDIDATES: [number, number][] = [
+  [0, 26], [-26, 0], [26, 0], [0, -26], [20, 22], [-20, 22], [20, -22], [-20, -22], [0, 46], [-34, 26], [34, 26],
+];
+const stayInput = model.markers.filter(m => m.kind === 'stay');
+function blocksStay(x: number, y: number) {
+  return places.some(o => {
+    if (Math.hypot(o.x - x, o.y - y) < 16) return true;
+    const b = labelBox(o);
+    return x + 11 > b.x1 && x - 11 < b.x2 && y + 11 > b.y1 && y - 11 < b.y2;
+  });
+}
+const stays = (() => {
+  const order = [...stayInput].sort((a, b) => Number(blocksStay(a.x, a.y)) - Number(blocksStay(b.x, b.y)));
+  const placed: { x: number; y: number }[] = [];
+  const plan = new Map<(typeof stayInput)[number], { dx: number; dy: number; callout: boolean }>();
+  const fits = (x: number, y: number) =>
+    !blocksStay(x, y) && placed.every(p => Math.hypot(p.x - x, p.y - y) >= 21);
+  for (const m of order) {
+    let spot: { dx: number; dy: number; callout: boolean } | null = fits(m.x, m.y)
+      ? { dx: 0, dy: 0, callout: false }
+      : null;
+    for (const [dx, dy] of STAY_CANDIDATES) {
+      if (spot) break;
+      if (fits(m.x + dx, m.y + dy)) spot = { dx, dy, callout: true };
+    }
+    if (!spot) spot = { dx: 0, dy: 26, callout: true };
+    placed.push({ x: m.x + spot.dx, y: m.y + spot.dy });
+    plan.set(m, spot);
+  }
+  return stayInput.map(m => ({ ...m, ...(plan.get(m) as { dx: number; dy: number; callout: boolean }) }));
+})();
+
+const stayAria = (m: (typeof stays)[number]) =>
+  m.clusterCount && m.clusterCount > 1
+    ? `${m.label} — ${m.clusterCount} places to stay`
+    : m.label;
+---
+
+<figure class:list={['ire-map', className]} data-ireland-map>
+  <ul class="ire-map__legend" aria-label="Map legend">
+    <li><span class="ire-map__swatch ire-map__swatch--experience" aria-hidden="true"></span>Experience</li>
+    <li><span class="ire-map__swatch ire-map__swatch--place" aria-hidden="true"></span>Place of interest</li>
+    <li>
+      <span class="ire-map__swatch ire-map__swatch--stay" aria-hidden="true">
+        <svg viewBox="-12 -12 24 24" width="13" height="13">
+          <rect x="-10" y="-10" width="20" height="20" rx="3" class="ire-map__swatch-stay-bg"></rect>
+          <path d="M-5.5 5 V-0.5 L0 -5.5 L5.5 -0.5 V5 Z M-2 5 V0.5 H2 V5" class="ire-map__swatch-stay-icon"></path>
+        </svg>
+      </span>Accommodation
+    </li>
+  </ul>
+
+  <svg
+    class="ire-map__svg"
+    viewBox={`0 0 ${model.width} ${model.height}`}
+    role="group"
+    aria-labelledby={titleId}
+  >
+    <title id={titleId}>{title}</title>
+    <path class="ire-map__land" d={model.landPath} fill-rule="evenodd" />
+
+    {places.map((m) => {
+      const pos = `translate(${m.x.toFixed(1)} ${m.y.toFixed(1)})`;
+      const inner = (
+        <>
+          <circle class="ire-map__hit" r="16" />
+          <circle class="ire-map__dot" r="5.5" />
+          <text
+            class={`ire-map__label ire-map__label--${m.side}`}
+            x={LABEL_POS[m.side].x}
+            y={LABEL_POS[m.side].y}>{m.label}</text>
+        </>
+      );
+      return m.href ? (
+        <a
+          class="ire-map__marker ire-map__marker--link"
+          href={m.href}
+          aria-label={`${m.label} — view related experience`}
+          transform={pos}
+          data-x={m.x.toFixed(1)}
+          data-y={m.y.toFixed(1)}
+        >
+          {inner}
+        </a>
+      ) : (
+        <g
+          class="ire-map__marker ire-map__marker--place"
+          role="img"
+          aria-label={m.label}
+          transform={pos}
+          data-x={m.x.toFixed(1)}
+          data-y={m.y.toFixed(1)}
+        >
+          {inner}
+        </g>
+      );
+    })}
+
+    {stays.map((m) => (
+      <>
+        {m.callout && (
+          <g class="ire-map__stay-callout" aria-hidden="true">
+            <line
+              class="ire-map__leader"
+              x1={m.x.toFixed(1)}
+              y1={m.y.toFixed(1)}
+              x2={(m.x + m.dx + (m.dx > 0 ? -10 : m.dx < 0 ? 10 : 0)).toFixed(1)}
+              y2={(m.y + m.dy + (m.dy > 0 ? -10 : m.dy < 0 ? 10 : 0)).toFixed(1)}
+            />
+            <circle class="ire-map__stay-anchor" cx={m.x.toFixed(1)} cy={m.y.toFixed(1)} r="2.2" />
+          </g>
+        )}
+        <g
+          class="ire-map__marker ire-map__marker--stay"
+          role="button"
+          tabindex="0"
+          aria-label={`${stayAria(m)} — show in Where to stay`}
+          transform={`translate(${(m.x + m.dx).toFixed(1)} ${(m.y + m.dy).toFixed(1)})`}
+          data-stay-region={m.region ?? ''}
+          data-stay-ids={(m.stayIds ?? []).join(',')}
+        >
+          <title>{stayAria(m)}</title>
+          <circle class="ire-map__hit" r="16" />
+          <rect class="ire-map__stay-bg" x="-9" y="-9" width="18" height="18" rx="3" />
+          <path class="ire-map__stay-icon" d="M-5.5 4.5 V-0.5 L0 -5.5 L5.5 -0.5 V4.5 Z M-2 4.5 V0.5 H2 V4.5" />
+          {m.clusterCount && m.clusterCount > 1 && (
+            <g class="ire-map__stay-count" transform="translate(9 -9)">
+              <circle r="6" />
+              <text text-anchor="middle" y="2.4">{m.clusterCount}</text>
+            </g>
+          )}
+        </g>
+      </>
+    ))}
+  </svg>
+
+  <figcaption class="ire-map__credit">
+    Cartography: Echtra Echtra · Natural Earth · Accommodation data{' '}
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">
+      © OpenStreetMap contributors
+    </a>
+  </figcaption>
+
+  <ul class="ire-map__list" aria-label={title}>
+    {model.markers.map((m) => (
+      <li
+        class="ire-map__list-item"
+        data-stay-ids={m.kind === 'stay' ? (m.stayIds ?? []).join(',') : undefined}
+      >
+        {m.kind === 'stay' ? (
+          m.url ? (
+            <a class="ire-map__list-link" href={m.url} target="_blank" rel="noopener">{m.label} ↗</a>
+          ) : (
+            <span class="ire-map__list-name">{m.label}</span>
+          )
+        ) : m.href ? (
+          <a class="ire-map__list-link" href={m.href}>{m.label}</a>
+        ) : (
+          <span class="ire-map__list-name">{m.label}</span>
+        )}
+        {m.description && <span class="ire-map__list-desc">{m.description}</span>}
+      </li>
+    ))}
+  </ul>
+</figure>
+
+<script>
+  // Map ↔ Where to stay linking (minimal local JS, no external requests).
+  function initIrelandMap(map: HTMLElement) {
+    const stayMarkers = Array.from(map.querySelectorAll<SVGGElement>('.ire-map__marker--stay'));
+    if (!stayMarkers.length) return;
+
+    const markersFor = (ids: string[]) =>
+      stayMarkers.filter((el) => {
+        const own = (el.dataset.stayIds || '').split(',').filter(Boolean);
+        return ids.some((id) => own.includes(id));
+      });
+
+    const setActive = (ids: string[], on: boolean) => {
+      markersFor(ids).forEach((el) => el.classList.toggle('is-active', on));
+    };
+
+    const focusStay = (region: string, ids: string[]) => {
+      if (region) {
+        const panel = document.querySelector<HTMLDetailsElement>(
+          `details[data-stay-region="${CSS.escape(region)}"]`
+        );
+        if (panel) {
+          panel.open = true;
+          panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+      const items = ids.flatMap((id) =>
+        Array.from(document.querySelectorAll<HTMLElement>(`[data-stay-id="${CSS.escape(id)}"]`))
+      );
+      items.forEach((el) => {
+        el.classList.add('is-highlight');
+        window.setTimeout(() => el.classList.remove('is-highlight'), 2600);
+      });
+      setActive(ids, true);
+      window.setTimeout(() => setActive(ids, false), 2600);
+    };
+
+    stayMarkers.forEach((el) => {
+      const ids = (el.dataset.stayIds || '').split(',').filter(Boolean);
+      const region = el.dataset.stayRegion || '';
+      const activate = () => focusStay(region, ids);
+      el.addEventListener('click', activate);
+      el.addEventListener('keydown', (ev) => {
+        const key = (ev as KeyboardEvent).key;
+        if (key === 'Enter' || key === ' ') {
+          ev.preventDefault();
+          activate();
+        }
+      });
+    });
+
+    // Selecting an accommodation name (Where to stay panel or map list) highlights its marker.
+    document
+      .querySelectorAll<HTMLElement>('[data-stay-id], .ire-map__list-item[data-stay-ids]')
+      .forEach((el) => {
+        const ids = el.dataset.stayId
+          ? [el.dataset.stayId]
+          : (el.dataset.stayIds || '').split(',').filter(Boolean);
+        if (!ids.length) return;
+        const on = () => setActive(ids, true);
+        const off = () => setActive(ids, false);
+        el.addEventListener('pointerenter', on);
+        el.addEventListener('pointerleave', off);
+        el.addEventListener('focusin', on);
+        el.addEventListener('focusout', off);
+      });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-ireland-map]').forEach(initIrelandMap);
+</script>
+
+<style>
+  .ire-map { margin: 0; border: 1px solid var(--rule, #E4E0D9); background: #fff; border-radius: 2px; overflow: hidden; }
+  .ire-map__legend {
+    list-style: none; margin: 0; padding: 10px 14px;
+    display: flex; flex-wrap: wrap; gap: 6px 16px;
+    border-bottom: 1px solid var(--rule, #E4E0D9);
+    font-family: var(--ff-ui, 'DM Sans', sans-serif); font-size: 0.55rem;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mid, #4A4844);
+  }
+  .ire-map__legend li { display: inline-flex; align-items: center; gap: 6px; }
+  .ire-map__swatch {
+    display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+    border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(26, 25, 22, 0.25);
+  }
+  .ire-map__swatch--experience { background: var(--teal, #1A7A6E); }
+  .ire-map__swatch--place { background: var(--gold, #B8922A); }
+  .ire-map__swatch--stay { width: auto; height: auto; border-radius: 0; box-shadow: none; border: 0; }
+  .ire-map__swatch-stay-bg { fill: #fff; stroke: var(--ink, #1A1916); stroke-width: 1.4; }
+  .ire-map__swatch-stay-icon { fill: none; stroke: var(--ink, #1A1916); stroke-width: 1.6; stroke-linejoin: round; }
+
+  .ire-map__svg {
+    display: block; width: 100%; height: auto;
+    max-height: min(72vh, 720px);
+    background: #E7F0F2;
+  }
+  .ire-map__land {
+    fill: #EDEADF; stroke: #7E9187; stroke-width: 1;
+    stroke-linejoin: round; vector-effect: non-scaling-stroke;
+  }
+  .ire-map__marker { pointer-events: none; }
+  .ire-map__marker--link { pointer-events: auto; cursor: pointer; }
+  .ire-map__marker--stay { pointer-events: auto; cursor: pointer; }
+  .ire-map__hit { fill: transparent; }
+  .ire-map__dot { fill: var(--gold, #B8922A); stroke: #fff; stroke-width: 2; }
+  .ire-map__marker--link .ire-map__dot { fill: var(--teal, #1A7A6E); }
+  .ire-map__marker--link:hover .ire-map__dot,
+  .ire-map__marker--link:focus-visible .ire-map__dot { fill: var(--gold, #B8922A); }
+  .ire-map__marker--link:focus-visible .ire-map__hit,
+  .ire-map__marker--stay:focus-visible .ire-map__hit {
+    stroke: var(--gold, #B8922A); stroke-width: 2;
+  }
+  .ire-map__label {
+    font-family: var(--ff-ui, 'DM Sans', sans-serif); font-size: 13px; font-weight: 500;
+    letter-spacing: 0.02em; fill: var(--ink, #1A1916);
+    paint-order: stroke; stroke: rgba(255, 255, 255, 0.9); stroke-width: 3.5px;
+    stroke-linejoin: round; pointer-events: none;
+  }
+  .ire-map__marker--link .ire-map__label {
+    fill: var(--teal, #1A7A6E); text-decoration: underline; text-underline-offset: 3px;
+  }
+  .ire-map__label--right { text-anchor: start; }
+  .ire-map__label--left { text-anchor: end; }
+  .ire-map__label--up, .ire-map__label--down { text-anchor: middle; }
+
+  /* Accommodation markers */
+  .ire-map__stay-callout { pointer-events: none; }
+  .ire-map__leader { stroke: #7E9187; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .ire-map__stay-anchor { fill: var(--ink, #1A1916); stroke: #fff; stroke-width: 1; }
+  .ire-map__stay-bg {
+    fill: #fff; stroke: var(--ink, #1A1916); stroke-width: 1.3;
+    transition: fill 0.15s, stroke 0.15s;
+  }
+  .ire-map__stay-icon {
+    fill: none; stroke: var(--ink, #1A1916); stroke-width: 1.4;
+    stroke-linejoin: round; pointer-events: none;
+  }
+  .ire-map__marker--stay:hover .ire-map__stay-bg,
+  .ire-map__marker--stay.is-active .ire-map__stay-bg,
+  .ire-map__marker--stay:focus-visible .ire-map__stay-bg {
+    fill: #F5E8C4; stroke: var(--gold, #B8922A);
+  }
+  .ire-map__marker--stay:hover .ire-map__stay-icon,
+  .ire-map__marker--stay.is-active .ire-map__stay-icon,
+  .ire-map__marker--stay:focus-visible .ire-map__stay-icon { stroke: #8A6A18; }
+  .ire-map__stay-count circle { fill: var(--ink, #1A1916); }
+  .ire-map__stay-count text {
+    font-family: var(--ff-ui, 'DM Sans', sans-serif); font-size: 8px; font-weight: 600; fill: #fff;
+  }
+
+  .ire-map__credit {
+    font-family: var(--ff-ui, 'DM Sans', sans-serif); font-size: 0.55rem;
+    letter-spacing: 0.06em; color: var(--ink-lt, #8A8580);
+    padding: 10px 14px; border-top: 1px solid var(--rule, #E4E0D9); margin: 0;
+  }
+  .ire-map__credit a { color: inherit; text-decoration: underline; }
+
+  .ire-map__list {
+    list-style: none; margin: 0; padding: 4px 14px 14px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 18px;
+  }
+  .ire-map__list-item {
+    display: flex; flex-direction: column; gap: 2px; padding: 6px 0;
+    border-bottom: 1px solid var(--rule, #E4E0D9);
+    font-family: var(--ff-ui, 'DM Sans', sans-serif); font-size: 0.62rem; line-height: 1.45;
+  }
+  .ire-map__list-link {
+    color: var(--teal, #1A7A6E); font-weight: 600; letter-spacing: 0.04em;
+    text-decoration: underline; text-underline-offset: 2px; align-self: flex-start;
+  }
+  .ire-map__list-name { color: var(--ink, #1A1916); font-weight: 600; letter-spacing: 0.04em; }
+  .ire-map__list-desc { color: var(--ink-mid, #4A4844); font-weight: 400; }
+
+  @media (max-width: 760px) {
+    .ire-map__label { font-size: 20px; stroke-width: 5px; }
+    .ire-map__list { grid-template-columns: 1fr; }
+  }
+</style>

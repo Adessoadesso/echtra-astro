@@ -49,6 +49,12 @@ const experiences = defineCollection({
     /** Operator’s dedicated booking page for this tour (e.g. under calendar: “book directly, any date”). */
     operatorTourBookingUrl: z.string().url().optional(),
     /**
+     * Primary “Check availability and book” CTA target for experiences booked entirely on the
+     * operator’s site. Rendered as an ordinary link to this exact URL (no referral parameters,
+     * no calendar hosted on Echtra).
+     */
+    bookingCtaUrl: z.string().url().optional(),
+    /**
      * Panoramic Ireland Astro booking API tour id (e.g. `giants-causeway-photo-tour`, `dublin-photo-tour`).
      * Uses `GET {bookingApiBase}/api/booking/calendar?tourId=…&month=YYYY-MM`.
      */
@@ -142,7 +148,16 @@ const locations = defineCollection({
       value: z.string(),
     })).optional(),
 
-    /** Leaflet map (same tile style as Croatian islands blog) — optional per location. */
+    /**
+     * Self-contained SVG map rendered from tracked Natural Earth geometry (no tiles, no map API).
+     * `ireland` is the only dataset currently bundled — see src/data/geo/.
+     */
+    svgMap: z.enum(['ireland']).optional(),
+
+    /**
+     * Location map markers. Rendered by Leaflet (OpenStreetMap/CARTO tiles) by default, or by the
+     * self-contained SVG map when `svgMap` is set (markers are then plain SVG links using `href`).
+     */
     guideMap: z.object({
       centerLat: z.number(),
       centerLng: z.number(),
@@ -153,6 +168,10 @@ const locations = defineCollection({
         lng: z.number(),
         label: z.string(),
         description: z.string().optional(),
+        /** SVG map only: internal link to an experience or location page. */
+        href: z.string().optional(),
+        /** SVG map only: which side of the dot the label sits on (default right). */
+        labelSide: z.enum(['left', 'right', 'up', 'down']).optional(),
       })),
     }).optional(),
 
@@ -160,6 +179,9 @@ const locations = defineCollection({
     stays: z.array(z.object({
       name: z.string(),
       url: z.string().url(),
+      /** Verified decimal-degree coordinates (OpenStreetMap) — optional; stays without them have no map marker. */
+      lat: z.number().optional(),
+      lng: z.number().optional(),
       /** When set on any stay, the hub groups all stays by this label (accordion). Omit everywhere for a flat list. */
       region: z.string().optional(),
       area: z.string().optional(),

@@ -6,6 +6,7 @@ heroImageCaption: Dún Briste — Downpatrick Head, County Mayo
 hasPersonalPhotography: true
 sortOrder: 1
 season: Year-round
+svgMap: ireland
 seasons:
   spring: March to May brings extraordinary light — low, sideways, constantly
     shifting. The bog cotton is out on the uplands. Atlantic storms give way
@@ -38,98 +39,130 @@ guideMap:
       label: Dublin
       description: Capital — museums, literature, and a deep roster of bookable food
         tours, whiskey walks, and history-led experiences; hub for the east and
-        midlands.
+        midlands. Private Dublin photography tours run here year-round.
+      href: /experiences/panoramic-ireland-dublin
+      labelSide: right
     - lat: 54.5973
       lng: -5.9301
       label: Belfast
       description: Titanic Quarter, murals and black-cab history tours, St George's
         Market, and a growing restaurant scene — a full city break, not only a
         Causeway gateway.
+      labelSide: right
     - lat: 51.8985
       lng: -8.4756
       label: Cork
       description: Republic's second city — English Market, craft beer, coastal day
         trips, and urban food experiences before you head west to Kerry or east
         to Waterford.
+      labelSide: right
     - lat: 53.2707
       lng: -9.0568
       label: Galway
       description: Bohemian west-coast hub — street music, Aran ferries, Connemara to
         the north, and the Burren within reach; strong for short city stays plus
         wild country.
+      labelSide: left
     - lat: 52.6541
       lng: -7.2448
       label: Kilkenny
       description: Medieval mile, castle, craft and design — compact, walkable, ideal
         for a southeast loop with the Copper Coast or inland to the Barrow
         valley.
+      labelSide: right
     - lat: 52.2593
       lng: -7.1111
       label: Waterford
       description: Viking Triangle, glass heritage, and a useful base for the
         southeast coast between Cork and Dublin.
+      labelSide: right
     - lat: 53.489
       lng: -10.018
       label: Connemara — Clifden
       description: Heart of Connemara — Twelve Bens, bogs, loughs, and the road to
         Kylemore; pair with Galway or a west-coast driving leg.
+      labelSide: right
     - lat: 52.0599
       lng: -9.5044
       label: Killarney
       description: Gateway to the Ring of Kerry, Killarney National Park, and the
         Skellig boat routes — bookable hikes, jaunting cars, and lake country.
+      labelSide: left
     - lat: 52.6638
       lng: -8.6267
       label: Limerick
       description: Shannon-side city — King John's Castle, rugby culture, and a
         practical stop between Dublin and the southwest.
+      labelSide: right
     - lat: 54.6544
       lng: -8.1101
       label: Donegal Town
       description: Northwest hub for Glenveagh, the coast north toward Fanad, and
         Gaeltacht country; quieter than Galway but equally Atlantic.
+      labelSide: left
     - lat: 54.331
       lng: -9.226
       label: Downpatrick Head, Mayo
       description: Dún Briste sea stack and some of the most exposed Atlantic cliffs
         on the island — emblematic Wild Atlantic Way Mayo.
+      labelSide: left
     - lat: 53.6946
       lng: -6.4753
       label: Boyne Valley — Newgrange
       description: Brú na Bóinne and prehistoric passage tombs — easy day access from
         Dublin; book timed visits in peak season.
+      labelSide: right
+    - lat: 55.2408
+      lng: -6.5111
+      label: Causeway Coast
+      description: Basalt columns, cliff paths and harbour light — the Antrim coast
+        has its own location guide and a private photography tour.
+      href: /experiences/location/causeway-coast
+      labelSide: right
 stays:
   - name: The Merrion Hotel
     url: https://www.merrionhotel.com/
+    lat: 53.3385
+    lng: -6.2528
     region: Dublin & the East
     area: Dublin
     note: Georgian Dublin — art collection, two-Michelin dining; strong base for
       city food tours and walks.
   - name: Powerscourt Hotel
     url: https://www.powerscourthotel.com/
+    lat: 53.1849
+    lng: -6.1801
     region: Dublin & the East
     area: Enniskerry, County Wicklow
     note: Wicklow Mountains foothills — estate setting, spa, and an easy pivot between Dublin, Glendalough, and the east coast.
   - name: Conrad Dublin
     url: https://www.hilton.com/en/hotels/dubcici-conrad-dublin/
+    lat: 53.335
+    lng: -6.257
     region: Dublin & the East
     area: Dublin
     note: St Stephen's Green — central for museums, Grafton Street, and evening trad
       sessions.
   - name: The Galmont Hotel & Spa
     url: https://www.thegalmont.com/
+    lat: 53.2741
+    lng: -9.0433
     region: Galway & Connemara
     area: Galway
     note: Harbour views — walk to Spanish Arch and the Latin Quarter before
       Connemara or Aran days.
   - name: Galway Bay Hotel
     url: https://www.galwaybayhotel.com/
+    lat: 53.2587
+    lng: -9.0851
     region: Galway & Connemara
     area: Salthill, Galway
     note: Seafront at Salthill — promenade walks and a short hop into the city
       centre.
   - name: Ballynahinch Castle Hotel
     url: https://www.ballynahinch-castle.com/
+    lat: 53.4601
+    lng: -9.8627
     region: Galway & Connemara
     area: Connemara, County Galway
     note: River and estate setting in Connemara — fishing, walks, and serious quiet
@@ -142,18 +175,24 @@ stays:
       Cork.
   - name: Heywood Manor
     url: https://www.hayfieldmanor.ie/
+    lat: 51.891
+    lng: -8.4901
     region: Cork & the Southwest
     area: Cork
     note: Five-star walled gardens in the city centre — trades as Hayfield Manor
       online; same property.
   - name: Lyrath Estate
     url: https://www.lyrath.com/
+    lat: 52.6483
+    lng: -7.1969
     region: Kilkenny & the Southeast
     area: Kilkenny
     note: Estate hotel minutes from the medieval city — handy for Kilkenny Castle
       and the southeast coast.
   - name: Dromoland Castle
     url: https://www.dromoland.ie/
+    lat: 52.7836
+    lng: -8.9057
     region: Clare & Shannon
     area: Newmarket-on-Fergus, County Clare
     note: Castle stay near Shannon Airport — golf, lake, and an easy bridge to the
@@ -166,6 +205,8 @@ stays:
       distance.
   - name: Sheep Island View
     url: http://www.sheepislandview.com/
+    lat: 55.2359
+    lng: -6.3609
     region: Northern Ireland
     area: Ballintoy, County Antrim
     note: Hostel on the Causeway coast — walking distance to Ballintoy Harbour and

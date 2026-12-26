@@ -234,15 +234,44 @@ button { cursor: pointer; }
 .ee-card__link { display: block; }
 .ee-card__image {
   position: relative; overflow: hidden;
+  display: block;
   aspect-ratio: 4/3;
   background: var(--rule);
 }
+/* Absolutely positioned so the photo always fills the 4:3 box (no grey strip below). */
 .ee-card__image img {
-  width: 100%; height: 100%; object-fit: cover;
+  position: absolute; inset: 0;
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
   filter: brightness(0.85);
   transition: transform 0.5s ease;
 }
 .ee-card:hover .ee-card__image img { transform: scale(1.04); }
+/* Intentional placeholder for missing/unavailable photographs (branded, no alt text or
+   broken-image icon). Sits above the photo layer, below the season/booking overlays. */
+.ee-card__placeholder {
+  display: none;
+  position: absolute; inset: 0;
+  flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 10px;
+  padding: 16px 16px 46px;
+  text-align: center;
+  background: linear-gradient(150deg, #2A241F 0%, #1A1412 70%);
+}
+.ee-card__image--fallback img { display: none; }
+.ee-card__image--fallback .ee-card__placeholder { display: flex; }
+.ee-card__placeholder-mark {
+  font-family: var(--ff-disp);
+  font-size: 0.78rem; font-weight: 400;
+  letter-spacing: 0.24em; text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+}
+.ee-card__placeholder-mark span { color: var(--gold); margin: 0 0.3em; }
+.ee-card__placeholder-rule {
+  display: block; width: 26px; height: 2px; background: var(--gold);
+}
 .ee-card__season {
   position: absolute; bottom: 12px; left: 12px;
   font-family: var(--ff-ui); font-size: 0.52rem;

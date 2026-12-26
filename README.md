@@ -165,9 +165,20 @@ your-server/public_html/
 
 Or point your domain directly at the `dist/` folder.
 
+### Standard publishing procedure
+
+1. Synchronise with GitHub before local development (`git fetch`; compare local `main` with `origin/main` and review incoming commits).
+2. Implement and verify the requested changes.
+3. Run one normal local build (`npm run build`).
+4. Following operator release approval, commit the approved source changes and push to `main` — the push triggers the existing GitHub Actions production deployment.
+5. Verify the existing GitHub Actions production deployment (workflow run and post-deploy URL checks).
+6. Verify the affected live pages.
+
+Decap CMS content changes merged to `main` already trigger the production deployment; synchronise the local repository with GitHub before subsequent local development. WinSCP remains available as a manual fallback, not a mandatory second deployment. Never silently overwrite conflicting local or remote changes — stop and report conflicts first. `dist/` is generated output and is not committed to Git. This procedure uses the existing npm scripts, GitHub Actions workflow and manual WinSCP fallback only.
+
 ### Production deploy (GitHub Actions)
 
-`.github/workflows/deploy.yml` is currently manual-only. From `main`, run **Actions → Build and deploy → Run workflow** and enable the production confirmation. It checks the required FTP configuration before building, saves the upload payload and page manifest as a rollback artifact, uploads over FTPS without deleting remote files, then checks the homepage, sitemap, and a representative experience URL. The workflow preserves cPanel-managed `admin/.htaccess`. Pushes to `main` do not deploy automatically.
+Every push to `main` automatically runs `.github/workflows/deploy.yml` and deploys a full site build to cPanel. The workflow checks the required FTP configuration, saves the upload payload and page manifest as a rollback artifact, uploads over FTPS without deleting remote-only files, then checks the homepage, sitemap, and a representative experience URL. It preserves cPanel-managed `admin/.htaccess`. Manual dispatch on `main` is also available and requires the production confirmation checkbox.
 
 **Repository secrets** (GitHub → Settings → Secrets and variables → Actions):
 
@@ -217,7 +228,7 @@ backend:
 publish_mode: editorial_workflow
 ```
 
-Decap saves drafts and review changes through CMS branches and pull requests. A change is published to the site only after its pull request is merged to `main`; production deployment then requires a confirmed manual Actions run. A successful CMS save does not indicate that production has been updated.
+Decap saves drafts and review changes through CMS branches and pull requests. A change is published when its pull request is approved and merged to `main`; that push triggers automatic production deployment. Manual dispatch on `main` is available when the production confirmation is checked. A CMS save or open pull request does not indicate that production has updated; verify the workflow and post-deploy checks.
 
 **Do not use Netlify OAuth** for this project — it only works reliably when the site is hosted on Netlify.
 

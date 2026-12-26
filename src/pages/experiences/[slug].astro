@@ -181,6 +181,10 @@ const metaDescription = (
         <a href="#booking" class="exp-btn exp-btn--hero exp-btn--primary">
           Check availability &amp; book
         </a>
+      ) : d.bookingCtaUrl ? (
+        <a href={d.bookingCtaUrl} class="exp-btn exp-btn--hero exp-btn--primary">
+          Check availability and book
+        </a>
       ) : d.externalBookingUrl ? (
         <a
           href={withReferral(d.externalBookingUrl)}
@@ -355,8 +359,19 @@ const metaDescription = (
             </a>
             <button class="exp-btn exp-btn--ghost">Send an Enquiry</button>
             <p class="exp-sidebar__guarantee">
-              <strong>Free cancellation</strong> {d.cancellationPolicy} ·
-              <strong>Instant confirmation</strong> · Secure payment via Stripe
+              <strong>Live availability</strong>
+              {d.categories.includes('photography-tours') && <> · Private photography experience</>}
+              {' '}· Book directly with {d.operatorName}
+            </p>
+          </>
+        ) : d.bookingCtaUrl ? (
+          <>
+            <a href={d.bookingCtaUrl} class="exp-btn exp-btn--primary">
+              Check availability and book
+            </a>
+            <p class="exp-sidebar__external-note">
+              Booking is completed directly with {d.operatorName} on their own
+              site — your booking contract is with the operator.
             </p>
           </>
         ) : d.externalBookingUrl ? (
@@ -459,7 +474,8 @@ const metaDescription = (
         <p class="exp-booking__eyebrow">Reserve Your Place</p>
         <h2 class="exp-booking__title">Book the {d.title}</h2>
         <p class="exp-booking__desc">
-          Choose your date and confirm your group. {d.cancellationPolicy}.
+          Check live availability, then continue to {d.operatorName} to complete
+          your booking. {d.cancellationPolicy}.
         </p>
       </div>
       <div class="exp-booking__widget">
@@ -526,7 +542,7 @@ const metaDescription = (
 <!-- ══════════════════════════════════════════════════
      REFERRAL BAND (external booking only)
 ══════════════════════════════════════════════════ -->
-{!d.isBookable && d.externalBookingUrl && (
+{!d.isBookable && (d.bookingCtaUrl || d.externalBookingUrl) && (
   <section class="exp-referral">
     <div class="exp-referral__inner">
       <div>
@@ -534,7 +550,10 @@ const metaDescription = (
         <h2 class="exp-referral__title">Ready to book?</h2>
         <p class="exp-referral__desc">
           Booking is made directly with {d.operatorName} on their own website.
-          Echtra Echtra sends you there — we earn nothing from the transaction.
+          Echtra Echtra sends you there —{' '}
+          {d.bookingCtaUrl
+            ? 'your booking contract is with the operator.'
+            : 'we earn nothing from the transaction.'}
         </p>
         <p class="exp-referral__disclaimer">
           This is an editorial listing. Your contract is with {d.operatorName} directly.
@@ -552,14 +571,20 @@ const metaDescription = (
             </p>
           </>
         )}
-        <a
-          href={withReferral(d.externalBookingUrl)}
-          target="_blank"
-          rel="noopener"
-          class="exp-btn exp-btn--gold"
-        >
-          Book via {d.operatorName} ↗
-        </a>
+        {d.bookingCtaUrl ? (
+          <a href={d.bookingCtaUrl} class="exp-btn exp-btn--gold">
+            Check availability and book ↗
+          </a>
+        ) : (
+          <a
+            href={withReferral(d.externalBookingUrl)}
+            target="_blank"
+            rel="noopener"
+            class="exp-btn exp-btn--gold"
+          >
+            Book via {d.operatorName} ↗
+          </a>
+        )}
         {operatorUrlDisplay && (
           <p class="exp-referral__operator-url">{operatorUrlDisplay}</p>
         )}
@@ -593,6 +618,7 @@ const metaDescription = (
             isPreview={rel.data.listingVisibility === 'preview'}
             isBookable={rel.data.isBookable}
             externalBookingUrl={rel.data.externalBookingUrl}
+            bookingCtaUrl={rel.data.bookingCtaUrl}
             categories={rel.data.categories}
           />
         ))}

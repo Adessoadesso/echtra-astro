@@ -283,6 +283,29 @@ collections:
               - { label: Longitude, name: lng, widget: number, value_type: float }
               - { label: Label, name: label, widget: string }
               - { label: Description, name: description, widget: text, required: false }
+              - label: Link (SVG map only)
+                name: href
+                widget: string
+                required: false
+                hint: "Optional internal link for the marker, e.g. /experiences/panoramic-ireland-dublin or /experiences/location/causeway-coast. Used only by the self-contained SVG map; ignored by Leaflet."
+              - label: Label side (SVG map only)
+                name: labelSide
+                widget: select
+                required: false
+                options:
+                  - { label: "Right of the dot (default)", value: right }
+                  - { label: "Left of the dot", value: left }
+                  - { label: "Above the dot", value: up }
+                  - { label: "Below the dot", value: down }
+                hint: "Which side of the marker dot the label sits on (SVG map only). Leave empty for right."
+
+      - label: Map type (self-contained SVG)
+        name: svgMap
+        widget: select
+        required: false
+        options:
+          - { label: "Ireland — self-contained SVG map (Natural Earth)", value: ireland }
+        hint: "Optional. When set, the guide page renders a self-contained SVG map from the Guide map markers below (no tiles, no external map API). Leave empty to keep the Leaflet tile map. Currently supported value: ireland."
 
       - label: Places to stay
         name: stays
@@ -291,6 +314,18 @@ collections:
         hint: "Outbound links only. URL must include https://"
         fields:
           - { label: Name, name: name, widget: string }
+          - label: Latitude
+            name: lat
+            widget: number
+            value_type: float
+            required: false
+            hint: "Optional, verified decimal degrees (WGS84). Leave empty if the property's location has not been verified — stays without coordinates are not pinned on the SVG map."
+          - label: Longitude
+            name: lng
+            widget: number
+            value_type: float
+            required: false
+            hint: "Optional, verified decimal degrees (WGS84). Negative for western longitude, e.g. -6.2528 for Dublin."
           - label: Region (group heading)
             name: region
             widget: string
@@ -462,6 +497,63 @@ collections:
         widget: string
         required: false
         hint: "Operator's own booking page. Used when isBookable is false."
+
+      - label: Booking CTA URL (direct, no referral parameters)
+        name: bookingCtaUrl
+        widget: string
+        required: false
+        hint: "Full URL including https:// — e.g. Panoramic Ireland's Dublin booking page. Used when isBookable is false: the hero, sidebar and bottom buttons read 'Check availability and book' and link to this exact URL. No calendar is shown."
+
+      - label: Live booking calendar enabled
+        name: bookingCalendarEnabled
+        widget: boolean
+        default: false
+        required: false
+        hint: "Only when 'Bookable via Echtra' is true. Shows the live date picker in the booking band."
+
+      - label: Booking tour ID (Panoramic Ireland calendar)
+        name: bookingTourId
+        widget: string
+        required: false
+        hint: "e.g. giants-causeway-photo-tour. Used with the calendar API (GET /api/booking/calendar?tourId=…&month=YYYY-MM)."
+
+      - label: Booking API base
+        name: bookingApiBase
+        widget: string
+        required: false
+        hint: "Optional override for the calendar API origin. Default: PUBLIC_PANORAMIC_BOOKING_API or https://api.panoramicireland.com"
+
+      - label: Booking checkout URL
+        name: bookingCheckoutUrl
+        widget: string
+        required: false
+        hint: "Operator's dedicated booking page used by the calendar's 'Book now' target. Full URL including https://"
+
+      - label: Operator tour booking URL
+        name: operatorTourBookingUrl
+        widget: string
+        required: false
+        hint: "Operator's own booking page for this tour — the 'book directly, any date' link under the calendar. Full URL including https://"
+
+      - label: Legacy booking service ID (Joomla, deprecated)
+        name: bookingServiceId
+        widget: number
+        required: false
+        value_type: int
+        hint: "Deprecated legacy availability service id. Only used when bookingTourId is empty."
+
+      - label: Legacy booking employee ID (Joomla, deprecated)
+        name: bookingEmployeeId
+        widget: number
+        required: false
+        value_type: int
+        hint: "Deprecated legacy employee id (Darren's calendar across services)."
+
+      - label: Legacy availability API URL (deprecated)
+        name: bookingAvailabilityApiUrl
+        widget: string
+        required: false
+        hint: "Optional override for the deprecated availability endpoint. Full URL including https://"
 
       - label: Cancellation Policy
         name: cancellationPolicy
